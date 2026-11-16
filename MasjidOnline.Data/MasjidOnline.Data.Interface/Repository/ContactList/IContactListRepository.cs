@@ -7,5 +7,7 @@ namespace MasjidOnline.Data.Interface.Repository.ContactList;
 public interface IContactListRepository
 {
     Task AddAsync(ContactListEntity contactList);
+    Task<bool> AnyAsync(int userId, int contactUserId);
+    Task<ContactListEntity?> FirstOrDefaultAsync(int userId, int contactUserId);
     Task<int> GetMaxIdAsync();
 }

@@ -84,6 +84,11 @@ public class ConnectionHub(IBusiness _business) : Hub
         return await _business.Donation.Donation.RequestSuccess.RequestAsync(Session, _data, requestSuccessRequest);
     }
 
+    public async Task<Response> ContactListAdd(IData _data, Business.Model.ContactList.AddRequest? addRequest)
+    {
+        return await _business.ContactList.ContactList.Add.AddAsync(Session, _data, addRequest);
+    }
+
 
     public async Task<Response> UserInternalAdd(IData _data, Business.Model.User.Internal.AddRequest? addRequest)
     {

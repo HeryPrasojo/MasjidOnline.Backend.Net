@@ -5,10 +5,10 @@ using MasjidOnline.Business.Authorization;
 using MasjidOnline.Business.Authorization.Interface;
 using MasjidOnline.Business.ContactList;
 using MasjidOnline.Business.ContactList.Interface;
-using MasjidOnline.Business.Event;
-using MasjidOnline.Business.Event.Interface;
 using MasjidOnline.Business.Donation;
 using MasjidOnline.Business.Donation.Interface;
+using MasjidOnline.Business.Event;
+using MasjidOnline.Business.Event.Interface;
 using MasjidOnline.Business.Interface;
 using MasjidOnline.Business.Model.Options;
 using MasjidOnline.Business.Payment;
@@ -38,7 +38,7 @@ public class Business : IBusiness
         Authorization = new AuthorizationBusiness(_service);
 
         Accountancy = new AccountancyBusiness(Authorization, _service);
-        ContactList = new ContactListBusiness();
+        ContactList = new ContactListBusiness(_service);
         Event = new EventBusiness();
         ExceptionResponse = _hostEnvironment.IsDevelopment() ? new DevelopmentExceptionResponseBusiness() : new ExceptionResponseBusiness();
         Donation = new DonationBusiness(_businessOptionsMonitor, Authorization, _service);

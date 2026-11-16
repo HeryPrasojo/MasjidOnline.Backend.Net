@@ -1,0 +1,8 @@
+﻿using MasjidOnline.Business.ContactList.Interface.ContactList;
+
+namespace MasjidOnline.Business.ContactList.Interface;
+
+public interface IContactListContactListBusiness
+{
+    IAddBusiness Add { get; }
+}
