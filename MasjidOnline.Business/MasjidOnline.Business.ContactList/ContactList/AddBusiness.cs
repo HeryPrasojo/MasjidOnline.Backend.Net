@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using MasjidOnline.Business.ContactList.Interface.ContactList;
 using MasjidOnline.Business.Model.ContactList;
@@ -13,25 +14,28 @@ public class AddBusiness(IService _service) : IAddBusiness
     public async Task<Response> AddAsync(Model.Session.Session session, IData data, AddRequest? addRequest)
     {
         addRequest = _service.FieldValidator.ValidateRequired(addRequest);
-        addRequest.ContactType = _service.FieldValidator.ValidateRequiredEnum(addRequest.ContactType);
         addRequest.Contact = _service.FieldValidator.ValidateRequiredTextDb255(addRequest.Contact);
         addRequest.NickName = _service.FieldValidator.ValidateRequiredTextDb255(addRequest.NickName);
 
-        var contactUserId = addRequest.ContactType.Value switch
+
+        var isContactEmailAddress = _service.FieldValidator.IsEmailAddress(addRequest.Contact);
+
+        int? contactUserId = default;
+
+        if (isContactEmailAddress)
         {
-            Model.User.User.ContactType.Email => await data.User.UserEmail.GetUserIdAsync(addRequest.Contact),
-            _ => throw new InputMismatchException(nameof(addRequest.ContactType)),
-        };
+            contactUserId = await data.User.UserEmail.GetUserIdAsync(addRequest.Contact);
+        }
 
         if (contactUserId == default) throw new InputMismatchException(nameof(addRequest.Contact));
 
 
-        var anyExists = await data.ContactList.ContactList.AnyAsync(session.UserId, contactUserId);
+        var anyExists = await data.ContactList.ContactList.AnyAsync(session.UserId, contactUserId!.Value);
 
         if (anyExists) throw new InputMismatchException(nameof(addRequest.Contact));
 
 
-        await data.Transaction.BeginAsync(data.ContactList);
+        await data.Transaction.BeginAsync(data.ContactList, data.Audit);
 
         var contactList = new Entity.ContactList.ContactList
         {
@@ -42,6 +46,28 @@ public class AddBusiness(IService _service) : IAddBusiness
         };
 
         await data.ContactList.ContactList.AddAsync(contactList);
+
+        await data.Audit.ContactListLog.AddAddAsync(
+            data.IdGenerator.Audit.ContactListLogId,
+            DateTime.UtcNow,
+            session.UserId,
+            contactList);
+
+        if (isContactEmailAddress)
+        {
+            var contactListEmail = new Entity.ContactList.ContactListEmail
+            {
+                Id = data.IdGenerator.ContactList.ContactListId,
+                ContactListId = contactList.Id,
+                Email = addRequest.Contact,
+            };
+
+            await data.Audit.ContactListEmail.AddAddAsync(
+                data.IdGenerator.Audit.ContactListEmailLogId,
+                DateTime.UtcNow,
+                session.UserId,
+                contactListEmail);
+        }
 
         await data.Transaction.CommitAsync();
 

@@ -23,6 +23,43 @@ public class AuditInitializer(
         await _auditDataContext.Database.ExecuteSqlAsync(sql);
     }
 
+    protected override async Task CreateTableContactListLogAsync()
+    {
+        FormattableString sql = @$"
+            CREATE TABLE ContactListLog
+            (
+                Id INTEGER PRIMARY KEY,
+                LogDateTime TEXT NOT NULL,
+                LogType INTEGER NOT NULL,
+                LogUserId INTEGER NOT NULL,
+
+                ContactListId INTEGER NOT NULL,
+                UserId INTEGER NOT NULL,
+                ContactUserId INTEGER,
+                NickName TEXT NOT NULL COLLATE NOCASE
+            )";
+
+        await _auditDataContext.Database.ExecuteSqlAsync(sql);
+    }
+
+    protected override async Task CreateTableContactListEmailLogAsync()
+    {
+        FormattableString sql = @$"
+            CREATE TABLE ContactListEmailLog
+            (
+                Id INTEGER PRIMARY KEY,
+                LogDateTime TEXT NOT NULL,
+                LogType INTEGER NOT NULL,
+                LogUserId INTEGER NOT NULL,
+
+                ContactListEmailId INTEGER NOT NULL,
+                ContactListId INTEGER NOT NULL,
+                Email TEXT NOT NULL COLLATE NOCASE
+            )";
+
+        await _auditDataContext.Database.ExecuteSqlAsync(sql);
+    }
+
     protected override async Task CreateTablePersonLogAsync()
     {
         FormattableString sql = @$"

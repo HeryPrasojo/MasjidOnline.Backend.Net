@@ -10,6 +10,20 @@ namespace MasjidOnline.Service.FieldValidator;
 
 public class FieldValidatorService : IFieldValidatorService
 {
+    public bool IsEmailAddress(string? value)
+    {
+        try
+        {
+            ValidateRequiredEmailAddress(value);
+
+            return true;
+        }
+        catch (Exception)
+        {
+            return false;
+        }
+    }
+
     public void ValidateOptionalEnum<TEnum>(TEnum? value, [CallerArgumentExpression(nameof(value))] string? valueExpression = default) where TEnum : struct, Enum
     {
         if (!value.HasValue) return;

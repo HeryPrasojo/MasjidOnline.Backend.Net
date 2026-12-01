@@ -14,6 +14,8 @@ public abstract class AuditInitializer(IAuditDefinition _auditDefinition)
         if (!settingTableExists)
         {
             await CreateTableAuditSettingAsync();
+            await CreateTableContactListLogAsync();
+            await CreateTableContactListEmailLogAsync();
             await CreateTablePersonLogAsync();
             await CreateTableUserLogAsync();
             await CreateTableUserDataLogAsync();
@@ -34,6 +36,8 @@ public abstract class AuditInitializer(IAuditDefinition _auditDefinition)
 
 
     protected abstract Task CreateTableAuditSettingAsync();
+    protected abstract Task CreateTableContactListLogAsync();
+    protected abstract Task CreateTableContactListEmailLogAsync();
     protected abstract Task CreateTablePersonLogAsync();
     protected abstract Task CreateTableUserLogAsync();
     protected abstract Task CreateTableUserDataLogAsync();

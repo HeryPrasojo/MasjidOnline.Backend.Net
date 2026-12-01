@@ -5,6 +5,8 @@ namespace MasjidOnline.Data.Interface.Databases;
 public interface IAuditDatabase : IDatabase
 {
     IAuditSettingRepository AuditSetting { get; }
+    IContactListLogRepository ContactListLog { get; }
+    IContactListEmailLogRepository ContactListEmail { get; }
 
     IPersonLogRepository PersonLog { get; }
 

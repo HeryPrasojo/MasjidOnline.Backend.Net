@@ -30,8 +30,21 @@ public class ContactListInitializer(
             (
                 Id INTEGER PRIMARY KEY,
                 UserId INTEGER NOT NULL,
-                ContactUserId INTEGER NOT NULL,
+                ContactUserId INTEGER,
                 NickName TEXT NOT NULL COLLATE NOCASE
+            )";
+
+        await _contactListDataContext.Database.ExecuteSqlAsync(sql);
+    }
+
+    protected override async Task CreateTableContactListEmailAsync()
+    {
+        FormattableString sql = @$"
+            CREATE TABLE ContactListEmail
+            (
+                Id INTEGER PRIMARY KEY,
+                ContactListId INTEGER NOT NULL,
+                Email TEXT NOT NULL COLLATE NOCASE
             )";
 
         await _contactListDataContext.Database.ExecuteSqlAsync(sql);

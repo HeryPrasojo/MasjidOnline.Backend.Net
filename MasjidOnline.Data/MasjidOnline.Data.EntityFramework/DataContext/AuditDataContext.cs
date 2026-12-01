@@ -11,6 +11,8 @@ public class AuditDataContext(DbContextOptions _dbContextOptions) : DbContext(_d
 
         modelBuilder.Entity<AuditSetting>();
 
+        modelBuilder.Entity<ContactListLog>();
+        modelBuilder.Entity<ContactListEmailLog>();
         modelBuilder.Entity<PersonLog>();
         modelBuilder.Entity<UserLog>();
         modelBuilder.Entity<UserDataLog>();
