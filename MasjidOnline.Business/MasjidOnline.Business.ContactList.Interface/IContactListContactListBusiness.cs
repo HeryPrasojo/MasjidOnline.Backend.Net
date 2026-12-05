@@ -5,4 +5,5 @@ namespace MasjidOnline.Business.ContactList.Interface;
 public interface IContactListContactListBusiness
 {
     IAddBusiness Add { get; }
+    IGetTableBusiness GetTable { get; }
 }

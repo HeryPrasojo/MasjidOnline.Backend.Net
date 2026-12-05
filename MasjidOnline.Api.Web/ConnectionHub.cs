@@ -53,6 +53,19 @@ public class ConnectionHub(IBusiness _business) : Hub
     }
 
 
+    public async Task<Response> ContactListAdd(IData _data, Business.Model.ContactList.AddRequest? addRequest)
+    {
+        return await _business.ContactList.ContactList.Add.AddAsync(Session, _data, addRequest);
+    }
+
+    public async Task<Response<TableResponse<Business.Model.ContactList.TableResponseRecord>>> ContactListTable(
+        IData _data,
+        Business.Model.ContactList.TableRequest? tableRequest)
+    {
+        return await _business.ContactList.ContactList.GetTable.GetAsync(Session, _data, tableRequest);
+    }
+
+
     public async Task<Response> DonationDonationApproveFail(IData _data, Business.Model.Donation.Donation.ApproveFailRequest approveFailRequest)
     {
         return await _business.Donation.Donation.ApproveFail.ApproveAsync(Session, _data, approveFailRequest);
@@ -82,11 +95,6 @@ public class ConnectionHub(IBusiness _business) : Hub
     public async Task<Response> DonationDonationRequestSuccess(IData _data, Business.Model.Donation.Donation.RequestSuccessRequest requestSuccessRequest)
     {
         return await _business.Donation.Donation.RequestSuccess.RequestAsync(Session, _data, requestSuccessRequest);
-    }
-
-    public async Task<Response> ContactListAdd(IData _data, Business.Model.ContactList.AddRequest? addRequest)
-    {
-        return await _business.ContactList.ContactList.Add.AddAsync(Session, _data, addRequest);
     }
 
 

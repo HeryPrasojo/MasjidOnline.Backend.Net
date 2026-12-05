@@ -1,4 +1,6 @@
 using System.Threading.Tasks;
+using MasjidOnline.Data.Interface.ViewModel.ContactList;
+using MasjidOnline.Data.Interface.ViewModel.Repository;
 using MasjidOnline.Entity.ContactList;
 using ContactListEntity = MasjidOnline.Entity.ContactList.ContactList;
 
@@ -9,5 +11,6 @@ public interface IContactListRepository
     Task AddAsync(ContactListEntity contactList);
     Task<bool> AnyAsync(int userId, int contactUserId);
     Task<ContactListEntity?> FirstOrDefaultAsync(int userId, int contactUserId);
+    Task<TableResult<TableRecord>> GetTableAsync(int userId, int skip = 0, int take = 1);
     Task<int> GetMaxIdAsync();
 }
