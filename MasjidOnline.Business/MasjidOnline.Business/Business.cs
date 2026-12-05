@@ -38,7 +38,7 @@ public class Business : IBusiness
         Authorization = new AuthorizationBusiness(_service);
 
         Accountancy = new AccountancyBusiness(Authorization, _service);
-        ContactList = new ContactListBusiness(_service);
+        ContactList = new ContactListBusiness(Authorization, _service);
         Event = new EventBusiness();
         ExceptionResponse = _hostEnvironment.IsDevelopment() ? new DevelopmentExceptionResponseBusiness() : new ExceptionResponseBusiness();
         Donation = new DonationBusiness(_businessOptionsMonitor, Authorization, _service);

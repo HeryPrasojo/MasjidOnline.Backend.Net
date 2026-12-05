@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using MasjidOnline.Business.Authorization.Interface;
 using MasjidOnline.Business.ContactList.Interface.ContactList;
 using MasjidOnline.Business.Model.ContactList;
 using MasjidOnline.Business.Model.Responses;
@@ -9,10 +10,12 @@ using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.ContactList.ContactList;
 
-public class AddBusiness(IService _service) : IAddBusiness
+public class AddBusiness(IAuthorizationBusiness _authorizationBusiness, IService _service) : IAddBusiness
 {
     public async Task<Response> AddAsync(Model.Session.Session session, IData data, AddRequest? addRequest)
     {
+        _authorizationBusiness.AuthorizeNonAnonymous(session);
+
         addRequest = _service.FieldValidator.ValidateRequired(addRequest);
         addRequest.Contact = _service.FieldValidator.ValidateRequiredTextDb255(addRequest.Contact);
         addRequest.NickName = _service.FieldValidator.ValidateRequiredTextDb255(addRequest.NickName);
