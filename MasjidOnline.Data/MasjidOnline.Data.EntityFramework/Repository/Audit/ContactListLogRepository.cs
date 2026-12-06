@@ -22,7 +22,7 @@ public class ContactListLogRepository(DbContext _dbContext) : IContactListLogRep
 
             ContactListId = contactList.Id,
             ContactUserId = contactList.ContactUserId,
-            NickName = contactList.NickName,
+            Name = contactList.Name,
             UserId = contactList.UserId,
         };
 

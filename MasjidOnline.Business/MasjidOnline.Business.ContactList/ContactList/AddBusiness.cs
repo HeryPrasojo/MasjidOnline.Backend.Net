@@ -18,7 +18,7 @@ public class AddBusiness(IAuthorizationBusiness _authorizationBusiness, IService
 
         addRequest = _service.FieldValidator.ValidateRequired(addRequest);
         addRequest.Contact = _service.FieldValidator.ValidateRequiredTextDb255(addRequest.Contact);
-        addRequest.NickName = _service.FieldValidator.ValidateRequiredTextDb255(addRequest.NickName);
+        addRequest.Name = _service.FieldValidator.ValidateRequiredTextDb255(addRequest.Name);
 
 
         var isContactEmailAddress = _service.FieldValidator.IsEmailAddress(addRequest.Contact);
@@ -44,7 +44,7 @@ public class AddBusiness(IAuthorizationBusiness _authorizationBusiness, IService
         {
             ContactUserId = contactUserId,
             Id = data.IdGenerator.ContactList.ContactListId,
-            NickName = addRequest.NickName,
+            Name = addRequest.Name,
             UserId = session.UserId,
         };
 

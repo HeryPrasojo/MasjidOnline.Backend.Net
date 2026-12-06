@@ -38,7 +38,7 @@ public class GetTableBusiness(IAuthorizationBusiness _authorizationBusiness, ISe
                 Records = getTableResult.Records.Select(e => new TableResponseRecord
                 {
                     Id = e.Id,
-                    NickName = e.NickName,
+                    Name = e.Name,
                 }),
             },
         };

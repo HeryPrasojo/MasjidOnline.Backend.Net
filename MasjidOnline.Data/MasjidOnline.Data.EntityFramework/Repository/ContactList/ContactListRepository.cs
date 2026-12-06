@@ -28,7 +28,7 @@ public class ContactListRepository(DbContext _dbContext) : IContactListRepositor
                 .Select(e => new TableRecord
                 {
                     Id = e.Id,
-                    NickName = e.NickName,
+                    Name = e.Name,
                 })
                 .ToArrayAsync(),
             RecordCount = count,
