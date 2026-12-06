@@ -10,4 +10,5 @@ public class ContactListContactListBusiness(IAuthorizationBusiness _authorizatio
 {
     public IAddBusiness Add { get; } = new AddBusiness(_authorizationBusiness, _service);
     public IGetTableBusiness GetTable { get; } = new GetTableBusiness(_authorizationBusiness, _service);
+    public IGetViewBusiness GetView { get; } = new GetViewBusiness(_authorizationBusiness, _service);
 }

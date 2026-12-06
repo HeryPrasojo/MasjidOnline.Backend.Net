@@ -31,7 +31,7 @@ public class ContactListInitializer(
                 Id INTEGER PRIMARY KEY,
                 UserId INTEGER NOT NULL,
                 ContactUserId INTEGER,
-                NickName TEXT NOT NULL COLLATE NOCASE
+                Name TEXT NOT NULL COLLATE NOCASE
             )";
 
         await _contactListDataContext.Database.ExecuteSqlAsync(sql);

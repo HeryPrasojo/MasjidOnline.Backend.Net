@@ -10,6 +10,7 @@ public class ContactListDataContext(DbContextOptions _dbContextOptions) : DbCont
         base.OnModelCreating(modelBuilder);
 
         modelBuilder.Entity<ContactList>();
+        modelBuilder.Entity<ContactListEmail>();
         modelBuilder.Entity<ContactListSetting>();
     }
 }

@@ -65,6 +65,13 @@ public class ConnectionHub(IBusiness _business) : Hub
         return await _business.ContactList.ContactList.GetTable.GetAsync(Session, _data, tableRequest);
     }
 
+    public async Task<Response<Business.Model.ContactList.ViewResponse>> ContactListView(
+        IData _data,
+        Business.Model.ContactList.ViewRequest? viewRequest)
+    {
+        return await _business.ContactList.ContactList.GetView.GetAsync(Session, _data, viewRequest);
+    }
+
 
     public async Task<Response> DonationDonationApproveFail(IData _data, Business.Model.Donation.Donation.ApproveFailRequest approveFailRequest)
     {

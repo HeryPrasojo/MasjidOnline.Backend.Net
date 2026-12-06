@@ -45,6 +45,18 @@ public class ContactListRepository(DbContext _dbContext) : IContactListRepositor
         return await _dbSet.FirstOrDefaultAsync(e => (e.UserId == userId) && (e.ContactUserId == contactUserId));
     }
 
+    public async Task<View?> GetViewAsync(int userId, int id)
+    {
+        return await _dbSet.Where(e => (e.UserId == userId) && (e.Id == id))
+            .Select(e => new View
+            {
+                ContactUserId = e.ContactUserId,
+                Id = e.Id,
+                Name = e.Name,
+            })
+            .FirstOrDefaultAsync();
+    }
+
     public async Task<int> GetMaxIdAsync()
     {
         return await _dbSet.MaxAsync(e => (int?)e.Id) ?? 0;

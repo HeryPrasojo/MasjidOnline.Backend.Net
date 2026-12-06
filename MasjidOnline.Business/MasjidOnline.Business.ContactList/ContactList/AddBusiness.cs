@@ -65,6 +65,8 @@ public class AddBusiness(IAuthorizationBusiness _authorizationBusiness, IService
                 Email = addRequest.Contact,
             };
 
+            await data.ContactList.ContactListEmail.AddAsync(contactListEmail);
+
             await data.Audit.ContactListEmail.AddAddAsync(
                 data.IdGenerator.Audit.ContactListEmailLogId,
                 DateTime.UtcNow,
