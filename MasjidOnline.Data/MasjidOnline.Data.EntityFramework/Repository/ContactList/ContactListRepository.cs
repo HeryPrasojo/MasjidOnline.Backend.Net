@@ -16,6 +16,19 @@ public class ContactListRepository(DbContext _dbContext) : IContactListRepositor
         await _dbSet.AddAsync(contactList);
     }
 
+    public async Task DeleteAsync(int userId, int id)
+    {
+        var contactList = new Entity.ContactList.ContactList
+        {
+            Id = id,
+            UserId = userId,
+        };
+
+        _dbSet.Attach(contactList);
+
+        _dbSet.Remove(contactList);
+    }
+
     public async Task<TableResult<TableRecord>> GetTableAsync(int userId, int skip = 0, int take = 1)
     {
         var queryable = _dbSet.Where(e => e.UserId == userId).OrderBy(e => e.Id);
@@ -43,6 +56,17 @@ public class ContactListRepository(DbContext _dbContext) : IContactListRepositor
     public async Task<Entity.ContactList.ContactList?> FirstOrDefaultAsync(int userId, int contactUserId)
     {
         return await _dbSet.FirstOrDefaultAsync(e => (e.UserId == userId) && (e.ContactUserId == contactUserId));
+    }
+
+    public async Task<ForDelete?> GetForDeleteAsync(int userId, int id)
+    {
+        return await _dbSet.Where(e => (e.UserId == userId) && (e.Id == id))
+            .Select(e => new ForDelete
+            {
+                ContactUserId = e.ContactUserId,
+                Name = e.Name,
+            })
+            .FirstOrDefaultAsync();
     }
 
     public async Task<View?> GetViewAsync(int userId, int id)

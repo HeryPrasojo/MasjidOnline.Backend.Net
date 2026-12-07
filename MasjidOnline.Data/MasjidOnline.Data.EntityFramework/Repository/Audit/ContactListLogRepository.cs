@@ -29,6 +29,24 @@ public class ContactListLogRepository(DbContext _dbContext) : IContactListLogRep
         await _dbSet.AddAsync(contactListLog);
     }
 
+    public async Task AddDeleteAsync(int id, DateTime dateTime, int logUserId, ContactListEntity contactList)
+    {
+        var contactListLog = new ContactListLog
+        {
+            Id = id,
+            LogDateTime = dateTime,
+            LogType = ContactListLogType.Delete,
+            LogUserId = logUserId,
+
+            ContactListId = contactList.Id,
+            ContactUserId = contactList.ContactUserId,
+            Name = contactList.Name,
+            UserId = contactList.UserId,
+        };
+
+        await _dbSet.AddAsync(contactListLog);
+    }
+
     public async Task<int> GetMaxIdAsync()
     {
         return await _dbSet.MaxAsync(e => (int?)e.Id) ?? 0;

@@ -11,6 +11,8 @@ public interface IContactListRepository
     Task AddAsync(ContactListEntity contactList);
     Task<bool> AnyAsync(int userId, int contactUserId);
     Task<ContactListEntity?> FirstOrDefaultAsync(int userId, int contactUserId);
+    Task DeleteAsync(int userId, int id);
+    Task<ForDelete?> GetForDeleteAsync(int userId, int id);
     Task<View?> GetViewAsync(int userId, int id);
     Task<TableResult<TableRecord>> GetTableAsync(int userId, int skip = 0, int take = 1);
     Task<int> GetMaxIdAsync();
