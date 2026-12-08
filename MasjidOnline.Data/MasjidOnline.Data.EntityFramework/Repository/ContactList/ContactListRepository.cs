@@ -69,6 +69,23 @@ public class ContactListRepository(DbContext _dbContext) : IContactListRepositor
             .FirstOrDefaultAsync();
     }
 
+    public async Task<ForSave?> GetForSaveAsync(int userId, int id)
+    {
+        return await _dbSet.Where(e => (e.UserId == userId) && (e.Id == id))
+            .Select(e => new ForSave
+            {
+                Name = e.Name,
+            })
+            .FirstOrDefaultAsync();
+    }
+
+    public void Update(Entity.ContactList.ContactList contactList)
+    {
+        var entityEntry = _dbSet.Attach(contactList);
+
+        entityEntry.Property(e => e.Name).IsModified = true;
+    }
+
     public async Task<View?> GetViewAsync(int userId, int id)
     {
         return await _dbSet.Where(e => (e.UserId == userId) && (e.Id == id))

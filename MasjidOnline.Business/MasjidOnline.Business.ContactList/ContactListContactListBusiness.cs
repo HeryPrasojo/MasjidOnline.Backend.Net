@@ -12,4 +12,5 @@ public class ContactListContactListBusiness(IAuthorizationBusiness _authorizatio
     public IDeleteBusiness Delete { get; } = new DeleteBusiness(_authorizationBusiness, _service);
     public IGetTableBusiness GetTable { get; } = new GetTableBusiness(_authorizationBusiness, _service);
     public IGetViewBusiness GetView { get; } = new GetViewBusiness(_authorizationBusiness, _service);
+    public ISaveBusiness Save { get; } = new SaveBusiness(_authorizationBusiness, _service);
 }

@@ -8,4 +8,5 @@ public interface IContactListContactListBusiness
     IDeleteBusiness Delete { get; }
     IGetTableBusiness GetTable { get; }
     IGetViewBusiness GetView { get; }
+    ISaveBusiness Save { get; }
 }

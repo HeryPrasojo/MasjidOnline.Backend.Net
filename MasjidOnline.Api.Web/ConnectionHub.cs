@@ -63,6 +63,11 @@ public class ConnectionHub(IBusiness _business) : Hub
         return await _business.ContactList.ContactList.Delete.DeleteAsync(Session, _data, deleteRequest);
     }
 
+    public async Task<Response> ContactListContactListSave(IData _data, Business.Model.ContactList.SaveRequest? saveRequest)
+    {
+        return await _business.ContactList.ContactList.Save.SaveAsync(Session, _data, saveRequest);
+    }
+
     public async Task<Response<TableResponse<Business.Model.ContactList.TableResponseRecord>>> ContactListContactListTable(
         IData _data,
         Business.Model.ContactList.TableRequest? tableRequest)
