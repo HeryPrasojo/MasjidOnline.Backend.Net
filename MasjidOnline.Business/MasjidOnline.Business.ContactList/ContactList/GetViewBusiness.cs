@@ -32,7 +32,6 @@ public class GetViewBusiness(IAuthorizationBusiness _authorizationBusiness, ISer
             ResultCode = ResponseResultCode.Success,
             Data = new()
             {
-                ContactUserId = contactList.ContactUserId,
                 Emails = emails.Select(e => new ViewEmailResponse
                 {
                     Id = e.Id,

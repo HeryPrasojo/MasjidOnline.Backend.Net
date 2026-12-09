@@ -21,7 +21,6 @@ public class ContactListLogRepository(DbContext _dbContext) : IContactListLogRep
             LogUserId = logUserId,
 
             ContactListId = contactList.Id,
-            ContactUserId = contactList.ContactUserId,
             Name = contactList.Name,
             UserId = contactList.UserId,
         };
@@ -39,7 +38,6 @@ public class ContactListLogRepository(DbContext _dbContext) : IContactListLogRep
             LogUserId = logUserId,
 
             ContactListId = contactList.Id,
-            ContactUserId = contactList.ContactUserId,
             Name = contactList.Name,
             UserId = contactList.UserId,
         };
@@ -57,7 +55,6 @@ public class ContactListLogRepository(DbContext _dbContext) : IContactListLogRep
             LogUserId = logUserId,
 
             ContactListId = contactList.Id,
-            ContactUserId = contactList.ContactUserId,
             Name = contactList.Name,
             UserId = contactList.UserId,
         };

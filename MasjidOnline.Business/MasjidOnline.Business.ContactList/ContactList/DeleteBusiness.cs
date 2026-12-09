@@ -24,29 +24,27 @@ public class DeleteBusiness(IAuthorizationBusiness _authorizationBusiness, IServ
         deleteRequest.Id = _service.FieldValidator.ValidateRequiredPlus(deleteRequest.Id);
 
 
-        var contactListView = await data.ContactList.ContactList.GetForDeleteAsync(session.UserId, deleteRequest.Id.Value)
-            ?? throw new InputMismatchException($"{nameof(deleteRequest.Id)}: {deleteRequest.Id}");
+        var any = await data.ContactList.ContactList.AnyForDeleteAsync(session.UserId, deleteRequest.Id.Value);
+
+        if (!any) throw new InputMismatchException($"{nameof(deleteRequest.Id)}: {deleteRequest.Id}");
+
 
         var contactList = new Entity.ContactList.ContactList
         {
-            ContactUserId = contactListView.ContactUserId,
             Id = deleteRequest.Id.Value,
-            Name = contactListView.Name,
             UserId = session.UserId,
         };
 
-        var contactListEmails = (await data.ContactList.ContactListEmail.GetForDeleteAsync(contactList.Id))
-            .Select(e => new Entity.ContactList.ContactListEmail
-            {
-                ContactListId = deleteRequest.Id.Value,
-                Email = e.Email,
-                Id = e.Id,
-            }).ToArray();
+        var contactListEmailIds = await data.ContactList.ContactListEmail.GetIdsByContactListIdAsync(contactList.Id);
 
         var utcNow = DateTime.UtcNow;
 
 
         await data.Transaction.BeginAsync(data.ContactList, data.Audit);
+
+        await data.ContactList.ContactList.DeleteAsync(session.UserId, deleteRequest.Id.Value);
+
+        await data.ContactList.ContactListEmail.DeleteAsync(deleteRequest.Id.Value);
 
         await data.Audit.ContactListLog.AddDeleteAsync(
             data.IdGenerator.Audit.ContactListLogId,
@@ -55,13 +53,10 @@ public class DeleteBusiness(IAuthorizationBusiness _authorizationBusiness, IServ
             contactList);
 
         await data.Audit.ContactListEmail.AddDeleteAsync(
-            contactListEmails.Select(_ => data.IdGenerator.Audit.ContactListEmailLogId),
+            contactListEmailIds.Select(_ => data.IdGenerator.Audit.ContactListEmailLogId),
             utcNow,
             session.UserId,
-            contactListEmails);
-
-        await data.ContactList.ContactListEmail.DeleteAsync(deleteRequest.Id.Value);
-        await data.ContactList.ContactList.DeleteAsync(session.UserId, deleteRequest.Id.Value);
+            contactListEmailIds);
 
         await data.Transaction.CommitAsync();
 

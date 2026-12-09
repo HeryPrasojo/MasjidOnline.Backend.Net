@@ -5,7 +5,6 @@ namespace MasjidOnline.Business.Model.ContactList;
 public class ViewResponse
 {
     public required int Id { get; set; }
-    public required int? ContactUserId { get; set; }
     public required IEnumerable<ViewEmailResponse> Emails { get; set; }
     public required string Name { get; set; }
 }

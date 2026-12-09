@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using MasjidOnline.Data.Interface.Repository.ContactList;
@@ -14,6 +15,11 @@ public class ContactListRepository(DbContext _dbContext) : IContactListRepositor
     public async Task AddAsync(Entity.ContactList.ContactList contactList)
     {
         await _dbSet.AddAsync(contactList);
+    }
+
+    public async Task<bool> AnyForDeleteAsync(int userId, int id)
+    {
+        return await _dbSet.AnyAsync(e => (e.UserId == userId) && (e.Id == id));
     }
 
     public async Task DeleteAsync(int userId, int id)
@@ -48,25 +54,11 @@ public class ContactListRepository(DbContext _dbContext) : IContactListRepositor
         };
     }
 
-    public async Task<bool> AnyAsync(int userId, int contactUserId)
+    public async Task<IEnumerable<int>> GetIdsByUserIdAsync(int userId)
     {
-        return await _dbSet.AnyAsync(e => (e.UserId == userId) && (e.ContactUserId == contactUserId));
-    }
-
-    public async Task<Entity.ContactList.ContactList?> FirstOrDefaultAsync(int userId, int contactUserId)
-    {
-        return await _dbSet.FirstOrDefaultAsync(e => (e.UserId == userId) && (e.ContactUserId == contactUserId));
-    }
-
-    public async Task<ForDelete?> GetForDeleteAsync(int userId, int id)
-    {
-        return await _dbSet.Where(e => (e.UserId == userId) && (e.Id == id))
-            .Select(e => new ForDelete
-            {
-                ContactUserId = e.ContactUserId,
-                Name = e.Name,
-            })
-            .FirstOrDefaultAsync();
+        return await _dbSet.Where(e => e.UserId == userId)
+            .Select(e => e.Id)
+            .ToArrayAsync();
     }
 
     public async Task<ForSave?> GetForSaveAsync(int userId, int id)
@@ -91,7 +83,6 @@ public class ContactListRepository(DbContext _dbContext) : IContactListRepositor
         return await _dbSet.Where(e => (e.UserId == userId) && (e.Id == id))
             .Select(e => new View
             {
-                ContactUserId = e.ContactUserId,
                 Id = e.Id,
                 Name = e.Name,
             })

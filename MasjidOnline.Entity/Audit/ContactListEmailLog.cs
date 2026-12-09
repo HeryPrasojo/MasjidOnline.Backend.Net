@@ -3,6 +3,6 @@
 public class ContactListEmailLog : Log<ContactListEmailLogType>
 {
     public required int ContactListEmailId { get; set; }
-    public required int ContactListId { get; set; }
-    public required string Email { get; set; }
+    public int ContactListId { get; set; }
+    public string Email { get; set; } = default!;
 }

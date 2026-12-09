@@ -1,11 +1,11 @@
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 using MasjidOnline.Business.Authorization.Interface;
 using MasjidOnline.Business.ContactList.Interface.ContactList;
 using MasjidOnline.Business.Model.ContactList;
 using MasjidOnline.Business.Model.Responses;
 using MasjidOnline.Data.Interface;
-using MasjidOnline.Library.Exceptions;
 using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.ContactList.ContactList;
@@ -23,26 +23,20 @@ public class AddBusiness(IAuthorizationBusiness _authorizationBusiness, IService
 
         var isContactEmailAddress = _service.FieldValidator.IsEmailAddress(addRequest.Contact);
 
-        int? contactUserId = default;
+        var ids = await data.ContactList.ContactList.GetIdsByUserIdAsync(session.UserId);
 
-        if (isContactEmailAddress)
+        if (ids.Any())
         {
-            contactUserId = await data.User.UserEmail.GetUserIdAsync(addRequest.Contact);
+            var any = await data.ContactList.ContactListEmail.AnyAsync(ids, addRequest.Contact);
+
+            if (any) return new() { ResultCode = ResponseResultCode.InputMismatch };
         }
-
-        if (contactUserId == default) throw new InputMismatchException(nameof(addRequest.Contact));
-
-
-        var anyExists = await data.ContactList.ContactList.AnyAsync(session.UserId, contactUserId!.Value);
-
-        if (anyExists) throw new InputMismatchException(nameof(addRequest.Contact));
 
 
         await data.Transaction.BeginAsync(data.ContactList, data.Audit);
 
         var contactList = new Entity.ContactList.ContactList
         {
-            ContactUserId = contactUserId,
             Id = data.IdGenerator.ContactList.ContactListId,
             Name = addRequest.Name,
             UserId = session.UserId,

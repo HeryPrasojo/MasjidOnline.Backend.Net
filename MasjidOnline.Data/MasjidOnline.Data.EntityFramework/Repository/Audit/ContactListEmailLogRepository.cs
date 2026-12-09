@@ -30,18 +30,16 @@ public class ContactListEmailLogRepository(DbContext _dbContext) : IContactListE
         await _dbSet.AddAsync(contactListEmailLog);
     }
 
-    public async Task AddDeleteAsync(IEnumerable<int> ids, DateTime dateTime, int logUserId, IEnumerable<ContactListEmail> contactListEmails)
+    public async Task AddDeleteAsync(IEnumerable<int> ids, DateTime dateTime, int logUserId, IEnumerable<int> contactListEmailIds)
     {
-        var contactListEmailLogs = ids.Zip(contactListEmails, (id, contactListEmail) => new ContactListEmailLog
+        var contactListEmailLogs = ids.Zip(contactListEmailIds, (id, contactListEmailId) => new ContactListEmailLog
         {
             Id = id,
             LogDateTime = dateTime,
             LogType = ContactListEmailLogType.Delete,
             LogUserId = logUserId,
 
-            ContactListEmailId = contactListEmail.Id,
-            ContactListId = contactListEmail.ContactListId,
-            Email = contactListEmail.Email,
+            ContactListEmailId = contactListEmailId,
         });
 
         await _dbSet.AddRangeAsync(contactListEmailLogs);
