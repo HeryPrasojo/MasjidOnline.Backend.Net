@@ -13,6 +13,7 @@ public interface IData
     ICaptchaDatabase Captcha { get; }
     IContactListDatabase ContactList { get; }
     IEventDatabase Event { get; }
+    IEmailDatabase Email { get; }
     IDonationDatabase Donation { get; }
     IIdGenerator IdGenerator { get; }
     IPaymentDatabase Payment { get; }

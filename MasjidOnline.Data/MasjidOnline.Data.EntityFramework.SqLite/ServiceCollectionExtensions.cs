@@ -20,6 +20,11 @@ public static class ServiceCollectionExtensions
                 .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking),
             poolSize: 2);
 
+        services.AddDbContextPool<EmailDataContext>(
+            b => b.UseSqlite(connectionStrings.Email)
+                .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking),
+            poolSize: 2);
+
         services.AddDbContextPool<ApprovalDataContext>(
             b => b.UseSqlite(connectionStrings.Approval)
                 .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking),

@@ -16,6 +16,7 @@ public abstract class Data() : IData
     public abstract ICaptchaDatabase Captcha { get; }
     public abstract IContactListDatabase ContactList { get; }
     public abstract IEventDatabase Event { get; }
+    public abstract IEmailDatabase Email { get; }
     public abstract IDonationDatabase Donation { get; }
     public abstract IIdGenerator IdGenerator { get; }
     public abstract IPaymentDatabase Payment { get; }

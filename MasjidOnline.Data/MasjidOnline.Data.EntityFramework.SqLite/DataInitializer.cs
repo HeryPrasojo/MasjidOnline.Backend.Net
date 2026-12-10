@@ -13,6 +13,7 @@ public class DataInitializer(
     CaptchaDataContext _captchaDataContext,
     ContactListDataContext _contactListDataContext,
     EventDataContext _eventDataContext,
+    EmailDataContext _emailDataContext,
     DonationDataContext _DonationDataContext,
     PaymentDataContext _paymentDataContext,
     PersonDataContext _personDataContext,
@@ -42,6 +43,9 @@ public class DataInitializer(
     private readonly EventInitializer _eventInitializer =
         new(_eventDataContext, new DataDefinition<EventDataContext>(_eventDataContext));
 
+    private readonly EmailInitializer _emailInitializer =
+        new(_emailDataContext, new DataDefinition<EmailDataContext>(_emailDataContext));
+
     private readonly DonationInitializer _DonationInitializer =
         new(_DonationDataContext, new DataDefinition<DonationDataContext>(_DonationDataContext));
 
@@ -69,6 +73,7 @@ public class DataInitializer(
         await _captchaInitializer.InitializeDatabaseAsync(data);
         await _contactListInitializer.InitializeDatabaseAsync(data);
         await _eventInitializer.InitializeDatabaseAsync(data);
+        await _emailInitializer.InitializeDatabaseAsync(data);
         await _DonationInitializer.InitializeDatabaseAsync(data);
         await _paymentInitializer.InitializeDatabaseAsync(data);
         await _personInitializer.InitializeDatabaseAsync(data);

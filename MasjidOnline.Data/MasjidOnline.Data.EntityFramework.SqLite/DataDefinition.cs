@@ -17,6 +17,7 @@ public class DataDefinition<TDataContext>(TDataContext _tDataContext) :
     IPaymentDefinition,
     IPersonDefinition,
     IEventDefinition,
+    IEmailDefinition,
     ISessionsDefinition,
     IDonationsDefinition,
     IUsersDefinition,

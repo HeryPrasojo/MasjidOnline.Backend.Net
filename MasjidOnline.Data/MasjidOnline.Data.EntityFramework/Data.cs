@@ -16,6 +16,7 @@ public class Data(IServiceProvider _serviceProvider) : MasjidOnline.Data.Data()
     private ICaptchaDatabase? _captchaDatabase;
     private IContactListDatabase? _contactListDatabase;
     private IEventDatabase? _eventDatabase;
+    private IEmailDatabase? _emailDatabase;
     private IIdGenerator? _idGenerator;
     private IDonationDatabase? _DonationDatabase;
     private IPaymentDatabase? _paymentDatabase;
@@ -36,6 +37,21 @@ public class Data(IServiceProvider _serviceProvider) : MasjidOnline.Data.Data()
             }
 
             return _accountancyDatabase;
+        }
+    }
+
+    public override IEmailDatabase Email
+    {
+        get
+        {
+            if (_emailDatabase == default)
+            {
+                var dataContext = _serviceProvider.GetServiceOrThrow<EmailDataContext>();
+
+                _emailDatabase = new EmailDatabase(dataContext);
+            }
+
+            return _emailDatabase;
         }
     }
 
