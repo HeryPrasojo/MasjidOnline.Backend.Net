@@ -13,6 +13,7 @@ public class IdGenerator() : IIdGenerator
     private readonly AuthorizationIdGenerator _authorizationIdGenerator = new();
     private readonly ContactListIdGenerator _contactListIdGenerator = new();
     private readonly EventIdGenerator _eventIdGenerator = new();
+    private readonly EmailIdGenerator _emailIdGenerator = new();
     private readonly DonationIdGenerator _DonationIdGenerator = new();
     private readonly PaymentIdGenerator _paymentIdGenerator = new();
     private readonly PersonIdGenerator _personIdGenerator = new();
@@ -26,6 +27,7 @@ public class IdGenerator() : IIdGenerator
     public IAuthorizationIdGenerator Authorization => _authorizationIdGenerator;
     public IContactListIdGenerator ContactList => _contactListIdGenerator;
     public IEventIdGenerator Event => _eventIdGenerator;
+    public IEmailIdGenerator Email => _emailIdGenerator;
     public IDonationIdGenerator Donation => _DonationIdGenerator;
     public IPaymentIdGenerator Payment => _paymentIdGenerator;
     public IPersonIdGenerator Person => _personIdGenerator;
@@ -41,6 +43,7 @@ public class IdGenerator() : IIdGenerator
         await _authorizationIdGenerator.InitializeAsync(_data);
         await _contactListIdGenerator.InitializeAsync(_data);
         await _eventIdGenerator.InitializeAsync(_data);
+        await _emailIdGenerator.InitializeAsync(_data);
         await _DonationIdGenerator.InitializeAsync(_data);
         await _paymentIdGenerator.InitializeAsync(_data);
         await _personIdGenerator.InitializeAsync(_data);

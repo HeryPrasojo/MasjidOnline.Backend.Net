@@ -20,7 +20,7 @@ public class UserEmailLogRepository(DbContext _dbContext) : IUserEmailLogReposit
             LogUserId = logUserId,
 
             UserId = userEmail.UserId,
-            Address = userEmail.Address,
+            EmailId = userEmail.EmailId,
         };
 
         await _dbSet.AddAsync(userEmailLog);

@@ -35,7 +35,7 @@ public class UserBusiness(
         if (any) return;
 
 
-        await _data.Transaction.BeginAsync(_data.User, _data.Audit, _data.Verification, _data.Person, _data.Authorization);
+        await _data.Transaction.BeginAsync(_data.User, _data.Email, _data.Audit, _data.Verification, _data.Person, _data.Authorization);
 
 
         var businessOptions = _businessOptionsMonitor.CurrentValue;
@@ -57,9 +57,18 @@ public class UserBusiness(
         await _data.User.User.AddAsync(user);
 
 
-        var userEmail = new UserEmail
+        var email = new Entity.Email.Email
         {
             Address = mailOptions.DefaultFromAddress.ToLowerInvariant(),
+            Id = _data.IdGenerator.Email.EmailId,
+            Verified = "1",
+        };
+
+        await _data.Email.Email.AddAsync(email);
+
+        var userEmail = new UserEmail
+        {
+            EmailId = email.Id,
             Id = _data.IdGenerator.User.UserEmailId,
             UserId = user.Id,
         };
@@ -109,9 +118,18 @@ public class UserBusiness(
         await _data.Audit.UserLog.AddAddAsync(_data.IdGenerator.Audit.UserLogId, utcNow, Constant.UserId.System, user);
 
 
-        userEmail = new UserEmail
+        email = new Entity.Email.Email
         {
             Address = businessOptions.RootUserEmailAddress.ToLowerInvariant(),
+            Id = _data.IdGenerator.Email.EmailId,
+            Verified = "1",
+        };
+
+        await _data.Email.Email.AddAsync(email);
+
+        userEmail = new UserEmail
+        {
+            EmailId = email.Id,
             Id = _data.IdGenerator.User.UserEmailId,
             UserId = user.Id,
         };
@@ -185,7 +203,7 @@ public class UserBusiness(
 
         var verificationCode = new VerificationCode
         {
-            Contact = userEmail.Address,
+            Contact = email.Address,
             ContactType = ContactType.Email,
             Code = _service.Hash512.RandomByteArray,
             DateTime = utcNow,
@@ -208,7 +226,7 @@ public class UserBusiness(
             BodyHtml = $"<p>Please use the following link to set your password: <a href='{uri}'>{uri}</a></p>",
             BodyText = "Please use the following link to set your password: " + uri,
             Subject = "MasjidOnline User Account",
-            To = [new MailAddress(person.Name, userEmail.Address)],
+            To = [new MailAddress(person.Name, email.Address)],
         };
 
         await _service.MailSender.SendMailAsync(mailMessage);

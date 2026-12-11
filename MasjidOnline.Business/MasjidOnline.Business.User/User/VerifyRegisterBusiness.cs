@@ -88,11 +88,18 @@ public class VerifyRegisterBusiness(
         if (id != verificationCode.Id) throw new InputMismatchException(nameof(verifyRegisterRequest.RegisterCode));
 
 
+        int emailId = default;
+
         if (verificationCode.ContactType == Entity.User.ContactType.Email)
         {
-            var any = await _data.User.UserEmail.AnyAsync(verificationCode.Contact);
+            emailId = await _data.Email.Email.GetIdAsync(verificationCode.Contact);
 
-            if (any) throw new DataMismatchException(nameof(verifyRegisterRequest.Contact));
+            if (emailId != default)
+            {
+                var any = await _data.User.UserEmail.AnyAsync(emailId);
+
+                if (any) throw new DataMismatchException(nameof(verifyRegisterRequest.Contact));
+            }
         }
 
 
@@ -120,7 +127,7 @@ public class VerifyRegisterBusiness(
         }
 
 
-        await _data.Transaction.BeginAsync(_data.User, _data.Audit, _data.Person, _data.Verification, _data.Session, _data.Event);
+        await _data.Transaction.BeginAsync(_data.User, _data.Email, _data.Audit, _data.Person, _data.Verification, _data.Session, _data.Event);
 
         var user = new Entity.User.User
         {
@@ -139,9 +146,23 @@ public class VerifyRegisterBusiness(
 
         if (verificationCode.ContactType == Entity.User.ContactType.Email)
         {
+            if (emailId == default)
+            {
+                emailId = _data.IdGenerator.Email.EmailId;
+
+                var email = new Entity.Email.Email
+                {
+                    Address = verifyRegisterRequest.Contact,
+                    Id = emailId,
+                    Verified = "1",
+                };
+
+                await _data.Email.Email.AddAsync(email);
+            }
+
             var userEmail = new UserEmail
             {
-                Address = verifyRegisterRequest.Contact,
+                EmailId = emailId,
                 Id = _data.IdGenerator.User.UserEmailId,
                 UserId = user.Id,
             };

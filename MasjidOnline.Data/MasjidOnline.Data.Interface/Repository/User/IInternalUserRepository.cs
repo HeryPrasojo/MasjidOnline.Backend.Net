@@ -1,7 +1,7 @@
 using System;
 using System.Threading.Tasks;
 using MasjidOnline.Data.Interface.ViewModel.Repository;
-using MasjidOnline.Data.Interface.ViewModel.User.Internal;
+using MasjidOnline.Data.Interface.ViewModel.User.InternalUser;
 using MasjidOnline.Entity.User;
 
 namespace MasjidOnline.Data.Interface.Repository.User;

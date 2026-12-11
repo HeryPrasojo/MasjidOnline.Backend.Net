@@ -17,13 +17,15 @@ public class UserEmailRepository(DbContext _dbContext) : IUserEmailRepository
         await _dbSet.AddAsync(userEmail);
     }
 
-    public async Task<bool> AnyAsync(string emailAddress)
+    public async Task<bool> AnyAsync(int emailId)
     {
-        var pair = emailAddress.Split('@');
+        return await _dbSet.AnyAsync(e => e.EmailId == emailId);
+    }
 
-        var pair0 = pair[0].Split('+');
 
-        return await _dbSet.AnyAsync(e => (e.Address == $"{pair0[0]}@{pair[1]}") || EF.Functions.Like(e.Address, $"{pair0[0]}+%@{pair[1]}"));
+    public async Task<int> GetEmailIdAsync(int id)
+    {
+        return await _dbSet.Where(e => e.Id == id).Select(e => e.EmailId).FirstOrDefaultAsync();
     }
 
     public async Task<int> GetMaxIdAsync()
@@ -32,27 +34,19 @@ public class UserEmailRepository(DbContext _dbContext) : IUserEmailRepository
     }
 
 
-    public async Task<string?> GetAddressAsync(int id)
+    public async Task<int> GetUserIdAsync(int emailId)
     {
-        return await _dbSet.Where(e => e.Id == id)
-            .Select(e => e.Address)
-            .FirstOrDefaultAsync();
-    }
-
-    public async Task<int> GetUserIdAsync(string emailAddress)
-    {
-        return await _dbSet.Where(e => e.Address == emailAddress)
+        return await _dbSet.Where(e => e.EmailId == emailId)
             .Select(e => e.UserId)
             .FirstOrDefaultAsync();
     }
 
-
-    public async Task<IEnumerable<ForInternalUserView>?> GetForInternalUserViewAsync(IEnumerable<int> ids)
+    public async Task<IEnumerable<ForInternalUserView>> GetForInternalUserViewAsync(IEnumerable<int> ids)
     {
-        return await _dbSet.Where(e => ids.Any(i => i == e.Id))
+        return await _dbSet.Where(e => ids.Contains(e.Id))
             .Select(e => new ForInternalUserView
             {
-                Address = e.Address,
+                EmailId = e.EmailId,
                 Id = e.Id,
             })
             .ToArrayAsync();

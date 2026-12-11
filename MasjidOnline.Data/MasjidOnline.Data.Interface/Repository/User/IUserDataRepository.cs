@@ -10,7 +10,7 @@ public interface IUserDataRepository
     Task AddAsync(UserData userData);
     Task<bool> AnyAsync(int userId);
     Task<ApplicationCulture?> GetApplicationCultureAsync(int userId);
-    Task<IEnumerable<ForInternalUserView>?> GetForInternalUserViewAsync(IEnumerable<int> userIds);
+    Task<IEnumerable<ForInternalUserView>> GetForInternalUserViewAsync(IEnumerable<int> userIds);
     Task<int?> GetMainEmailIdAsync(int userId);
     void SetApplicationCulture(int userId, ApplicationCulture applicationCulture);
 }

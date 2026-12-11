@@ -24,7 +24,12 @@ public class AddBusiness(
         addRequest.Contact = _service.FieldValidator.ValidateRequiredTextDb255(addRequest.Contact);
 
 
-        var userId = await _data.User.UserEmail.GetUserIdAsync(addRequest.Contact);
+        var emailId = await _data.Email.Email.GetIdAsync(addRequest.Contact);
+
+        if (emailId == default) throw new InputMismatchException(nameof(addRequest.Contact));
+
+
+        var userId = await _data.User.UserEmail.GetUserIdAsync(emailId);
 
         if (userId == default) throw new InputMismatchException(nameof(addRequest.Contact));
 

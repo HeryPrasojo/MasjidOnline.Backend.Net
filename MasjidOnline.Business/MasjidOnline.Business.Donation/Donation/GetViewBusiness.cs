@@ -47,7 +47,12 @@ public class GetViewBusiness(IService _service) : IGetViewBusiness
 
             var mainEmailId = await _data.User.UserData.GetMainEmailIdAsync(approval.UserId);
 
-            var emailAddress = await _data.User.UserEmail.GetAddressAsync(mainEmailId!.Value);
+            var emailId = await _data.User.UserEmail.GetEmailIdAsync(mainEmailId!.Value);
+
+            if (emailId == default) throw new DataMismatchException($"mainEmailId: {mainEmailId.Value}");
+
+
+            var emailAddress = await _data.Email.Email.GetAddressAsync(emailId);
 
 
             response.Data.RequestBy = person.Name + " (" + emailAddress + ")";

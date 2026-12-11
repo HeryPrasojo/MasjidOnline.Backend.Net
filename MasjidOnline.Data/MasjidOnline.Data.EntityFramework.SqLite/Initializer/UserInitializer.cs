@@ -58,7 +58,7 @@ public class UserInitializer(
             CREATE TABLE UserEmail
             (
                 Id INTEGER PRIMARY KEY,
-                Address TEXT NOT NULL,
+                EmailId INTEGER NOT NULL,
                 UserId INTEGER NOT NULL
             )";
 

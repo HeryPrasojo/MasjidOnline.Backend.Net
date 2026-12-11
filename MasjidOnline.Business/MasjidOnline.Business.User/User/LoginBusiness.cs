@@ -42,14 +42,19 @@ public class LoginBusiness(IAuthorizationBusiness _authorizationBusiness, IServi
         if (!isCaptchaVerified) throw new InputMismatchException(nameof(loginRequest.CaptchaToken));
 
 
-
-        var userId = contactType switch
+        int userId;
+        if (contactType == Entity.User.ContactType.Email)
         {
-            Entity.User.ContactType.Email => await _data.User.UserEmail.GetUserIdAsync(loginRequest.Contact),
-            _ => throw new ErrorException(nameof(contactType)),
-        };
+            var emailId = await _data.Email.Email.GetIdAsync(loginRequest.Contact);
+            if (emailId == default) throw new InputMismatchException(nameof(loginRequest.Contact));
 
-        if (userId == default) throw new InputMismatchException(nameof(loginRequest.Contact) + " or " + nameof(loginRequest.Password));
+            userId = await _data.User.UserEmail.GetUserIdAsync(emailId);
+            if (userId == default) throw new InputMismatchException(nameof(loginRequest.Contact));
+        }
+        else
+        {
+            throw new ErrorException(nameof(contactType));
+        }
 
 
         var user = await _data.User.User.GetForLoginAsync(userId);

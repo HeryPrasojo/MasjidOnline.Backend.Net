@@ -85,7 +85,12 @@ public class VerifySetPasswordBusiness(IOptionsMonitor<BusinessOptions> _options
 
         if (verificationCode.ContactType == Entity.User.ContactType.Email)
         {
-            var userId = await _data.User.UserEmail.GetUserIdAsync(verificationCode.Contact);
+            var emailId = await _data.Email.Email.GetIdAsync(verificationCode.Contact);
+
+            if (emailId == default) throw new InputMismatchException(nameof(verifySetPasswordRequest.Contact));
+
+
+            var userId = await _data.User.UserEmail.GetUserIdAsync(emailId);
 
             if (userId != verificationCode.UserId) throw new InputMismatchException(nameof(verifySetPasswordRequest.Contact));
         }

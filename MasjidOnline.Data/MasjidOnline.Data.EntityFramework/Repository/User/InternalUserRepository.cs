@@ -3,7 +3,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using MasjidOnline.Data.Interface.Repository.User;
 using MasjidOnline.Data.Interface.ViewModel.Repository;
-using MasjidOnline.Data.Interface.ViewModel.User.Internal;
+using MasjidOnline.Data.Interface.ViewModel.User.InternalUser;
 using MasjidOnline.Entity.User;
 using Microsoft.EntityFrameworkCore;
 

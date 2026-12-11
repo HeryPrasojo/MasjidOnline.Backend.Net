@@ -4,5 +4,5 @@ public class UserEmailLog : Log<UserEmailLogType>
 {
     public required int UserId { get; set; }
 
-    public required string Address { get; set; }
+    public required int EmailId { get; set; }
 }

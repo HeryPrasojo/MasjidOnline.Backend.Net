@@ -1,6 +1,6 @@
 using MasjidOnline.Entity.User;
 
-namespace MasjidOnline.Data.Interface.ViewModel.User.Internal;
+namespace MasjidOnline.Data.Interface.ViewModel.User.InternalUser;
 
 public class ForApprove
 {

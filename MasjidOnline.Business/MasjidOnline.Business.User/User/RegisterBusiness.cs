@@ -43,14 +43,18 @@ public class RegisterBusiness(
         if (!isCaptchaVerified) throw new InputMismatchException(nameof(registerRequest.CaptchaToken));
 
 
-        var any = contactType switch
+        if (contactType == Entity.User.ContactType.Email)
         {
-            // hack low should we ignore period (.) symbols?
-            Entity.User.ContactType.Email => await _data.User.UserEmail.AnyAsync(registerRequest.Contact),
-            _ => throw new InputInvalidException(nameof(registerRequest.Contact)),
-        };
+            var emailId = await _data.Email.Email.GetIdAsync(registerRequest.Contact);
 
-        if (any) throw new InputMismatchException(_service.Localization["Contact already exists", session.CultureInfo]);
+            if (emailId != default)
+            {
+                var any = await _data.User.UserEmail.AnyAsync(emailId);
+
+                if (any) throw new InputMismatchException(_service.Localization["Contact already exists", session.CultureInfo]);
+            }
+        }
+        else throw new InputInvalidException(nameof(registerRequest.Contact));
 
 
         var utcNow = DateTime.UtcNow;

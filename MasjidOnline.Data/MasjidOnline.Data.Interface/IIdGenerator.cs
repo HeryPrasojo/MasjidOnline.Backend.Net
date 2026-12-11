@@ -10,6 +10,7 @@ public interface IIdGenerator
     IAuditIdGenerator Audit { get; }
     IAuthorizationIdGenerator Authorization { get; }
     IContactListIdGenerator ContactList { get; }
+    IEmailIdGenerator Email { get; }
     IEventIdGenerator Event { get; }
     IDonationIdGenerator Donation { get; }
     IPaymentIdGenerator Payment { get; }

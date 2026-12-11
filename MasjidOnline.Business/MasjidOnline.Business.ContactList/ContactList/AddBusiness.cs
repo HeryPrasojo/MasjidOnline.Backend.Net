@@ -12,6 +12,7 @@ namespace MasjidOnline.Business.ContactList.ContactList;
 
 public class AddBusiness(IAuthorizationBusiness _authorizationBusiness, IService _service) : IAddBusiness
 {
+    // todo rename data to _data
     public async Task<Response> AddAsync(Model.Session.Session session, IData data, AddRequest? addRequest)
     {
         _authorizationBusiness.AuthorizeNonAnonymous(session);

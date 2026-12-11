@@ -37,8 +37,7 @@ public class GetViewBusiness(IAuthorizationBusiness _authorizationBusiness, ISer
 
         if (internalUser.UpdateUserId.HasValue) userIds.Add(internalUser.UpdateUserId.Value);
 
-        var userDatas = await _data.User.UserData.GetForInternalUserViewAsync(userIds)
-            ?? throw new DataMismatchException(nameof(userIds));
+        var userDatas = await _data.User.UserData.GetForInternalUserViewAsync(userIds);
 
 
         var userEmailIds = new List<int>();
@@ -101,37 +100,43 @@ public class GetViewBusiness(IAuthorizationBusiness _authorizationBusiness, ISer
 
                 if (userEmailIds.Count > 0)
                 {
-                    var userEmails = await _data.User.UserEmail.GetForInternalUserViewAsync(userEmailIds)
-                        ?? throw new DataMismatchException(nameof(userEmailIds));
+                    var userEmails = await _data.User.UserEmail.GetForInternalUserViewAsync(userEmailIds);
+
+                    var emailIds = userEmails.Select(e => e.EmailId);
+
+                    var emails = await _data.Email.Email.GetForUserInternalViewAsync(emailIds);
 
 
-                    var userEmail = userEmails.FirstOrDefault(e => e.Id == userData.MainContactId);
+                    var userUserEmail = userEmails.FirstOrDefault(e => e.Id == userData.MainContactId)
+                        ?? throw new DataMismatchException($"{nameof(userData.MainContactId)}: {userData.MainContactId}");
 
-                    if (userEmail != default)
-                    {
-                        contact = userEmail.Address;
-                        contactType = Entity.User.ContactType.Email;
-                    }
+                    var userEmail = emails.FirstOrDefault(e => e.Id == userUserEmail.EmailId)
+                        ?? throw new DataMismatchException($"{nameof(userUserEmail.EmailId)}: {userUserEmail.EmailId}");
+
+                    contact = userEmail.Address;
+                    contactType = Entity.User.ContactType.Email;
 
 
-                    var addUserEmail = userEmails.FirstOrDefault(e => e.Id == addUserData.MainContactId);
+                    var addUserEmail = userEmails.FirstOrDefault(e => e.Id == addUserData.MainContactId)
+                        ?? throw new DataMismatchException($"{nameof(addUserData.MainContactId)}: {addUserData.MainContactId}");
 
-                    if (addUserEmail != default)
-                    {
-                        addContact = addUserEmail.Address;
-                        addContactType = Entity.User.ContactType.Email;
-                    }
+                    var addEmail = emails.FirstOrDefault(e => e.Id == addUserEmail.EmailId)
+                        ?? throw new DataMismatchException($"{nameof(addUserEmail.EmailId)}: {addUserEmail.EmailId}");
+
+                    addContact = addEmail.Address;
+                    addContactType = Entity.User.ContactType.Email;
 
 
                     if (updateUserData != default)
                     {
-                        var updateUserEmail = userEmails.FirstOrDefault(e => e.Id == updateUserData.MainContactId);
+                        var updateUserEmail = userEmails.FirstOrDefault(e => e.Id == updateUserData.MainContactId)
+                            ?? throw new DataMismatchException($"{nameof(updateUserData.MainContactId)}: {updateUserData.MainContactId}");
 
-                        if (updateUserEmail != default)
-                        {
-                            editContact = updateUserEmail.Address;
-                            editContactType = Entity.User.ContactType.Email;
-                        }
+                        var updateEmail = emails.FirstOrDefault(e => e.Id == updateUserEmail.EmailId)
+                            ?? throw new DataMismatchException($"{nameof(updateUserEmail.EmailId)}: {updateUserEmail.EmailId}");
+
+                        editContact = updateEmail.Address;
+                        editContactType = Entity.User.ContactType.Email;
                     }
                 }
 
@@ -143,10 +148,10 @@ public class GetViewBusiness(IAuthorizationBusiness _authorizationBusiness, ISer
                     ResultCode = ResponseResultCode.Success,
                     Data = new()
                     {
-                        AddContact = addContact ?? throw new DataMismatchException(nameof(addContact)),
+                        AddContact = addContact,
                         AddContactType = _service.Localization[Mapper.Mapper.User.ContactType[addContactType], session.CultureInfo],
                         AddPersonName = addPerson.Name,
-                        Contact = contact ?? throw new DataMismatchException(nameof(contact)),
+                        Contact = contact,
                         ContactType = _service.Localization[Mapper.Mapper.User.ContactType[contactType], session.CultureInfo],
                         DateTime = _service.Localization[internalUser.DateTime, session.CultureInfo, "yyyy MMM d, HH:mm"],
                         Description = internalUser.Description,

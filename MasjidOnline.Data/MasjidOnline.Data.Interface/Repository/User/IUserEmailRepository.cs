@@ -8,9 +8,9 @@ namespace MasjidOnline.Data.Interface.Repository.User;
 public interface IUserEmailRepository
 {
     Task AddAsync(UserEmail userEmail);
-    Task<bool> AnyAsync(string emailAddress);
-    Task<string?> GetAddressAsync(int id);
-    Task<IEnumerable<ForInternalUserView>?> GetForInternalUserViewAsync(IEnumerable<int> ids);
+    Task<int> GetEmailIdAsync(int id);
+    Task<int> GetUserIdAsync(int emailId);
+    Task<IEnumerable<ForInternalUserView>> GetForInternalUserViewAsync(IEnumerable<int> ids);
     Task<int> GetMaxIdAsync();
-    Task<int> GetUserIdAsync(string emailAddress);
+    Task<bool> AnyAsync(int emailId);
 }

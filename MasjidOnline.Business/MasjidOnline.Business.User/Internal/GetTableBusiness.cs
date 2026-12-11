@@ -6,7 +6,7 @@ using MasjidOnline.Business.Model.User.Internal;
 using MasjidOnline.Business.User.Interface.Internal;
 using MasjidOnline.Data.Interface;
 using MasjidOnline.Data.Interface.ViewModel.Repository;
-using MasjidOnline.Data.Interface.ViewModel.User.Internal;
+using MasjidOnline.Data.Interface.ViewModel.User.InternalUser;
 using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.User.Internal;
