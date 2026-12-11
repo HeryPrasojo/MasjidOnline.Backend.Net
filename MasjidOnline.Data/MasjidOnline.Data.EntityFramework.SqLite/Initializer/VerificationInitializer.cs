@@ -34,7 +34,7 @@ public class VerificationInitializer(
                 DateTime TEXT NOT NULL,
                 Type INTEGER NOT NULL,
                 ContactType INTEGER NOT NULL,
-                Contact TEXT NOT NULL COLLATE NOCASE,
+                ContactId INTEGER NOT NULL,
                 UseDateTime TEXT
             )";
 

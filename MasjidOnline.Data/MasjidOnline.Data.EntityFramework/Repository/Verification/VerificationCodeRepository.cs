@@ -35,9 +35,9 @@ public class VerificationCodeRepository(DbContext _dbContext) : IVerificationCod
         return await _dbSet.Where(e => e.Code.SequenceEqual(code))
             .Select(e => new ViewByCode
             {
-                Contact = e.Contact,
                 ContactType = e.ContactType,
                 DateTime = e.DateTime,
+                ContactId = e.ContactId,
                 Id = e.Id,
                 UseDateTime = e.UseDateTime,
                 UserId = e.UserId,
@@ -46,9 +46,9 @@ public class VerificationCodeRepository(DbContext _dbContext) : IVerificationCod
             .FirstOrDefaultAsync();
     }
 
-    public async Task<int> GetLastIdByContactAsync(ContactType contactType, string contact)
+    public async Task<int> GetLastIdByContactAsync(ContactType contactType, int contactId)
     {
-        return await _dbSet.Where(e => (e.ContactType == contactType) && (e.Contact == contact))
+        return await _dbSet.Where(e => (e.ContactType == contactType) && (e.ContactId == contactId))
             .OrderByDescending(e => e.Id)
             .Select(e => e.Id)
             .FirstOrDefaultAsync();

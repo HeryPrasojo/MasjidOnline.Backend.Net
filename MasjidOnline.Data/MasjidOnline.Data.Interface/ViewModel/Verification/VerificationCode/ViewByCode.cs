@@ -16,7 +16,7 @@ public class ViewByCode
 
     public required ContactType ContactType { get; set; }
 
-    public required string Contact { get; set; }
+    public required int ContactId { get; set; }
 
     public required DateTime? UseDateTime { get; set; }
 }

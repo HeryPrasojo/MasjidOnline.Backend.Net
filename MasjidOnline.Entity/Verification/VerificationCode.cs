@@ -17,7 +17,7 @@ public class VerificationCode
 
     public ContactType ContactType { get; set; }
 
-    public string Contact { get; set; } = default!;
+    public int ContactId { get; set; }
 
 
     public DateTime? UseDateTime { get; set; }

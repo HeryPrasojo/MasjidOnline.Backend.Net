@@ -54,10 +54,14 @@ public class VerifySetPasswordBusiness(IOptionsMonitor<BusinessOptions> _options
 
         if (verificationCode.ContactType == Entity.User.ContactType.Email)
         {
-            verificationCode.Contact = _service.FieldValidator.ValidateRequiredEmailAddress(verificationCode.Contact);
-        }
+            verifySetPasswordRequest.Contact = _service.FieldValidator.ValidateRequiredEmailAddress(verifySetPasswordRequest.Contact);
 
-        if (verificationCode.Contact != verifySetPasswordRequest.Contact) throw new InputMismatchException(nameof(verifySetPasswordRequest.Contact));
+            var verificationEmailAddress = await _data.Email.Email.GetAddressAsync(verificationCode.ContactId);
+
+            if (verificationEmailAddress == default) throw new InputMismatchException(nameof(verifySetPasswordRequest.Contact));
+
+            if (verificationEmailAddress != verifySetPasswordRequest.Contact) throw new InputMismatchException(nameof(verifySetPasswordRequest.Contact));
+        }
 
         if (verificationCode.Type != VerificationCodeType.Password) throw new InputMismatchException(nameof(verifySetPasswordRequest.PasswordCode));
 
@@ -85,12 +89,9 @@ public class VerifySetPasswordBusiness(IOptionsMonitor<BusinessOptions> _options
 
         if (verificationCode.ContactType == Entity.User.ContactType.Email)
         {
-            var emailId = await _data.Email.Email.GetIdAsync(verificationCode.Contact);
+            var userId = await _data.User.UserEmail.GetUserIdAsync(verificationCode.ContactId);
 
-            if (emailId == default) throw new InputMismatchException(nameof(verifySetPasswordRequest.Contact));
-
-
-            var userId = await _data.User.UserEmail.GetUserIdAsync(emailId);
+            if (userId == default) throw new InputMismatchException(nameof(verifySetPasswordRequest.Contact));
 
             if (userId != verificationCode.UserId) throw new InputMismatchException(nameof(verifySetPasswordRequest.Contact));
         }

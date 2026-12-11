@@ -43,13 +43,30 @@ public class RegisterBusiness(
         if (!isCaptchaVerified) throw new InputMismatchException(nameof(registerRequest.CaptchaToken));
 
 
+        await _data.Transaction.BeginAsync(_data.Email, _data.Verification);
+
+        int contactId;
+
         if (contactType == Entity.User.ContactType.Email)
         {
-            var emailId = await _data.Email.Email.GetIdAsync(registerRequest.Contact);
+            contactId = await _data.Email.Email.GetIdAsync(registerRequest.Contact);
 
-            if (emailId != default)
+            if (contactId == default)
             {
-                var any = await _data.User.UserEmail.AnyAsync(emailId);
+                contactId = _data.IdGenerator.Email.EmailId;
+
+                var email = new Entity.Email.Email
+                {
+                    Address = registerRequest.Contact,
+                    Id = contactId,
+                    Verified = "1",
+                };
+
+                await _data.Email.Email.AddAsync(email);
+            }
+            else
+            {
+                var any = await _data.User.UserEmail.AnyAsync(contactId);
 
                 if (any) throw new InputMismatchException(_service.Localization["Contact already exists", session.CultureInfo]);
             }
@@ -57,20 +74,20 @@ public class RegisterBusiness(
         else throw new InputInvalidException(nameof(registerRequest.Contact));
 
 
-        var utcNow = DateTime.UtcNow;
-
         var verificationCode = new VerificationCode
         {
-            Contact = registerRequest.Contact,
+            ContactId = contactId,
             ContactType = contactType,
             Code = _service.Hash512.RandomByteArray,
-            DateTime = utcNow,
+            DateTime = DateTime.UtcNow,
             Id = _data.IdGenerator.Verification.VerificationCodeId,
             UserId = Constant.UserId.Anonymous,
             Type = VerificationCodeType.Register,
         };
 
-        await _data.Verification.VerificationCode.AddAndSaveAsync(verificationCode);
+        await _data.Verification.VerificationCode.AddAsync(verificationCode);
+
+        await _data.Transaction.CommitAsync();
 
 
         var codeBase64Url = _service.Encryption256kService.EncryptBase64Url(verificationCode.Code.AsSpan());

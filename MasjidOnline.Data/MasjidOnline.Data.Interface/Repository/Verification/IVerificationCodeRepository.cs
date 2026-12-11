@@ -11,7 +11,7 @@ public interface IVerificationCodeRepository
     Task AddAndSaveAsync(VerificationCode verificationCode);
     Task AddAsync(VerificationCode verificationCode);
     Task<ViewByCode?> GetByCodeAsync(byte[] code);
-    Task<int> GetLastIdByContactAsync(ContactType contactType, string contact);
+    Task<int> GetLastIdByContactAsync(ContactType contactType, int contactId);
     Task<int> GetLastIdByUserIdAsync(int userId);
     Task<int> GetMaxIdAsync();
     void SetUseDateTime(int id, DateTime useDateTime);

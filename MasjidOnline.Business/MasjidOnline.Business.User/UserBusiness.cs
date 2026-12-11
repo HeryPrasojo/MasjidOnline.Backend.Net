@@ -203,7 +203,7 @@ public class UserBusiness(
 
         var verificationCode = new VerificationCode
         {
-            Contact = email.Address,
+            ContactId = email.Id,
             ContactType = ContactType.Email,
             Code = _service.Hash512.RandomByteArray,
             DateTime = utcNow,

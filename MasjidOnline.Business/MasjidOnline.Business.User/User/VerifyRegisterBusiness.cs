@@ -62,12 +62,21 @@ public class VerifyRegisterBusiness(
 
         if (verificationCode.ContactType != contactType) throw new InputMismatchException(nameof(verifyRegisterRequest.RegisterCode));
 
+        int verifyRegisterRequestContactId = default;
+
         if (verificationCode.ContactType == Entity.User.ContactType.Email)
         {
-            verificationCode.Contact = _service.FieldValidator.ValidateRequiredEmailAddress(verificationCode.Contact);
+            verifyRegisterRequest.Contact = _service.FieldValidator.ValidateRequiredEmailAddress(verifyRegisterRequest.Contact);
+
+            verifyRegisterRequestContactId = await _data.Email.Email.GetIdAsync(verifyRegisterRequest.Contact);
+
+            if (verifyRegisterRequestContactId == default)
+                throw new InputMismatchException(_service.Localization["Contact not match", session.CultureInfo]);
+
+            if (verifyRegisterRequestContactId != verificationCode.ContactId)
+                throw new InputMismatchException(_service.Localization["Contact not match", session.CultureInfo]);
         }
 
-        if (verificationCode.Contact != verifyRegisterRequest.Contact) throw new InputMismatchException(_service.Localization["Contact not match", session.CultureInfo]);
 
         if (verificationCode.Type != VerificationCodeType.Register) throw new InputMismatchException(nameof(verifyRegisterRequest.RegisterCode));
 
@@ -81,25 +90,18 @@ public class VerifyRegisterBusiness(
         if (expireDateTime < utcNow) throw new InputMismatchException(nameof(verifyRegisterRequest.RegisterCode));
 
 
-        var id = await _data.Verification.VerificationCode.GetLastIdByContactAsync(verificationCode.ContactType, verificationCode.Contact);
+        var id = await _data.Verification.VerificationCode.GetLastIdByContactAsync(verificationCode.ContactType, verificationCode.ContactId);
 
         if (id == default) throw new InputMismatchException(nameof(verifyRegisterRequest.RegisterCode));
 
         if (id != verificationCode.Id) throw new InputMismatchException(nameof(verifyRegisterRequest.RegisterCode));
 
 
-        int emailId = default;
-
         if (verificationCode.ContactType == Entity.User.ContactType.Email)
         {
-            emailId = await _data.Email.Email.GetIdAsync(verificationCode.Contact);
+            var any = await _data.User.UserEmail.AnyAsync(verifyRegisterRequestContactId);
 
-            if (emailId != default)
-            {
-                var any = await _data.User.UserEmail.AnyAsync(emailId);
-
-                if (any) throw new DataMismatchException(nameof(verifyRegisterRequest.Contact));
-            }
+            if (any) throw new DataMismatchException(nameof(verifyRegisterRequest.Contact));
         }
 
 
@@ -146,23 +148,9 @@ public class VerifyRegisterBusiness(
 
         if (verificationCode.ContactType == Entity.User.ContactType.Email)
         {
-            if (emailId == default)
-            {
-                emailId = _data.IdGenerator.Email.EmailId;
-
-                var email = new Entity.Email.Email
-                {
-                    Address = verifyRegisterRequest.Contact,
-                    Id = emailId,
-                    Verified = "1",
-                };
-
-                await _data.Email.Email.AddAsync(email);
-            }
-
             var userEmail = new UserEmail
             {
-                EmailId = emailId,
+                EmailId = verifyRegisterRequestContactId,
                 Id = _data.IdGenerator.User.UserEmailId,
                 UserId = user.Id,
             };
