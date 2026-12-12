@@ -25,18 +25,25 @@ public class GetViewBusiness(IAuthorizationBusiness _authorizationBusiness, ISer
         var contactList = await data.ContactList.ContactList.GetViewAsync(session.UserId, viewRequest.Id.Value)
             ?? throw new InputMismatchException($"{nameof(viewRequest.Id)}: {viewRequest.Id}");
 
-        var emails = await data.ContactList.ContactListEmail.GetEmailsAsync(contactList.Id);
+        var contactLists = await data.ContactList.ContactListEmail.GetViewsAsync(contactList.Id);
+        var emails = await data.Email.Email.GetForContactListViewAsync(contactLists.Select(e => e.EmailId));
 
         return new()
         {
             ResultCode = ResponseResultCode.Success,
             Data = new()
             {
-                Emails = emails.Select(e => new ViewEmailResponse
+                Emails = contactLists.Select(e =>
                 {
-                    Id = e.Id,
-                    ContactListId = e.ContactListId,
-                    Email = e.Email,
+                    var email = emails.FirstOrDefault(emailView => emailView.Id == e.EmailId)
+                        ?? throw new DataMismatchException($"EmailId: {e.EmailId}");
+
+                    return new ViewEmailResponse
+                    {
+                        Id = e.Id,
+                        ContactListId = e.ContactListId,
+                        Email = email.Address,
+                    };
                 }),
                 Id = contactList.Id,
                 Name = contactList.Name,

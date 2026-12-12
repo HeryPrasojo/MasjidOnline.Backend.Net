@@ -4,5 +4,5 @@ public class ContactListEmailLog : Log<ContactListEmailLogType>
 {
     public required int ContactListEmailId { get; set; }
     public int ContactListId { get; set; }
-    public string Email { get; set; } = default!;
+    public int EmailId { get; set; }
 }

@@ -17,9 +17,9 @@ public class ContactListEmailRepository(DbContext _dbContext) : IContactListEmai
         await _dbSet.AddAsync(contactListEmail);
     }
 
-    public async Task<bool> AnyAsync(IEnumerable<int> contactListIds, string email)
+    public async Task<bool> AnyAsync(IEnumerable<int> contactListIds, int emailId)
     {
-        return await _dbSet.AnyAsync(e => contactListIds.Contains(e.ContactListId) && (e.Email == email));
+        return await _dbSet.AnyAsync(e => contactListIds.Contains(e.ContactListId) && (e.EmailId == emailId));
     }
 
     public async Task DeleteAsync(int contactListId)
@@ -36,13 +36,13 @@ public class ContactListEmailRepository(DbContext _dbContext) : IContactListEmai
         _dbSet.RemoveRange(contactListEmails);
     }
 
-    public async Task<IEnumerable<View>> GetEmailsAsync(int contactListId)
+    public async Task<IEnumerable<View>> GetViewsAsync(int contactListId)
     {
         return await _dbSet.Where(e => e.ContactListId == contactListId)
             .Select(e => new View
             {
                 ContactListId = e.ContactListId,
-                Email = e.Email,
+                EmailId = e.EmailId,
                 Id = e.Id,
             })
             .ToArrayAsync();

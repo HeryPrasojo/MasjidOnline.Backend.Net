@@ -8,8 +8,8 @@ namespace MasjidOnline.Data.Interface.Repository.ContactList;
 public interface IContactListEmailRepository
 {
     Task AddAsync(ContactListEmail contactListEmail);
-    Task<bool> AnyAsync(IEnumerable<int> contactListIds, string email);
+    Task<bool> AnyAsync(IEnumerable<int> contactListIds, int emailId);
     Task DeleteAsync(int contactListId);
-    Task<IEnumerable<View>> GetEmailsAsync(int contactListId);
+    Task<IEnumerable<View>> GetViewsAsync(int contactListId);
     Task<IEnumerable<int>> GetIdsByContactListIdAsync(int contactListId);
 }

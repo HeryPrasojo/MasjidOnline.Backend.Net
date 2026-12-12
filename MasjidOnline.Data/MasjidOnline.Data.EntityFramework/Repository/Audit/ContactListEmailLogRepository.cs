@@ -24,7 +24,7 @@ public class ContactListEmailLogRepository(DbContext _dbContext) : IContactListE
 
             ContactListEmailId = contactListEmail.Id,
             ContactListId = contactListEmail.ContactListId,
-            Email = contactListEmail.Email,
+            EmailId = contactListEmail.EmailId,
         };
 
         await _dbSet.AddAsync(contactListEmailLog);

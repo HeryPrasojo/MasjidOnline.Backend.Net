@@ -4,15 +4,14 @@ using System.Threading.Tasks;
 using MasjidOnline.Data.Interface.Repository.Email;
 using MasjidOnline.Data.Interface.ViewModel.Email;
 using Microsoft.EntityFrameworkCore;
-using EmailEntity = MasjidOnline.Entity.Email.Email;
 
 namespace MasjidOnline.Data.EntityFramework.Repository.Email;
 
 public class EmailRepository(DbContext _dbContext) : IEmailRepository
 {
-    private readonly DbSet<EmailEntity> _dbSet = _dbContext.Set<EmailEntity>();
+    private readonly DbSet<Entity.Email.Email> _dbSet = _dbContext.Set<Entity.Email.Email>();
 
-    public async Task AddAsync(EmailEntity email)
+    public async Task AddAsync(Entity.Email.Email email)
     {
         await _dbSet.AddAsync(email);
     }
@@ -24,10 +23,21 @@ public class EmailRepository(DbContext _dbContext) : IEmailRepository
             .FirstOrDefaultAsync();
     }
 
-    public async Task<IEnumerable<ForInternalUserView>> GetForUserInternalViewAsync(IEnumerable<int> ids)
+    public async Task<IEnumerable<ForContactListView>> GetForContactListViewAsync(IEnumerable<int> ids)
     {
         return await _dbSet.Where(e => ids.Contains(e.Id))
-            .Select(e => new ForInternalUserView
+            .Select(e => new ForContactListView
+            {
+                Address = e.Address,
+                Id = e.Id,
+            })
+            .ToArrayAsync();
+    }
+
+    public async Task<IEnumerable<ForUserInternalView>> GetForUserInternalViewAsync(IEnumerable<int> ids)
+    {
+        return await _dbSet.Where(e => ids.Contains(e.Id))
+            .Select(e => new ForUserInternalView
             {
                 Address = e.Address,
                 Id = e.Id,

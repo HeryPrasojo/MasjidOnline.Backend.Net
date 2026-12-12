@@ -23,18 +23,38 @@ public class AddBusiness(IAuthorizationBusiness _authorizationBusiness, IService
 
 
         var isContactEmailAddress = _service.FieldValidator.IsEmailAddress(addRequest.Contact);
+        var emailId = default(int);
 
         var ids = await data.ContactList.ContactList.GetIdsByUserIdAsync(session.UserId);
 
-        if (ids.Any())
+        if (isContactEmailAddress)
         {
-            var any = await data.ContactList.ContactListEmail.AnyAsync(ids, addRequest.Contact);
+            emailId = await data.Email.Email.GetIdAsync(addRequest.Contact);
 
-            if (any) return new() { ResultCode = ResponseResultCode.InputMismatch };
+            if (emailId != default && ids.Any())
+            {
+                var any = await data.ContactList.ContactListEmail.AnyAsync(ids, emailId);
+
+                if (any) return new() { ResultCode = ResponseResultCode.InputMismatch };
+            }
         }
 
 
-        await data.Transaction.BeginAsync(data.ContactList, data.Audit);
+        await data.Transaction.BeginAsync(data.ContactList, data.Email, data.Audit);
+
+        if (isContactEmailAddress && emailId == default)
+        {
+            emailId = data.IdGenerator.Email.EmailId;
+
+            var email = new Entity.Email.Email
+            {
+                Address = addRequest.Contact,
+                Id = emailId,
+                Verified = "1",
+            };
+
+            await data.Email.Email.AddAsync(email);
+        }
 
         var contactList = new Entity.ContactList.ContactList
         {
@@ -57,7 +77,7 @@ public class AddBusiness(IAuthorizationBusiness _authorizationBusiness, IService
             {
                 Id = data.IdGenerator.ContactList.ContactListId,
                 ContactListId = contactList.Id,
-                Email = addRequest.Contact,
+                EmailId = emailId,
             };
 
             await data.ContactList.ContactListEmail.AddAsync(contactListEmail);

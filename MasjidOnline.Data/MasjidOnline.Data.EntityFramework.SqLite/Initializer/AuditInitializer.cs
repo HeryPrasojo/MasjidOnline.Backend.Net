@@ -54,7 +54,7 @@ public class AuditInitializer(
 
                 ContactListEmailId INTEGER NOT NULL,
                 ContactListId INTEGER NOT NULL,
-                Email TEXT NOT NULL COLLATE NOCASE
+                EmailId INTEGER NOT NULL
             )";
 
         await _auditDataContext.Database.ExecuteSqlAsync(sql);

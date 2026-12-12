@@ -44,7 +44,7 @@ public class ContactListInitializer(
             (
                 Id INTEGER PRIMARY KEY,
                 ContactListId INTEGER NOT NULL,
-                Email TEXT NOT NULL COLLATE NOCASE
+                EmailId INTEGER NOT NULL
             )";
 
         await _contactListDataContext.Database.ExecuteSqlAsync(sql);
