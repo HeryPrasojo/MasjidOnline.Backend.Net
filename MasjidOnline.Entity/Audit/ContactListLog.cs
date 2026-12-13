@@ -5,5 +5,5 @@ public class ContactListLog : Log<ContactListLogType>
     public required int ContactListId { get; set; }
     public required int UserId { get; set; }
 
-    public required string Name { get; set; }
+    public string? Name { get; set; }
 }

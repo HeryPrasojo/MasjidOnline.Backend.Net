@@ -36,7 +36,7 @@ public class AuditInitializer(
                 ContactListId INTEGER NOT NULL,
                 UserId INTEGER NOT NULL,
                 ContactUserId INTEGER,
-                Name TEXT NOT NULL COLLATE NOCASE
+                Name TEXT COLLATE NOCASE
             )";
 
         await _auditDataContext.Database.ExecuteSqlAsync(sql);
@@ -126,7 +126,7 @@ public class AuditInitializer(
                 LogUserId INTEGER NOT NULL,
 
                 UserId INTEGER NOT NULL,
-                Address TEXT NOT NULL
+                EmailId INTEGER NOT NULL
             )";
 
         await _auditDataContext.Database.ExecuteSqlAsync(sql);
