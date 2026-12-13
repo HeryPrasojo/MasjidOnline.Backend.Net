@@ -60,6 +60,21 @@ public class SessionRepository(DbContext _dbContext) : ISessionRepository
     }
 
 
+    public async Task SetDateTimeAsync(int id, DateTime dateTime)
+    {
+        var session = new Entity.Session.Session
+        {
+            DateTime = dateTime,
+            Id = id,
+        };
+
+        var entityEntry = _dbSet.Attach(session);
+
+        entityEntry.Property(e => e.DateTime).IsModified = true;
+
+        await _dbContext.SaveChangesAsync();
+    }
+
     public void SetUserId(int id, int userId, DateTime dateTime)
     {
         var session = new Entity.Session.Session

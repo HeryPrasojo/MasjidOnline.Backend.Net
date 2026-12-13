@@ -38,13 +38,18 @@ public class ConnectionHub(IBusiness _business) : Hub
         if (!result)
         {
             Context.Abort();
-
-            throw new ErrorException("Session removal fail");
         }
     }
 
     public override async Task OnDisconnectedAsync(Exception? exception)
     {
+        var httpContext = Context.GetHttpContext() ?? throw new ErrorException("GetHttpContext fail");
+
+        var _data = httpContext.RequestServices.GetServiceOrThrow<IData>();
+
+        await _business.Session.ExtendExpire.ExtendAsync(_data, Session);
+
+
         var result = _sessions.TryRemove(Context.ConnectionId, out var _);
 
         await base.OnDisconnectedAsync(exception);

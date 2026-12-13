@@ -10,4 +10,6 @@ public class SessionBusiness(IService _service) : ISessionBusiness
     public ISessionCreateBusiness Create { get; } = new SessionCreateBusiness(_service);
 
     public ISessionExpireBusiness Expire { get; } = new SessionExpireBusiness();
+
+    public ISessionExtendExpireBusiness ExtendExpire { get; } = new SessionExtendExpireBusiness();
 }
