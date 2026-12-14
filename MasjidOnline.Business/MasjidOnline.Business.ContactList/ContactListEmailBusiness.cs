@@ -9,4 +9,5 @@ namespace MasjidOnline.Business.ContactList;
 public class ContactListEmailBusiness(IAuthorizationBusiness _authorizationBusiness, IService _service) : IContactListEmailBusiness
 {
     public IAddBusiness Add { get; } = new AddBusiness(_authorizationBusiness, _service);
+    public IGetViewBusiness GetView { get; } = new GetViewBusiness(_authorizationBusiness, _service);
 }

@@ -41,10 +41,23 @@ public class ContactListEmailRepository(DbContext _dbContext) : IContactListEmai
         return await _dbSet.Where(e => e.ContactListId == contactListId)
             .Select(e => new View
             {
+                ContactListId = e.ContactListId,
                 EmailId = e.EmailId,
                 Id = e.Id,
             })
             .ToArrayAsync();
+    }
+
+    public async Task<View?> GetViewAsync(int id)
+    {
+        return await _dbSet.Where(e => e.Id == id)
+            .Select(e => new View
+            {
+                ContactListId = e.ContactListId,
+                EmailId = e.EmailId,
+                Id = e.Id,
+            })
+            .FirstOrDefaultAsync();
     }
 
     public async Task<IEnumerable<int>> GetIdsByContactListIdAsync(int contactListId)

@@ -66,6 +66,7 @@ static WebApplication BuildApplication(string[] args)
     webApplicationBuilder.Services.AddSignalR(
             hubOptions =>
         {
+            hubOptions.ClientTimeoutInterval = TimeSpan.FromSeconds(64);
             hubOptions.EnableDetailedErrors = webApplicationBuilder.Environment.IsDevelopment();
             hubOptions.KeepAliveInterval = TimeSpan.FromSeconds(32);
 

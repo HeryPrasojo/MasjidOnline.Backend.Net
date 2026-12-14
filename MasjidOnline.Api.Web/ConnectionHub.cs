@@ -2,7 +2,6 @@ using System;
 using System.Collections.Concurrent;
 using System.Threading.Tasks;
 using MasjidOnline.Business.Interface;
-using MasjidOnline.Business.Model.ContactListEmail;
 using MasjidOnline.Business.Model.Responses;
 using MasjidOnline.Business.Model.Session;
 using MasjidOnline.Data.Interface;
@@ -91,9 +90,16 @@ public class ConnectionHub(IBusiness _business) : Hub
 
     public async Task<Response> ContactListEmailAdd(
         IData _data,
-        AddRequest? addRequest)
+        Business.Model.ContactListEmail.AddRequest? addRequest)
     {
         return await _business.ContactList.Email.Add.AddAsync(Session, _data, addRequest);
+    }
+
+    public async Task<Response<Business.Model.ContactListEmail.ViewResponse>> ContactListEmailView(
+        IData _data,
+        Business.Model.ContactListEmail.ViewRequest? viewRequest)
+    {
+        return await _business.ContactList.Email.GetView.GetAsync(Session, _data, viewRequest);
     }
 
 
