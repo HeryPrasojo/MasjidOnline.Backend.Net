@@ -41,7 +41,6 @@ public class ContactListEmailRepository(DbContext _dbContext) : IContactListEmai
         return await _dbSet.Where(e => e.ContactListId == contactListId)
             .Select(e => new View
             {
-                ContactListId = e.ContactListId,
                 EmailId = e.EmailId,
                 Id = e.Id,
             })

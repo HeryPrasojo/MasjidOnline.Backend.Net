@@ -12,6 +12,5 @@ public class ViewResponse
 public class ViewEmailResponse
 {
     public required int Id { get; set; }
-    public required int ContactListId { get; set; }
     public required string Email { get; set; }
 }
