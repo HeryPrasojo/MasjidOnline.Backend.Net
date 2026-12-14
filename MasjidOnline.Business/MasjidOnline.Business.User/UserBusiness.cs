@@ -61,7 +61,6 @@ public class UserBusiness(
         {
             Address = mailOptions.DefaultFromAddress.ToLowerInvariant(),
             Id = _data.IdGenerator.Email.EmailId,
-            Verified = "1",
         };
 
         await _data.Email.Email.AddAsync(email);
@@ -122,7 +121,6 @@ public class UserBusiness(
         {
             Address = businessOptions.RootUserEmailAddress.ToLowerInvariant(),
             Id = _data.IdGenerator.Email.EmailId,
-            Verified = "1",
         };
 
         await _data.Email.Email.AddAsync(email);

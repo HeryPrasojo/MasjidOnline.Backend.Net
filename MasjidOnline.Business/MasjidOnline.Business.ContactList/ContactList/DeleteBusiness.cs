@@ -24,7 +24,7 @@ public class DeleteBusiness(IAuthorizationBusiness _authorizationBusiness, IServ
         deleteRequest.Id = _service.FieldValidator.ValidateRequiredPlus(deleteRequest.Id);
 
 
-        var any = await data.ContactList.ContactList.AnyForDeleteAsync(session.UserId, deleteRequest.Id.Value);
+        var any = await data.ContactList.ContactList.AnyAsync(deleteRequest.Id.Value, session.UserId);
 
         if (!any) throw new InputMismatchException($"{nameof(deleteRequest.Id)}: {deleteRequest.Id}");
 
@@ -42,7 +42,7 @@ public class DeleteBusiness(IAuthorizationBusiness _authorizationBusiness, IServ
 
         await data.Transaction.BeginAsync(data.ContactList, data.Audit);
 
-        await data.ContactList.ContactList.DeleteAsync(session.UserId, deleteRequest.Id.Value);
+        await data.ContactList.ContactList.DeleteAsync(deleteRequest.Id.Value, session.UserId);
 
         await data.ContactList.ContactListEmail.DeleteAsync(deleteRequest.Id.Value);
 

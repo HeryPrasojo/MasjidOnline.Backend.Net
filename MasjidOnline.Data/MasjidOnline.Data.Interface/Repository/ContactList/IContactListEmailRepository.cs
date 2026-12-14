@@ -12,4 +12,5 @@ public interface IContactListEmailRepository
     Task DeleteAsync(int contactListId);
     Task<IEnumerable<View>> GetViewsAsync(int contactListId);
     Task<IEnumerable<int>> GetIdsByContactListIdAsync(int contactListId);
+    Task<int> GetMaxIdAsync();
 }

@@ -59,7 +59,6 @@ public class RegisterBusiness(
                 {
                     Address = registerRequest.Contact,
                     Id = contactId,
-                    Verified = "1",
                 };
 
                 await _data.Email.Email.AddAsync(email);

@@ -17,12 +17,12 @@ public class ContactListRepository(DbContext _dbContext) : IContactListRepositor
         await _dbSet.AddAsync(contactList);
     }
 
-    public async Task<bool> AnyForDeleteAsync(int userId, int id)
+    public async Task<bool> AnyAsync(int id, int userId)
     {
         return await _dbSet.AnyAsync(e => (e.UserId == userId) && (e.Id == id));
     }
 
-    public async Task DeleteAsync(int userId, int id)
+    public async Task DeleteAsync(int id, int userId)
     {
         var contactList = new Entity.ContactList.ContactList
         {
@@ -61,7 +61,7 @@ public class ContactListRepository(DbContext _dbContext) : IContactListRepositor
             .ToArrayAsync();
     }
 
-    public async Task<ForSave?> GetForSaveAsync(int userId, int id)
+    public async Task<ForSave?> GetForSaveAsync(int id, int userId)
     {
         return await _dbSet.Where(e => (e.UserId == userId) && (e.Id == id))
             .Select(e => new ForSave
@@ -78,7 +78,7 @@ public class ContactListRepository(DbContext _dbContext) : IContactListRepositor
         entityEntry.Property(e => e.Name).IsModified = true;
     }
 
-    public async Task<View?> GetViewAsync(int userId, int id)
+    public async Task<View?> GetViewAsync(int id, int userId)
     {
         return await _dbSet.Where(e => (e.UserId == userId) && (e.Id == id))
             .Select(e => new View

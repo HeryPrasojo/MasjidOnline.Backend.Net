@@ -23,7 +23,7 @@ public class SaveBusiness(IAuthorizationBusiness _authorizationBusiness, IServic
         saveRequest.Id = _service.FieldValidator.ValidateRequiredPlus(saveRequest.Id);
         saveRequest.Name = _service.FieldValidator.ValidateRequiredTextDb255(saveRequest.Name);
 
-        var contactListView = await data.ContactList.ContactList.GetForSaveAsync(session.UserId, saveRequest.Id.Value)
+        var contactListView = await data.ContactList.ContactList.GetForSaveAsync(saveRequest.Id.Value, session.UserId)
             ?? throw new InputMismatchException($"{nameof(saveRequest.Id)}: {saveRequest.Id}");
 
         if (contactListView.Name == saveRequest.Name) return new()

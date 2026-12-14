@@ -22,7 +22,7 @@ public class GetViewBusiness(IAuthorizationBusiness _authorizationBusiness, ISer
         viewRequest = _service.FieldValidator.ValidateRequired(viewRequest);
         viewRequest.Id = _service.FieldValidator.ValidateRequiredPlus(viewRequest.Id);
 
-        var contactList = await data.ContactList.ContactList.GetViewAsync(session.UserId, viewRequest.Id.Value)
+        var contactList = await data.ContactList.ContactList.GetViewAsync(viewRequest.Id.Value, session.UserId)
             ?? throw new InputMismatchException($"{nameof(viewRequest.Id)}: {viewRequest.Id}");
 
         var contactLists = await data.ContactList.ContactListEmail.GetViewsAsync(contactList.Id);

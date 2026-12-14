@@ -53,4 +53,9 @@ public class ContactListEmailRepository(DbContext _dbContext) : IContactListEmai
             .Select(e => e.Id)
             .ToArrayAsync();
     }
+
+    public async Task<int> GetMaxIdAsync()
+    {
+        return await _dbSet.MaxAsync(e => (int?)e.Id) ?? 0;
+    }
 }
