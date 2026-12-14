@@ -25,6 +25,10 @@ public class ExceptionResponseBusiness : IExceptionResponseBusiness
         {
             exceptionResponse = new() { ResultCode = ResponseResultCode.InputMismatch };
         }
+        else if (exceptionType == typeof(DataMismatchException))
+        {
+            exceptionResponse = new() { ResultCode = ResponseResultCode.DataMismatch };
+        }
         else if (exceptionType == typeof(SessionExpireException))
         {
             exceptionResponse = new() { ResultCode = ResponseResultCode.SessionExpire };

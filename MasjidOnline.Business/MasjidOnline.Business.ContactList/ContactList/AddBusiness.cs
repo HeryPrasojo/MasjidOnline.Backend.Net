@@ -6,6 +6,7 @@ using MasjidOnline.Business.ContactList.Interface.ContactList;
 using MasjidOnline.Business.Model.ContactList;
 using MasjidOnline.Business.Model.Responses;
 using MasjidOnline.Data.Interface;
+using MasjidOnline.Library.Exceptions;
 using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.ContactList.ContactList;
@@ -34,7 +35,7 @@ public class AddBusiness(IAuthorizationBusiness _authorizationBusiness, IService
             {
                 var any = await _data.ContactList.ContactListEmail.AnyAsync(ids, emailId);
 
-                if (any) return new() { ResultCode = ResponseResultCode.InputMismatch };
+                if (any) throw new InputMismatchException(nameof(addRequest.Contact));
             }
         }
 

@@ -6,6 +6,7 @@ using MasjidOnline.Business.Model.Donation.Donation;
 using MasjidOnline.Business.Model.Responses;
 using MasjidOnline.Data.Interface;
 using MasjidOnline.Entity.Approval;
+using MasjidOnline.Library.Exceptions;
 using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.Donation.Donation;
@@ -23,19 +24,13 @@ public class RejectSuccessBusiness(IAuthorizationBusiness _authorizationBusiness
 
         var donationStatus = await _data.Donation.Donation.GetStatusAsync(rejectSuccessRequest.Id.Value);
 
-        if (donationStatus != Entity.Donation.DonationStatus.SuccessRequest) return new()
-        {
-            ResultCode = ResponseResultCode.InputMismatch,
-            ResultMessage = $"Status: {donationStatus}",
-        };
+        if (donationStatus != Entity.Donation.DonationStatus.SuccessRequest)
+            throw new InputMismatchException($"Status: {donationStatus}");
 
         var approvalId = await _data.Approval.Approval.GetIdAsync(ApprovalType.Donation, rejectSuccessRequest.Id.Value);
 
-        if (approvalId == default) return new()
-        {
-            ResultCode = ResponseResultCode.DataMismatch,
-            ResultMessage = $"Status: {donationStatus}",
-        };
+        if (approvalId == default)
+            throw new DataMismatchException($"Status: {donationStatus}");
 
         await _data.Transaction.BeginAsync(_data.Approval, _data.Donation, _data.Payment);
 

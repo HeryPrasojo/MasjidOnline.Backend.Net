@@ -33,7 +33,7 @@ public class AddBusiness(IAuthorizationBusiness _authorizationBusiness, IService
         {
             var any = await _data.ContactList.ContactListEmail.AnyAsync(contactListIds, emailId);
 
-            if (any) return new() { ResultCode = ResponseResultCode.InputMismatch };
+            if (any) throw new InputMismatchException(nameof(addRequest.Email));
         }
 
         await _data.Transaction.BeginAsync(_data.ContactList, _data.Email, _data.Audit);
