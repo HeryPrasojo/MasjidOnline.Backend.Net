@@ -36,6 +36,7 @@ public class AddBusiness(IAuthorizationBusiness _authorizationBusiness, IService
             if (any) throw new InputMismatchException(nameof(addRequest.Email));
         }
 
+
         await _data.Transaction.BeginAsync(_data.ContactList, _data.Email, _data.Audit);
 
         if (emailId == default)

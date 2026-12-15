@@ -30,7 +30,6 @@ public class EmailInitializer(
             (
                 Id INTEGER PRIMARY KEY,
                 Address TEXT NOT NULL COLLATE NOCASE,
-                Verified INTEGER NOT NULL
             )";
 
         await _emailDataContext.Database.ExecuteSqlAsync(sql);

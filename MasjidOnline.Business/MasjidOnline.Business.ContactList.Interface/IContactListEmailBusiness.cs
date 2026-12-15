@@ -6,4 +6,5 @@ public interface IContactListEmailBusiness
 {
     IAddBusiness Add { get; }
     IGetViewBusiness GetView { get; }
+    ISaveBusiness Save { get; }
 }

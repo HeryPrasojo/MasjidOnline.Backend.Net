@@ -10,4 +10,5 @@ public class ContactListEmailBusiness(IAuthorizationBusiness _authorizationBusin
 {
     public IAddBusiness Add { get; } = new AddBusiness(_authorizationBusiness, _service);
     public IGetViewBusiness GetView { get; } = new GetViewBusiness(_authorizationBusiness, _service);
+    public ISaveBusiness Save { get; } = new SaveBusiness(_authorizationBusiness, _service);
 }

@@ -102,6 +102,13 @@ public class ConnectionHub(IBusiness _business) : Hub
         return await _business.ContactList.Email.GetView.GetAsync(Session, _data, viewRequest);
     }
 
+    public async Task<Response> ContactListEmailSave(
+        IData _data,
+        Business.Model.ContactListEmail.SaveRequest? saveRequest)
+    {
+        return await _business.ContactList.Email.Save.SaveAsync(Session, _data, saveRequest);
+    }
+
 
     public async Task<Response> DonationDonationApproveFail(IData _data, Business.Model.Donation.Donation.ApproveFailRequest approveFailRequest)
     {

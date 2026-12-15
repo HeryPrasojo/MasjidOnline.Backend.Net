@@ -17,6 +17,13 @@ public class ContactListEmailRepository(DbContext _dbContext) : IContactListEmai
         await _dbSet.AddAsync(contactListEmail);
     }
 
+    public void Update(ContactListEmail contactListEmail)
+    {
+        _dbSet.Attach(contactListEmail)
+            .Property(e => e.EmailId)
+            .IsModified = true;
+    }
+
     public async Task<bool> AnyAsync(IEnumerable<int> contactListIds, int emailId)
     {
         return await _dbSet.AnyAsync(e => contactListIds.Contains(e.ContactListId) && (e.EmailId == emailId));
