@@ -43,6 +43,11 @@ public class ContactListEmailRepository(DbContext _dbContext) : IContactListEmai
         _dbSet.RemoveRange(contactListEmails);
     }
 
+    public void Delete(int id)
+    {
+        _dbSet.Remove(new ContactListEmail { Id = id });
+    }
+
     public async Task<IEnumerable<View>> GetViewsAsync(int contactListId)
     {
         return await _dbSet.Where(e => e.ContactListId == contactListId)

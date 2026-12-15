@@ -11,6 +11,7 @@ public interface IContactListEmailRepository
     void Update(ContactListEmail contactListEmail);
     Task<bool> AnyAsync(IEnumerable<int> contactListIds, int emailId);
     Task DeleteAsync(int contactListId);
+    void Delete(int id);
     Task<IEnumerable<View>> GetViewsAsync(int contactListId);
     Task<View?> GetViewAsync(int id);
     Task<IEnumerable<int>> GetIdsByContactListIdAsync(int contactListId);
