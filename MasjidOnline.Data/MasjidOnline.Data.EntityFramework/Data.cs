@@ -13,6 +13,7 @@ public class Data(IServiceProvider _serviceProvider) : MasjidOnline.Data.Data()
     private IApprovalDatabase? _approvalDatabase;
     private IAuditDatabase? _auditDatabase;
     private IAuthorizationDatabase? _authorizationDatabase;
+    private IChatDatabase? _chatDatabase;
     private ICaptchaDatabase? _captchaDatabase;
     private IContactListDatabase? _contactListDatabase;
     private IEventDatabase? _eventDatabase;
@@ -37,6 +38,21 @@ public class Data(IServiceProvider _serviceProvider) : MasjidOnline.Data.Data()
             }
 
             return _accountancyDatabase;
+        }
+    }
+
+    public override IChatDatabase Chat
+    {
+        get
+        {
+            if (_chatDatabase == default)
+            {
+                var dataContext = _serviceProvider.GetServiceOrThrow<ChatDataContext>();
+
+                _chatDatabase = new ChatDatabase(dataContext);
+            }
+
+            return _chatDatabase;
         }
     }
 

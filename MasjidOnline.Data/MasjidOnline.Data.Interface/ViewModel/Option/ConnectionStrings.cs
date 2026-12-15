@@ -10,6 +10,8 @@ public class ConnectionStrings
 
     public required string Authorization { get; set; }
 
+    public required string Chat { get; set; }
+
     public required string Captcha { get; set; }
 
     public required string ContactList { get; set; }

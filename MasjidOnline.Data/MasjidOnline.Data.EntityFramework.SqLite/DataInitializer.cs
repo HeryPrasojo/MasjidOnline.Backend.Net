@@ -10,6 +10,7 @@ public class DataInitializer(
     ApprovalDataContext _approvalDataContext,
     AuditDataContext _auditDataContext,
     AuthorizationDataContext _authorizationDataContext,
+    ChatDataContext _chatDataContext,
     CaptchaDataContext _captchaDataContext,
     ContactListDataContext _contactListDataContext,
     EventDataContext _eventDataContext,
@@ -33,6 +34,9 @@ public class DataInitializer(
 
     private readonly AuthorizationInitializer _authorizationInitializer =
         new(_authorizationDataContext, new DataDefinition<AuthorizationDataContext>(_authorizationDataContext));
+
+    private readonly ChatInitializer _chatInitializer =
+        new(_chatDataContext, new DataDefinition<ChatDataContext>(_chatDataContext));
 
     private readonly CaptchaInitializer _captchaInitializer =
         new(_captchaDataContext, new DataDefinition<CaptchaDataContext>(_captchaDataContext));
@@ -70,6 +74,7 @@ public class DataInitializer(
         await _approvalInitializer.InitializeDatabaseAsync(data);
         await _auditInitializer.InitializeDatabaseAsync(data);
         await _authorizationInitializer.InitializeDatabaseAsync(data);
+        await _chatInitializer.InitializeDatabaseAsync(data);
         await _captchaInitializer.InitializeDatabaseAsync(data);
         await _contactListInitializer.InitializeDatabaseAsync(data);
         await _eventInitializer.InitializeDatabaseAsync(data);

@@ -18,6 +18,7 @@ public class DataDefinition<TDataContext>(TDataContext _tDataContext) :
     IPersonDefinition,
     IEventDefinition,
     IEmailDefinition,
+    IChatDefinition,
     ISessionsDefinition,
     IDonationsDefinition,
     IUsersDefinition,
