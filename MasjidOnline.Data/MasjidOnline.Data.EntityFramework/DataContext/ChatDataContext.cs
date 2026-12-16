@@ -9,5 +9,9 @@ public class ChatDataContext(DbContextOptions _dbContextOptions) : DbContext(_db
     {
         base.OnModelCreating(modelBuilder);
         modelBuilder.Entity<ChatSetting>();
+        modelBuilder.Entity<Chat>();
+        modelBuilder.Entity<ChatMessage>();
+        modelBuilder.Entity<ChatReceipt>();
+        modelBuilder.Entity<ChatUser>();
     }
 }

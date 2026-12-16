@@ -14,6 +14,10 @@ public abstract class ChatInitializer(IChatDefinition _chatDefinition)
         if (!settingTableExists)
         {
             await CreateTableChatSettingAsync();
+            await CreateTableChatAsync();
+            await CreateTableChatMessageAsync();
+            await CreateTableChatReceiptAsync();
+            await CreateTableChatUserAsync();
 
             var chatSetting = new ChatSetting
             {
@@ -27,4 +31,8 @@ public abstract class ChatInitializer(IChatDefinition _chatDefinition)
     }
 
     protected abstract Task CreateTableChatSettingAsync();
+    protected abstract Task CreateTableChatAsync();
+    protected abstract Task CreateTableChatMessageAsync();
+    protected abstract Task CreateTableChatReceiptAsync();
+    protected abstract Task CreateTableChatUserAsync();
 }
