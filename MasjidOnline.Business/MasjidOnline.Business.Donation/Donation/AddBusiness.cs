@@ -100,8 +100,8 @@ public class AddBusiness(
 
                     var fileName = paymentFile.Id;
 
-                    var path = _optionsMonitor.CurrentValue.Directory.Donation + fileName;
-                    var temporaryPath = _optionsMonitor.CurrentValue.Directory.Donation + '_' + fileName;
+                    var path = _optionsMonitor.CurrentValue.Directory.Payment + fileName;
+                    var temporaryPath = _optionsMonitor.CurrentValue.Directory.Payment + '_' + fileName;
 
 
                     await _service.File.CreateAsync(file, temporaryPath);

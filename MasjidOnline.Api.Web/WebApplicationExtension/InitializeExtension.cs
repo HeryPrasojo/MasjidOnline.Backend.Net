@@ -28,7 +28,7 @@ internal static class InitializeExtension
 
         await data.IdGenerator.InitializeAsync(data);
 
-        service.Initialize([businessOptions.Directory.Donation]);
+        service.Initialize([businessOptions.Directory.Payment]);
 
         await business.InitializeAsync(data);
 
