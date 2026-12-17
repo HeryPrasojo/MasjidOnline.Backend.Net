@@ -31,6 +31,22 @@ public class EventInitializer(
         await _eventDataContext.Database.ExecuteSqlAsync(sql);
     }
 
+    protected override async Task CreateTableSchedulerAsync()
+    {
+        FormattableString sql = @$"
+            CREATE TABLE Scheduler
+            (
+                Id INTEGER PRIMARY KEY,
+                DateTime TEXT NOT NULL,
+                Type INTEGER NOT NULL,
+                StartDateTime TEXT NOT NULL,
+                StartedDateTime TEXT,
+                FinishedDateTime TEXT
+            )";
+
+        await _eventDataContext.Database.ExecuteSqlAsync(sql);
+    }
+
     protected override async Task CreateTableEventSettingAsync()
     {
         FormattableString sql = @$"

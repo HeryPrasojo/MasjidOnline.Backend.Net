@@ -10,6 +10,7 @@ public class EventDataContext(DbContextOptions _dbContextOptions) : DbContext(_d
         base.OnModelCreating(modelBuilder);
 
         modelBuilder.Entity<Exception>();
+        modelBuilder.Entity<Scheduler>();
         modelBuilder.Entity<UserLogin>();
 
         modelBuilder.Entity<EventSetting>();

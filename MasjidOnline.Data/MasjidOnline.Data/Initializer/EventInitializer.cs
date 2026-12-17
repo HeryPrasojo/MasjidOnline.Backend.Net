@@ -15,6 +15,7 @@ public abstract class EventInitializer(IEventDefinition _eventDefinition)
         {
             await CreateTableEventSettingAsync();
             await CreateTableExceptionAsync();
+            await CreateTableSchedulerAsync();
             await CreateTableUserLoginAsync();
 
 
@@ -32,5 +33,6 @@ public abstract class EventInitializer(IEventDefinition _eventDefinition)
     protected abstract Task CreateTableEventSettingAsync();
 
     protected abstract Task CreateTableExceptionAsync();
+    protected abstract Task CreateTableSchedulerAsync();
     protected abstract Task CreateTableUserLoginAsync();
 }

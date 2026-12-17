@@ -30,8 +30,6 @@ public class SessionAuthenticationBusiness(IService _service) : ISessionAuthenti
 
         if (sessionEntity == default)
         {
-            // hack log event
-
             throw new SessionExpireException("Session not found");
         }
 
