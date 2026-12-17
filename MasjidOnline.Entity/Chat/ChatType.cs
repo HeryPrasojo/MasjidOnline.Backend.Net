@@ -2,9 +2,9 @@
 
 public enum ChatType
 {
-    Inbox = 1,
+    Inbox = 10,
 
-    Personal = 2,
+    Personal = 20,
 
-    Group = 3,
+    Group = 30,
 }
