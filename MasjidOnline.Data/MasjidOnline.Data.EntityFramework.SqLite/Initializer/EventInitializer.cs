@@ -39,9 +39,7 @@ public class EventInitializer(
                 Id INTEGER PRIMARY KEY,
                 DateTime TEXT NOT NULL,
                 Type INTEGER NOT NULL,
-                StartDateTime TEXT NOT NULL,
-                StartedDateTime TEXT,
-                FinishedDateTime TEXT
+                FinishDateTime TEXT
             )";
 
         await _eventDataContext.Database.ExecuteSqlAsync(sql);

@@ -1,6 +1,5 @@
 namespace MasjidOnline.Business.Model.Responses;
 
-// todo use throw
 public enum ResponseResultCode
 {
     Success = 0,

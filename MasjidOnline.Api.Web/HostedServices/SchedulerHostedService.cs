@@ -3,6 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using MasjidOnline.Business.Interface;
 using MasjidOnline.Data.Interface;
+using MasjidOnline.Entity.Event;
 using MasjidOnline.Library.Extensions;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -13,79 +14,124 @@ public class SchedulerHostedService : IHostedService
 {
     private readonly IServiceProvider _serviceProvider;
     private readonly IBusiness _business;
-    private readonly Timer _timer; // hack separate hourly, daily, weekly, monthly, yearly.
+
+    private readonly Timer _timerHourly;
+    private readonly Timer _timerDaily;
 
     public SchedulerHostedService(IServiceProvider serviceProvider, IBusiness business)
     {
-        _timer = new(TimerCallbackAsync);
         _serviceProvider = serviceProvider;
         _business = business;
+
+
+        var utcNow = DateTime.UtcNow;
+
+        var nextHour = utcNow.AddHours(1);
+        nextHour = new DateTime(nextHour.Year, nextHour.Month, nextHour.Day, nextHour.Hour, 0, 0);
+
+        _timerHourly = new(TimerCallbackHourly, default, utcNow - nextHour, new TimeSpan(1, 0, 0));
+
+
+        var nextDay = utcNow.AddDays(1);
+        nextDay = new DateTime(nextDay.Year, nextDay.Month, nextDay.Day, 0, 0, 0);
+        _timerDaily = new(TimerCallbackDaily, default, utcNow - nextDay, new TimeSpan(1, 0, 0, 0));
     }
+
 
     public Task StartAsync(CancellationToken cancellationToken)
     {
-#if !DEBUG
-        ChangeTimer();
-#endif
-
         return Task.CompletedTask;
     }
 
     public async Task StopAsync(CancellationToken cancellationToken)
     {
-        await _timer.DisposeAsync();
+        await _timerHourly.DisposeAsync();
+        await _timerDaily.DisposeAsync();
     }
 
 
-    private void ChangeTimer()
-    {
-        var utcNow = DateTime.UtcNow;
-
-        var dueDateTime = new DateTime(utcNow.Year, utcNow.Month, utcNow.Day, utcNow.Hour, 0, 0).AddHours(1);
-
-        _timer.Change(dueDateTime - utcNow, TimeSpan.FromHours(1));
-    }
-
-    private async Task DoDailyAsync(IData _data)
-    {
-        await _business.Session.Expire.ExpireAsync(_data);
-    }
-
-    private static void DoHourly()
-    {
-    }
-
-    private async void TimerCallbackAsync(object? state)
+    void TimerCallbackHourly(object? state)
     {
         try
         {
-            _timer.Change(Timeout.Infinite, Timeout.Infinite);
-
             using var serviceScope = _serviceProvider.CreateScope();
 
             var _data = serviceScope.ServiceProvider.GetServiceOrThrow<IData>();
 
             try
             {
-                var utcNow = DateTime.UtcNow;
-
-                DoHourly();
-
-                if (utcNow.Hour == 0)
+                var scheduler = new Scheduler
                 {
-                    await DoDailyAsync(_data);
-                }
+                    DateTime = DateTime.UtcNow,
+                    Id = _data.IdGenerator.Event.SchedulerId,
+                    Type = SchedulerType.Hourly,
+                };
+
+                _data.Event.Scheduler.AddAndSaveAsync(scheduler)
+                    .Wait();
+
+
+
+                _data.Event.Scheduler.SetFinishDateTimeAndSaveAsync(scheduler.Id, DateTime.UtcNow)
+                    .Wait();
             }
-            catch (Exception exception)
+            catch (System.Exception exception)
             {
-                await _business.Event.Exception.LogAsync(_data, exception);
+                _business.Event.Exception.LogAsync(_data, exception)
+                    .Wait();
             }
         }
-        catch (Exception exception)
+        catch (System.Exception exception)
         {
             Console.WriteLine(exception);
         }
+    }
 
-        ChangeTimer();
+    void TimerCallbackDaily(object? state)
+    {
+        try
+        {
+            using var serviceScope = _serviceProvider.CreateScope();
+
+            var _data = serviceScope.ServiceProvider.GetServiceOrThrow<IData>();
+
+            try
+            {
+                var scheduler = new Scheduler
+                {
+                    DateTime = DateTime.UtcNow,
+                    Id = _data.IdGenerator.Event.SchedulerId,
+                    Type = SchedulerType.Daily,
+                };
+
+                _data.Event.Scheduler.AddAndSaveAsync(scheduler)
+                    .Wait();
+
+
+                try
+                {
+                    _business.Session.Expire.ExpireAsync(_data)
+                        .Wait();
+                }
+                catch (System.Exception exception)
+                {
+                    _business.Event.Exception.LogAsync(_data, exception)
+                        .Wait();
+                }
+
+
+                _data.Event.Scheduler.SetFinishDateTimeAndSaveAsync(scheduler.Id, DateTime.UtcNow)
+                    .Wait();
+            }
+            catch (System.Exception exception)
+            {
+                _business.Event.Exception.LogAsync(_data, exception)
+                    .Wait();
+            }
+        }
+        catch (System.Exception exception)
+        {
+            Console.WriteLine(exception);
+        }
     }
 }
