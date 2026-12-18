@@ -12,9 +12,11 @@ public static class ServiceCollectionExtensions
 {
     public static IServiceCollection AddService(this IServiceCollection services, IConfiguration configuration)
     {
-        services.Configure<CryptographyOptions>(configuration.GetSection("Cryptography"));
-        services.Configure<MailOptions>(configuration.GetSection("Mail"));
-        services.Configure<GoogleOptions>(configuration.GetSection("Google"));
+        var serviceSection = configuration.GetSection("Service");
+
+        services.Configure<CryptographyOptions>(serviceSection.GetSection("Cryptography"));
+        services.Configure<MailOptions>(serviceSection.GetSection("Mail"));
+        services.Configure<GoogleOptions>(serviceSection.GetSection("Google"));
 
         services.AddHttpClient(Constant.HttpClientName);
 
