@@ -2,7 +2,7 @@ namespace MasjidOnline.Service.Captcha.ReCaptcha;
 
 public class ReCaptchaOptions
 {
-    public required string ActionPrefix { get; set; }
-    public required string AssessmentsUri { get; set; }
-    public required string SecretKey { get; set; }
+    public string ActionPrefix { get; set; } = "D_";
+    public string AssessmentsUri { get; set; } = default!;
+    public string SecretKey { get; set; } = default!;
 }

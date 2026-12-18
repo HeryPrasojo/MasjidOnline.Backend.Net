@@ -2,6 +2,6 @@ namespace MasjidOnline.Business.Model.Options;
 
 public class DirectoryOptions
 {
-    public required string Payment { get; set; }
+    public string Payment { get; set; } = "/MasjidOnline/file/payment.development/";
 }
 

@@ -1,15 +1,14 @@
 using System.Threading.Tasks;
 using MasjidOnline.Data.Interface.Repository.Chat;
-using ChatEntity = MasjidOnline.Entity.Chat.Chat;
 using Microsoft.EntityFrameworkCore;
 
 namespace MasjidOnline.Data.EntityFramework.Repository.Chat;
 
 public class ChatRepository(DbContext _dbContext) : IChatRepository
 {
-    private readonly DbSet<ChatEntity> _dbSet = _dbContext.Set<ChatEntity>();
+    private readonly DbSet<Entity.Chat.Chat> _dbSet = _dbContext.Set<Entity.Chat.Chat>();
 
-    public async Task AddAsync(ChatEntity chat)
+    public async Task AddAsync(Entity.Chat.Chat chat)
     {
         await _dbSet.AddAsync(chat);
     }

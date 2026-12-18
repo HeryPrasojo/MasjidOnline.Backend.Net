@@ -2,5 +2,5 @@
 
 public class GoogleOptions
 {
-    public required ReCaptchaOptions ReCaptcha { get; set; }
+    public ReCaptchaOptions ReCaptcha { get; set; } = new();
 }

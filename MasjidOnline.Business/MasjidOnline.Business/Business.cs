@@ -25,7 +25,6 @@ using Microsoft.Extensions.Options;
 
 namespace MasjidOnline.Business;
 
-// hack low add sealed
 public sealed class Business : IBusiness
 {
     public Business(
