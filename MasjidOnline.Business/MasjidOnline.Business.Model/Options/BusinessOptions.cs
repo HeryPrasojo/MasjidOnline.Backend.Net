@@ -2,8 +2,6 @@ namespace MasjidOnline.Business.Model.Options;
 
 public class BusinessOptions
 {
-    public required string RootPersonName { get; set; }
-
     public UriOptions Uri { get; set; } = new();
 
     /// <summary>

@@ -48,6 +48,9 @@ public sealed class UserBusiness(
         if (userOptions.RootEmailAddress.IsNullOrEmptyOrWhiteSpace())
             throw new ApplicationException($"{nameof(userOptions.RootEmailAddress)}");
 
+        if (userOptions.RootPersonName.IsNullOrEmptyOrWhiteSpace())
+            throw new ApplicationException($"{nameof(userOptions.RootPersonName)}");
+
         var utcNow = DateTime.UtcNow;
 
         var user = new Entity.User.User
@@ -157,7 +160,7 @@ public sealed class UserBusiness(
         person = new Person
         {
             Id = _data.IdGenerator.Person.PersonId,
-            Name = businessOptions.RootPersonName,
+            Name = userOptions.RootPersonName,
             UserId = user.Id,
         };
 
