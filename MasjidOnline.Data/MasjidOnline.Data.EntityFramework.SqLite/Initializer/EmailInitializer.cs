@@ -29,7 +29,7 @@ public class EmailInitializer(
             CREATE TABLE Email
             (
                 Id INTEGER PRIMARY KEY,
-                Address TEXT NOT NULL COLLATE NOCASE,
+                Address TEXT NOT NULL COLLATE NOCASE
             )";
 
         await _emailDataContext.Database.ExecuteSqlAsync(sql);

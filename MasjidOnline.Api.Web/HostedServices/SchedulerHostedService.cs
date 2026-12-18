@@ -29,12 +29,12 @@ public class SchedulerHostedService : IHostedService
         var nextHour = utcNow.AddHours(1);
         nextHour = new DateTime(nextHour.Year, nextHour.Month, nextHour.Day, nextHour.Hour, 0, 0);
 
-        _timerHourly = new(TimerCallbackHourly, default, utcNow - nextHour, new TimeSpan(1, 0, 0));
+        _timerHourly = new(TimerCallbackHourly, default, nextHour - utcNow, new TimeSpan(1, 0, 0));
 
 
         var nextDay = utcNow.AddDays(1);
         nextDay = new DateTime(nextDay.Year, nextDay.Month, nextDay.Day, 0, 0, 0);
-        _timerDaily = new(TimerCallbackDaily, default, utcNow - nextDay, new TimeSpan(1, 0, 0, 0));
+        _timerDaily = new(TimerCallbackDaily, default, nextDay - utcNow, new TimeSpan(1, 0, 0, 0));
     }
 
 
