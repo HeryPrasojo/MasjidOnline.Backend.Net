@@ -12,6 +12,7 @@ using MasjidOnline.Business.Event.Interface;
 using MasjidOnline.Business.Interface;
 using MasjidOnline.Business.Model.Options;
 using MasjidOnline.Business.Model.Payment;
+using MasjidOnline.Business.Model.User;
 using MasjidOnline.Business.Payment;
 using MasjidOnline.Business.Payment.Interface;
 using MasjidOnline.Business.Session;
@@ -31,6 +32,7 @@ public sealed class Business : IBusiness
     public Business(
         IOptionsMonitor<BusinessOptions> _businessOptionsMonitor,
         IOptionsMonitor<PaymentOptions> _paymentOptionsMonitor,
+        IOptionsMonitor<UserOptions> _userOptionsMonitor,
         IOptionsMonitor<MailOptions> _mailOptionsMonitor,
         IHostEnvironment _hostEnvironment,
         IService _service
@@ -45,7 +47,7 @@ public sealed class Business : IBusiness
         Donation = new DonationBusiness(_paymentOptionsMonitor, Authorization, _service);
         Payment = new PaymentBusiness(_service);
         Session = new SessionBusiness(_service);
-        User = new UserBusiness(_businessOptionsMonitor, _mailOptionsMonitor, Authorization, _service);
+        User = new UserBusiness(_userOptionsMonitor, _businessOptionsMonitor, _mailOptionsMonitor, Authorization, _service);
     }
 
     public IAccountancyBusiness Accountancy { get; }

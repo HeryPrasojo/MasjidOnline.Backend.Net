@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using MasjidOnline.Business.Authorization.Interface;
 using MasjidOnline.Business.Model;
 using MasjidOnline.Business.Model.Options;
+using MasjidOnline.Business.Model.User;
 using MasjidOnline.Business.User.Interface;
 using MasjidOnline.Data.Interface;
 using MasjidOnline.Entity.Authorization;
@@ -17,6 +18,7 @@ using Microsoft.Extensions.Options;
 namespace MasjidOnline.Business.User;
 
 public sealed class UserBusiness(
+    IOptionsMonitor<UserOptions> _userOptionsMonitor,
     IOptionsMonitor<BusinessOptions> _businessOptionsMonitor,
     IOptionsMonitor<MailOptions> _mailOptionsMonitor,
     IAuthorizationBusiness _authorizationBusiness,
@@ -41,8 +43,10 @@ public sealed class UserBusiness(
         var businessOptions = _businessOptionsMonitor.CurrentValue;
         var mailOptions = _mailOptionsMonitor.CurrentValue;
 
-        if (businessOptions.RootUserEmailAddress.IsNullOrEmptyOrWhiteSpace())
-            throw new ApplicationException($"{nameof(businessOptions.RootUserEmailAddress)}");
+        var userOptions = _userOptionsMonitor.CurrentValue;
+
+        if (userOptions.RootEmailAddress.IsNullOrEmptyOrWhiteSpace())
+            throw new ApplicationException($"{nameof(userOptions.RootEmailAddress)}");
 
         var utcNow = DateTime.UtcNow;
 
@@ -119,7 +123,7 @@ public sealed class UserBusiness(
 
         email = new Entity.Email.Email
         {
-            Address = businessOptions.RootUserEmailAddress.ToLowerInvariant(),
+            Address = userOptions.RootEmailAddress.ToLowerInvariant(),
             Id = _data.IdGenerator.Email.EmailId,
         };
 

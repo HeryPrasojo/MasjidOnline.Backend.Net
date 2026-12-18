@@ -1,5 +1,7 @@
+using System;
 using MasjidOnline.Business.Interface;
 using MasjidOnline.Business.Model.Payment;
+using MasjidOnline.Business.Model.User;
 using MasjidOnline.Business.Session;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -10,7 +12,11 @@ public static class ServiceCollectionExtensions
 {
     public static IServiceCollection AddBusiness(this IServiceCollection services, IConfiguration configuration)
     {
-        services.Configure<PaymentOptions>(configuration.GetSection("Business").GetSection("Payment"));
+        var businessSection = configuration.GetSection("Business")
+            ?? throw new ApplicationException("Get Business section fail");
+
+        services.Configure<PaymentOptions>(businessSection.GetSection("Payment"));
+        services.Configure<UserOptions>(businessSection.GetSection("User"));
 
         services.AddSingleton<IBusiness, Business>();
 
