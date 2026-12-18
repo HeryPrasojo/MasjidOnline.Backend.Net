@@ -1,7 +1,7 @@
 using System;
 using System.Threading.Tasks;
 using MasjidOnline.Business.Interface;
-using MasjidOnline.Business.Model.Options;
+using MasjidOnline.Business.Model.Payment;
 using MasjidOnline.Data.Interface;
 using MasjidOnline.Library.Extensions;
 using MasjidOnline.Service.Interface;
@@ -22,13 +22,17 @@ internal static class InitializeExtension
         var service = serviceScope.ServiceProvider.GetServiceOrThrow<IService>();
         var business = serviceScope.ServiceProvider.GetServiceOrThrow<IBusiness>();
 
-        var businessOptions = webApplication.Configuration.Get<BusinessOptions>() ?? throw new ApplicationException($"Get {nameof(BusinessOptions)} fail");
+        var businessSection = webApplication.Configuration.GetSection("Business")
+            ?? throw new ApplicationException($"Get Business section fail");
+
+        var paymentOptions = businessSection.GetSection("Payment").Get<PaymentOptions>()
+            ?? throw new ApplicationException($"Get {nameof(PaymentOptions)} fail");
 
         await dataInitializer.InitializeAsync(data);
 
         await data.IdGenerator.InitializeAsync(data);
 
-        service.Initialize([businessOptions.Directory.Payment]);
+        service.Initialize([paymentOptions.FileDirectory]);
 
         await business.InitializeAsync(data);
 

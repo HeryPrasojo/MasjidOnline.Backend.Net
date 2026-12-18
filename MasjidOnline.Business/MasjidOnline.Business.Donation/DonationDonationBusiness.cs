@@ -2,7 +2,7 @@ using MasjidOnline.Business.Authorization.Interface;
 using MasjidOnline.Business.Donation.Donation;
 using MasjidOnline.Business.Donation.Interface;
 using MasjidOnline.Business.Donation.Interface.Donation;
-using MasjidOnline.Business.Model.Options;
+using MasjidOnline.Business.Model.Payment;
 using Microsoft.Extensions.Options;
 
 namespace MasjidOnline.Business.Donation;
@@ -10,7 +10,7 @@ namespace MasjidOnline.Business.Donation;
 public sealed class DonationDonationBusiness(
     IAuthorizationBusiness _authorizationBusiness,
     Service.Interface.IService _service,
-    IOptionsMonitor<BusinessOptions> _optionsMonitor
+    IOptionsMonitor<PaymentOptions> _optionsMonitor
     ) : IDonationDonationBusiness
 {
     public IAddBusiness Add { get; } = new AddBusiness(_authorizationBusiness, _service, _optionsMonitor);

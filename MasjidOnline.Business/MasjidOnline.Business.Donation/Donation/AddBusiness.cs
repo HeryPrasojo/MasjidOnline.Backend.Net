@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using MasjidOnline.Business.Authorization.Interface;
 using MasjidOnline.Business.Donation.Interface.Donation;
 using MasjidOnline.Business.Model.Donation.Donation;
-using MasjidOnline.Business.Model.Options;
+using MasjidOnline.Business.Model.Payment;
 using MasjidOnline.Business.Model.Payment.Payment;
 using MasjidOnline.Business.Model.Responses;
 using MasjidOnline.Data.Interface;
@@ -20,7 +20,7 @@ namespace MasjidOnline.Business.Donation.Donation;
 public sealed class AddBusiness(
     IAuthorizationBusiness _authorizationBusiness,
     IService _service,
-    IOptionsMonitor<BusinessOptions> _optionsMonitor) : IAddBusiness
+    IOptionsMonitor<PaymentOptions> _optionsMonitor) : IAddBusiness
 {
     public async Task<Response> AddAsync(IData _data, Model.Session.Session session, AddRequest? addRequest)
     {
@@ -100,8 +100,8 @@ public sealed class AddBusiness(
 
                     var fileName = paymentFile.Id;
 
-                    var path = _optionsMonitor.CurrentValue.Directory.Payment + fileName;
-                    var temporaryPath = _optionsMonitor.CurrentValue.Directory.Payment + '_' + fileName;
+                    var path = _optionsMonitor.CurrentValue.FileDirectory + fileName;
+                    var temporaryPath = _optionsMonitor.CurrentValue.FileDirectory + '_' + fileName;
 
 
                     await _service.File.CreateAsync(file, temporaryPath);

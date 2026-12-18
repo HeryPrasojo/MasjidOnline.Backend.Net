@@ -2,8 +2,6 @@ namespace MasjidOnline.Business.Model.Options;
 
 public class BusinessOptions
 {
-    public DirectoryOptions Directory { get; set; } = new();
-
     /// <summary>
     /// PaymentExpire
     /// </summary>
