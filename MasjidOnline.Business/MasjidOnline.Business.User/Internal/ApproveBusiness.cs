@@ -11,7 +11,7 @@ using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.User.Internal;
 
-public class ApproveBusiness(
+public sealed class ApproveBusiness(
     IAuthorizationBusiness _authorizationBusiness,
     IService _service) : IApproveBusiness
 {

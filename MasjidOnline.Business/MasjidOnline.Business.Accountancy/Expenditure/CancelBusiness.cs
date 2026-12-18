@@ -10,7 +10,7 @@ using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.Accountancy.Expenditure;
 
-public class CancelBusiness(IAuthorizationBusiness _authorizationBusiness, IService _service) : ICancelBusiness
+public sealed class CancelBusiness(IAuthorizationBusiness _authorizationBusiness, IService _service) : ICancelBusiness
 {
     public async Task<Response> CancelAsync(Model.Session.Session session, IData _data, CancelRequest? cancelRequest)
     {

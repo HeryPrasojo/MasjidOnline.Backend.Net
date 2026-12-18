@@ -8,7 +8,7 @@ using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.Accountancy.Expenditure;
 
-public class GetViewBusiness(IService _service) : IGetViewBusiness
+public sealed class GetViewBusiness(IService _service) : IGetViewBusiness
 {
     public async Task<Response<ViewResponse>> GetAsync(IData _data, ViewRequest? viewRequest)
     {

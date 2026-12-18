@@ -4,7 +4,7 @@ using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.Authorization;
 
-public class AuthorizationBusiness : IAuthorizationBusiness
+public sealed class AuthorizationBusiness : IAuthorizationBusiness
 {
     public AuthorizationBusiness(IService _service)
     {

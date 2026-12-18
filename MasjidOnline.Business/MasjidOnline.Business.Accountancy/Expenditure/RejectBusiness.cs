@@ -10,7 +10,7 @@ using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.Accountancy.Expenditure;
 
-public class RejectBusiness(IAuthorizationBusiness _authorizationBusiness, IService _service) : IRejectBusiness
+public sealed class RejectBusiness(IAuthorizationBusiness _authorizationBusiness, IService _service) : IRejectBusiness
 {
     public async Task<Response> RejectAsync(Model.Session.Session session, IData _data, RejectRequest? rejectRequest)
     {

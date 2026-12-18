@@ -9,7 +9,7 @@ using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.Authorization.Authorization.UserInternalPermission;
 
-public class UpdateBusiness(
+public sealed class UpdateBusiness(
     IAuthorizationBusiness _authorizationBusiness,
     IService _service) : IUpdateBusiness
 {

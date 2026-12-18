@@ -11,7 +11,7 @@ using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.ContactList.ContactList;
 
-public class DeleteBusiness(IAuthorizationBusiness _authorizationBusiness, IService _service) : IDeleteBusiness
+public sealed class DeleteBusiness(IAuthorizationBusiness _authorizationBusiness, IService _service) : IDeleteBusiness
 {
     public async Task<Response> DeleteAsync(
         Model.Session.Session session,

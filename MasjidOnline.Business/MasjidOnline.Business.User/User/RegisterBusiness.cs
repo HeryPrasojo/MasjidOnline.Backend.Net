@@ -15,7 +15,7 @@ using Microsoft.Extensions.Options;
 
 namespace MasjidOnline.Business.User.User;
 
-public class RegisterBusiness(
+public sealed class RegisterBusiness(
     IOptionsMonitor<BusinessOptions> _optionsMonitor,
     IAuthorizationBusiness _authorizationBusiness,
     IService _service) : IRegisterBusiness

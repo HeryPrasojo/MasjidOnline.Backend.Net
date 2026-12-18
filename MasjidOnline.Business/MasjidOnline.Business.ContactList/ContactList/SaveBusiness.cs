@@ -10,7 +10,7 @@ using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.ContactList.ContactList;
 
-public class SaveBusiness(IAuthorizationBusiness _authorizationBusiness, IService _service) : ISaveBusiness
+public sealed class SaveBusiness(IAuthorizationBusiness _authorizationBusiness, IService _service) : ISaveBusiness
 {
     public async Task<Response> SaveAsync(
         Model.Session.Session session,

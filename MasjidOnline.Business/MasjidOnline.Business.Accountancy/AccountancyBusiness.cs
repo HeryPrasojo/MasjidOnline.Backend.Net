@@ -2,7 +2,7 @@ using MasjidOnline.Business.Accountancy.Interface;
 
 namespace MasjidOnline.Business.Accountancy;
 
-public class AccountancyBusiness(
+public sealed class AccountancyBusiness(
     Authorization.Interface.IAuthorizationBusiness _authorizationBusiness,
     Service.Interface.IService _service
     ) : IAccountancyBusiness

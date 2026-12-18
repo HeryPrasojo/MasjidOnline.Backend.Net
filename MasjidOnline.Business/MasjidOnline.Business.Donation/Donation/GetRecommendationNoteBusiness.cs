@@ -8,7 +8,7 @@ using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.Donation.Donation;
 
-public class GetRecommendationNoteBusiness(IService _service) : IGetRecommendationNoteBusiness
+public sealed class GetRecommendationNoteBusiness(IService _service) : IGetRecommendationNoteBusiness
 {
     private const string _notesFormat = "0";
 

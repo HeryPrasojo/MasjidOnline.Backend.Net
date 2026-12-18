@@ -9,7 +9,7 @@ using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.Session;
 
-public class SessionCreateBusiness(IService _service) : ISessionCreateBusiness
+public sealed class SessionCreateBusiness(IService _service) : ISessionCreateBusiness
 {
     public async Task<Response<string>> CreateAsync(IData _data, Model.Session.Session session, CreateRequest createRequest)
     {

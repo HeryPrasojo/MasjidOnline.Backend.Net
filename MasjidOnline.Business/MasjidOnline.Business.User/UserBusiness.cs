@@ -16,7 +16,7 @@ using Microsoft.Extensions.Options;
 
 namespace MasjidOnline.Business.User;
 
-public class UserBusiness(
+public sealed class UserBusiness(
     IOptionsMonitor<BusinessOptions> _businessOptionsMonitor,
     IOptionsMonitor<MailOptions> _mailOptionsMonitor,
     IAuthorizationBusiness _authorizationBusiness,

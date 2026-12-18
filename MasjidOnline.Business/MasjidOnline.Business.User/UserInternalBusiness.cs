@@ -5,7 +5,7 @@ using MasjidOnline.Business.User.Internal;
 namespace MasjidOnline.Business.User;
 
 // todo revoke
-public class UserInternalBusiness(
+public sealed class UserInternalBusiness(
     Authorization.Interface.IAuthorizationBusiness _authorizationBusiness,
     Service.Interface.IService _service
     ) : IUserInternalBusiness

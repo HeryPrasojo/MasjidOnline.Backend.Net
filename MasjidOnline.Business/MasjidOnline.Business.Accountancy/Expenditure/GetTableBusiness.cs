@@ -10,7 +10,7 @@ using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.Accountancy.Expenditure;
 
-public class GetTableBusiness(IService _service) : IGetTableBusiness
+public sealed class GetTableBusiness(IService _service) : IGetTableBusiness
 {
     public async Task<Response<TableResponse<TableResponseRecord>>> GetAsync(
         IData _data,

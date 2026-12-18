@@ -10,7 +10,7 @@ using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.Accountancy.Expenditure;
 
-public class ApproveBusiness(
+public sealed class ApproveBusiness(
     IAuthorizationBusiness _authorizationBusiness,
     IService _service) : IApproveBusiness
 {

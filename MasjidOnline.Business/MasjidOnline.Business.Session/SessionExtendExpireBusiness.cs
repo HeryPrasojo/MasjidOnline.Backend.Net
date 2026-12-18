@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Threading.Tasks;
 using MasjidOnline.Business.Session.Interface;
 using MasjidOnline.Data.Interface;
 
 namespace MasjidOnline.Business.Session;
 
-public class SessionExtendExpireBusiness : ISessionExtendExpireBusiness
+public sealed class SessionExtendExpireBusiness : ISessionExtendExpireBusiness
 {
     public async Task ExtendAsync(IData _data, Model.Session.Session session)
     {

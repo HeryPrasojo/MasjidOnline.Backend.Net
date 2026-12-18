@@ -8,7 +8,7 @@ using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.Donation.Donation;
 
-public class GetViewBusiness(IService _service) : IGetViewBusiness
+public sealed class GetViewBusiness(IService _service) : IGetViewBusiness
 {
     public async Task<Response<ViewResponse>> GetAsync(Model.Session.Session session, IData _data, ViewRequest? viewRequest)
     {

@@ -1,4 +1,4 @@
-﻿using MasjidOnline.Business.Authorization.Interface;
+using MasjidOnline.Business.Authorization.Interface;
 using MasjidOnline.Business.ContactList.ContactList;
 using MasjidOnline.Business.ContactList.Interface;
 using MasjidOnline.Business.ContactList.Interface.ContactList;
@@ -6,7 +6,7 @@ using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.ContactList;
 
-public class ContactListContactListBusiness(IAuthorizationBusiness _authorizationBusiness, IService _service) : IContactListContactListBusiness
+public sealed class ContactListContactListBusiness(IAuthorizationBusiness _authorizationBusiness, IService _service) : IContactListContactListBusiness
 {
     public Interface.ContactList.IAddBusiness Add { get; } = new ContactList.AddBusiness(_authorizationBusiness, _service);
     public IDeleteBusiness Delete { get; } = new DeleteBusiness(_authorizationBusiness, _service);

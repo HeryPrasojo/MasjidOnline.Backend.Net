@@ -3,7 +3,7 @@ using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.Session;
 
-public class SessionBusiness(IService _service) : ISessionBusiness
+public sealed class SessionBusiness(IService _service) : ISessionBusiness
 {
     public ISessionAuthenticationBusiness Authentication { get; } = new SessionAuthenticationBusiness(_service);
 

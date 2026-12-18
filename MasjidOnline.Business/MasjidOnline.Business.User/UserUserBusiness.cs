@@ -7,7 +7,7 @@ using Microsoft.Extensions.Options;
 
 namespace MasjidOnline.Business.User;
 
-public class UserUserBusiness(
+public sealed class UserUserBusiness(
     IOptionsMonitor<BusinessOptions> _optionsMonitor,
     IAuthorizationBusiness _authorizationBusiness,
     Service.Interface.IService _service

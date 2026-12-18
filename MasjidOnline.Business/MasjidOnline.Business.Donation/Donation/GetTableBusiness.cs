@@ -8,7 +8,7 @@ using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.Donation.Donation;
 
-public class GetTableBusiness(IService _service) : IGetTableBusiness
+public sealed class GetTableBusiness(IService _service) : IGetTableBusiness
 {
     public async Task<Response<TableResponse<TableResponseRecord>>> GetAsync(
         Model.Session.Session session,

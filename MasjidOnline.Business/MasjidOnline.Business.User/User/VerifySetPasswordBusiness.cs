@@ -15,7 +15,7 @@ using Microsoft.Extensions.Options;
 
 namespace MasjidOnline.Business.User.User;
 
-public class VerifySetPasswordBusiness(IOptionsMonitor<BusinessOptions> _optionsMonitor, IService _service) : IVerifySetPasswordBusiness
+public sealed class VerifySetPasswordBusiness(IOptionsMonitor<BusinessOptions> _optionsMonitor, IService _service) : IVerifySetPasswordBusiness
 {
     public async Task<Response<LoginResponse>> VerifyAsync(Model.Session.Session session, IData _data, VerifySetPasswordRequest? verifySetPasswordRequest)
     {

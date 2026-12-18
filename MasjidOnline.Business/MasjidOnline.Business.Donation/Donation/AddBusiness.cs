@@ -17,7 +17,7 @@ using Microsoft.Extensions.Options;
 
 namespace MasjidOnline.Business.Donation.Donation;
 
-public class AddBusiness(
+public sealed class AddBusiness(
     IAuthorizationBusiness _authorizationBusiness,
     IService _service,
     IOptionsMonitor<BusinessOptions> _optionsMonitor) : IAddBusiness

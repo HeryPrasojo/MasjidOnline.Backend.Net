@@ -11,7 +11,7 @@ using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.ContactList.ContactList;
 
-public class AddBusiness(IAuthorizationBusiness _authorizationBusiness, IService _service) : IAddBusiness
+public sealed class AddBusiness(IAuthorizationBusiness _authorizationBusiness, IService _service) : IAddBusiness
 {
     public async Task<Response> AddAsync(Model.Session.Session session, IData _data, AddRequest? addRequest)
     {

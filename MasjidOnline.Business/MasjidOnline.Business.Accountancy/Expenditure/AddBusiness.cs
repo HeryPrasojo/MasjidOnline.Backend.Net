@@ -9,7 +9,7 @@ using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.Accountancy.Expenditure;
 
-public class AddBusiness(
+public sealed class AddBusiness(
     IAuthorizationBusiness _authorizationBusiness,
     IService _service) : IAddBusiness
 {

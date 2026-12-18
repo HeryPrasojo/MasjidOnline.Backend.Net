@@ -11,7 +11,7 @@ using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.Donation.Donation;
 
-public class RejectSuccessBusiness(IAuthorizationBusiness _authorizationBusiness, IService _service) : IRejectSuccessBusiness
+public sealed class RejectSuccessBusiness(IAuthorizationBusiness _authorizationBusiness, IService _service) : IRejectSuccessBusiness
 {
     public async Task<Response> RejectAsync(Model.Session.Session session, IData _data, RejectSuccessRequest rejectSuccessRequest)
     {

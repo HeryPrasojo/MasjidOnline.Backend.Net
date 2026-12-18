@@ -6,7 +6,7 @@ using MasjidOnline.Data.Interface;
 
 namespace MasjidOnline.Business.Event;
 
-public class ExceptionEventBusiness : IExceptionEventBusiness
+public sealed class ExceptionEventBusiness : IExceptionEventBusiness
 {
     public async Task LogAsync(IData _data, Exception exception)
     {

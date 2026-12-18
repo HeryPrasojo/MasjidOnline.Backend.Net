@@ -7,7 +7,7 @@ using MasjidOnline.Data.Interface;
 
 namespace MasjidOnline.Business.User.User;
 
-public class LogoutBusiness : ILogoutBusiness
+public sealed class LogoutBusiness : ILogoutBusiness
 {
     public async Task<Response> LogoutAsync(Model.Session.Session session, IData _data)
     {

@@ -4,7 +4,7 @@ using MasjidOnline.Business.Accountancy.Interface.Expenditure;
 
 namespace MasjidOnline.Business.Accountancy;
 
-public class AccountancyExpenditureBusiness(
+public sealed class AccountancyExpenditureBusiness(
     Authorization.Interface.IAuthorizationBusiness _authorizationBusiness,
     Service.Interface.IService _service
     ) : IAccountancyExpenditureBusiness

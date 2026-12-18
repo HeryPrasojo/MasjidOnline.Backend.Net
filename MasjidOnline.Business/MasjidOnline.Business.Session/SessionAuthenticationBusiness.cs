@@ -8,7 +8,7 @@ using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.Session;
 
-public class SessionAuthenticationBusiness(IService _service) : ISessionAuthenticationBusiness
+public sealed class SessionAuthenticationBusiness(IService _service) : ISessionAuthenticationBusiness
 {
     public async Task AuthenticateAsync(
         Model.Session.Session session,

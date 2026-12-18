@@ -17,7 +17,7 @@ using Microsoft.Extensions.Options;
 
 namespace MasjidOnline.Business.User.User;
 
-public class VerifyRegisterBusiness(
+public sealed class VerifyRegisterBusiness(
     IOptionsMonitor<BusinessOptions> _optionsMonitor,
     IAuthorizationBusiness _authorizationBusiness,
     IService _service) : IVerifyRegisterBusiness

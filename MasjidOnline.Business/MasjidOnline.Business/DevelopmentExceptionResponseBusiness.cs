@@ -4,7 +4,7 @@ using MasjidOnline.Business.Model.Responses;
 
 namespace MasjidOnline.Business;
 
-public class DevelopmentExceptionResponseBusiness : ExceptionResponseBusiness, IExceptionResponseBusiness
+public sealed class DevelopmentExceptionResponseBusiness : ExceptionResponseBusiness, IExceptionResponseBusiness
 {
     public override ExceptionResponse Build(Exception exception)
     {

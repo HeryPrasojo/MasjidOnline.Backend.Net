@@ -1,10 +1,10 @@
-﻿using System.Threading.Tasks;
+using System.Threading.Tasks;
 using MasjidOnline.Business.Model.User.UserData;
 using MasjidOnline.Business.User.Interface.UserPreference;
 
 namespace MasjidOnline.Business.User.UserPreference;
 
-public class SetApplicationCultureBusiness : IUserPreference
+public sealed class SetApplicationCultureBusiness : IUserPreference
 {
     public async Task<ApplicationCulture> SetAsync(SetApplicationCultureRequest setApplicationCultureRequest)
     {

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading.Tasks;
 using MasjidOnline.Business.Authorization.Interface;
 using MasjidOnline.Business.Donation.Interface.Donation;
@@ -11,7 +11,7 @@ using MasjidOnline.Service.Interface;
 
 namespace MasjidOnline.Business.Donation.Donation;
 
-public class ApproveFailBusiness(IAuthorizationBusiness _authorizationBusiness, IService _service) : IApproveFailBusiness
+public sealed class ApproveFailBusiness(IAuthorizationBusiness _authorizationBusiness, IService _service) : IApproveFailBusiness
 {
     public async Task<Response> ApproveAsync(Model.Session.Session session, IData _data, ApproveFailRequest approveFailRequest)
     {
