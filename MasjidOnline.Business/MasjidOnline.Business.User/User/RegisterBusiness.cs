@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using MasjidOnline.Business.Authorization.Interface;
 using MasjidOnline.Business.Model;
 using MasjidOnline.Business.Model.Options;
+using MasjidOnline.Business.Model.User;
 using MasjidOnline.Business.Model.Responses;
 using MasjidOnline.Business.Model.User.User;
 using MasjidOnline.Business.User.Interface.User;
@@ -17,6 +18,7 @@ namespace MasjidOnline.Business.User.User;
 
 public sealed class RegisterBusiness(
     IOptionsMonitor<BusinessOptions> _optionsMonitor,
+    IOptionsMonitor<UserOptions> _userOptionsMonitor,
     IAuthorizationBusiness _authorizationBusiness,
     IService _service) : IRegisterBusiness
 {
@@ -92,8 +94,9 @@ public sealed class RegisterBusiness(
         var codeBase64Url = _service.Encryption256kService.EncryptBase64Url(verificationCode.Code.AsSpan());
 
         var businessOptions = _optionsMonitor.CurrentValue;
+        var userOptions = _userOptionsMonitor.CurrentValue;
 
-        var uri = businessOptions.Uri.WebOrigin + businessOptions.Uri.UserRegisterEmail + codeBase64Url;
+        var uri = businessOptions.Uri.WebOrigin + userOptions.RegisterEmailUrl + codeBase64Url;
 
         if (contactType == Entity.User.ContactType.Email)
         {

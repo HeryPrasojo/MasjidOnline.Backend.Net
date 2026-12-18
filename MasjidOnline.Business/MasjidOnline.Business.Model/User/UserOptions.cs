@@ -2,6 +2,10 @@
 
 public class UserOptions
 {
+    public string PasswordEmailUrl { get; set; } = "/upe?c=";
+
+    public string RegisterEmailUrl { get; set; } = "/vre?c=";
+
     public required string RootEmailAddress { get; set; }
 
     public required string RootPersonName { get; set; }
