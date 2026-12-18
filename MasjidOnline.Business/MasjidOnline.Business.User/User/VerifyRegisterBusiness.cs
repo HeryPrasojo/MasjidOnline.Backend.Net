@@ -2,8 +2,8 @@ using System;
 using System.Threading.Tasks;
 using MasjidOnline.Business.Authorization.Interface;
 using MasjidOnline.Business.Model.Authorization.UserInternalPermission;
-using MasjidOnline.Business.Model.Options;
 using MasjidOnline.Business.Model.Responses;
+using MasjidOnline.Business.Model.User;
 using MasjidOnline.Business.Model.User.User;
 using MasjidOnline.Business.User.Interface.User;
 using MasjidOnline.Data.Interface;
@@ -18,7 +18,7 @@ using Microsoft.Extensions.Options;
 namespace MasjidOnline.Business.User.User;
 
 public sealed class VerifyRegisterBusiness(
-    IOptionsMonitor<BusinessOptions> _optionsMonitor,
+    IOptionsMonitor<UserOptions> _optionsMonitor,
     IAuthorizationBusiness _authorizationBusiness,
     IService _service) : IVerifyRegisterBusiness
 {

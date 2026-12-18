@@ -27,7 +27,7 @@ public sealed class UserBusiness(
 {
     public IUserInternalBusiness Internal { get; } = new UserInternalBusiness(_authorizationBusiness, _service);
     public IUserPreferenceBusiness UserPreference { get; } = new UserPreferenceBusiness();
-    public IUserUserBusiness User { get; } = new UserUserBusiness(_businessOptionsMonitor, _authorizationBusiness, _service);
+    public IUserUserBusiness User { get; } = new UserUserBusiness(_businessOptionsMonitor, _userOptionsMonitor, _authorizationBusiness, _service);
 
 
     public async Task InitializeAsync(IData _data)
