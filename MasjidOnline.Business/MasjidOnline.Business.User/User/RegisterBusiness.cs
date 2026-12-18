@@ -96,7 +96,7 @@ public sealed class RegisterBusiness(
         var businessOptions = _optionsMonitor.CurrentValue;
         var userOptions = _userOptionsMonitor.CurrentValue;
 
-        var uri = businessOptions.Uri.WebOrigin + userOptions.RegisterEmailUrl + codeBase64Url;
+        var uri = businessOptions.WebOrigin + userOptions.RegisterEmailUrl + codeBase64Url;
 
         if (contactType == Entity.User.ContactType.Email)
         {

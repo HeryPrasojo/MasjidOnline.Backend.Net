@@ -224,7 +224,7 @@ public sealed class UserBusiness(
 
         var codeBase64Url = _service.Encryption256kService.EncryptBase64Url(verificationCode.Code.AsSpan());
 
-        var uri = businessOptions.Uri.WebOrigin + userOptions.PasswordEmailUrl + codeBase64Url;
+        var uri = businessOptions.WebOrigin + userOptions.PasswordEmailUrl + codeBase64Url;
 
         var mailMessage = new MailMessage
         {

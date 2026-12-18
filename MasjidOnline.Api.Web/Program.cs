@@ -43,7 +43,8 @@ static WebApplication BuildApplication(string[] args)
 
     webApplicationBuilder.Configuration.AddJsonFile("appsettings.Local.json", true, true);
 
-    var businessOption = webApplicationBuilder.Configuration.Get<BusinessOptions>() ?? throw new ApplicationException($"Get {nameof(BusinessOptions)} fail");
+    var businessOption = webApplicationBuilder.Configuration.GetSection("Business").Get<BusinessOptions>()
+        ?? throw new ApplicationException($"Get {nameof(BusinessOptions)} fail");
 
     webApplicationBuilder.Services.ConfigureHttpJsonOptions(jsonOptions => SetJsonOptions(jsonOptions.SerializerOptions));
 
@@ -52,11 +53,11 @@ static WebApplication BuildApplication(string[] args)
     {
         corsOptions.AddDefaultPolicy(corsPolicyBuilder =>
         {
-            corsPolicyBuilder.WithOrigins(businessOption.Uri.WebOrigin)
+            corsPolicyBuilder.WithOrigins(businessOption.WebOrigin)
                 .AllowAnyHeader()
                 //.WithExposedHeaders(Constant.HttpHeaderName.ResultCode, Constant.HttpHeaderName.ResultMessage)
                 .WithExposedHeaders(Constant.HttpHeaderName.Session);
-            //corsPolicyBuilder.WithOrigins(option.Uri.WebOrigin)
+            //corsPolicyBuilder.WithOrigins(option.WebOrigin)
             //    .AllowCredentials()
             //    .AllowAnyHeader();
         });
