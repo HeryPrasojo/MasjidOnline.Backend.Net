@@ -58,7 +58,7 @@ public class ChatInitializer(
                 Id INTEGER PRIMARY KEY,
                 ChatMessageId INTEGER NOT NULL,
                 UserId INTEGER NOT NULL,
-                ReceiveDateTime TEXT,
+                ReceiveDateTime TEXT NOT NULL,
                 ReadDateTime TEXT
             )";
 
