@@ -16,9 +16,12 @@ public sealed class GetViewBusiness(IService _service) : IGetViewBusiness
         viewRequest.Id = _service.FieldValidator.ValidateRequiredPlus(viewRequest.Id);
 
 
-        var donation = await _data.Donation.Donation.GetFirstOrDefaultAsync(viewRequest.Id.Value);
+        var donation = await _data.Donation.Donation.GetFirstOrDefaultAsync(viewRequest.Id.Value)
+            ?? throw new InputMismatchException($"{nameof(viewRequest.Id)}: {viewRequest.Id}");
 
-        if (donation == default) throw new InputMismatchException($"{nameof(viewRequest.Id)}: {viewRequest.Id}");
+        var paymentType = await _data.Payment.Payment.GetTypeAsync(donation.PaymentId);
+
+        if (paymentType == default) throw new DataMismatchException($"payment id: {donation.PaymentId}");
 
 
         var response = new Response<ViewResponse>()
@@ -31,8 +34,8 @@ public sealed class GetViewBusiness(IService _service) : IGetViewBusiness
                 MunfiqName = donation.MunfiqName,
                 Status = Mapper.Mapper.Donation.DonationStatus[donation.Status],
                 StatusText = _service.Localization[donation.Status, session.CultureInfo],
-                PaymentType = Mapper.Mapper.Payment.PaymentType[donation.PaymentType],
-                PaymentTypeText = _service.Localization[donation.PaymentType, session.CultureInfo],
+                PaymentType = Mapper.Mapper.Payment.PaymentType[paymentType],
+                PaymentTypeText = _service.Localization[paymentType, session.CultureInfo],
             },
         };
 

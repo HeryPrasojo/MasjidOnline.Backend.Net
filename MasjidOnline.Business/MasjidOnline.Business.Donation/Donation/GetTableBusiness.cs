@@ -17,20 +17,21 @@ public sealed class GetTableBusiness(IService _service) : IGetTableBusiness
     {
         getTableRequest = _service.FieldValidator.ValidateRequired(getTableRequest);
         getTableRequest.Page = _service.FieldValidator.ValidateRequiredPlus(getTableRequest.Page);
-        _service.FieldValidator.ValidateOptionalEnums(getTableRequest.PaymentTypes);
         _service.FieldValidator.ValidateOptionalEnums(getTableRequest.Statuses);
 
 
-        var paymentTypes = getTableRequest.PaymentTypes?.Select(pt => Mapper.Mapper.Payment.PaymentType[pt]);
         var DonationStatuses = getTableRequest.Statuses?.Select(m => Mapper.Mapper.Donation.DonationStatus[m]);
 
         var take = 10;
 
         var getTableResult = await _data.Donation.Donation.GetTableAsync(
-            paymentTypes: paymentTypes,
             paymentStatuses: DonationStatuses,
             skip: (getTableRequest.Page.Value - 1) * take,
             take: take);
+
+        var paymentIds = getTableResult.Records.Select(e => e.PaymentId);
+
+        var payments = await _data.Payment.Payment.GetForDonationTableAsync(paymentIds);
 
         return new()
         {
@@ -39,14 +40,19 @@ public sealed class GetTableBusiness(IService _service) : IGetTableBusiness
             {
                 PageCount = ((getTableResult.RecordCount - 1) / take) + 1,
                 RecordCount = _service.Localization[getTableResult.RecordCount, session.CultureInfo],
-                Records = getTableResult.Records.Select(e => new TableResponseRecord
+                Records = getTableResult.Records.Select(e =>
                 {
-                    Amount = _service.Localization[e.Amount, session.CultureInfo],
-                    DateTime = _service.Localization[e.DateTime, session.CultureInfo, "yyyy MMM dd, HH:mm"],
-                    Id = e.Id,
-                    MunfiqName = e.MunfiqName,
-                    Status = _service.Localization[Mapper.Mapper.Donation.DonationStatus[e.Status], session.CultureInfo],
-                    PaymentType = _service.Localization[Mapper.Mapper.Payment.PaymentType[e.PaymentType], session.CultureInfo],
+                    var paymentType = payments.FirstOrDefault(p => p.Id == e.PaymentId)?.Type ?? default;
+
+                    return new TableResponseRecord
+                    {
+                        Amount = _service.Localization[e.Amount, session.CultureInfo],
+                        DateTime = _service.Localization[e.DateTime, session.CultureInfo, "yyyy MMM dd, HH:mm"],
+                        Id = e.Id,
+                        MunfiqName = e.MunfiqName,
+                        Status = _service.Localization[Mapper.Mapper.Donation.DonationStatus[e.Status], session.CultureInfo],
+                        PaymentType = _service.Localization[Mapper.Mapper.Payment.PaymentType[paymentType], session.CultureInfo],
+                    };
                 }),
             }
         };

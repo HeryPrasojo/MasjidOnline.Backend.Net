@@ -1,5 +1,8 @@
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using MasjidOnline.Data.Interface.Repository.Payment;
+using MasjidOnline.Data.Interface.ViewModel.Donation.Donation;
 using MasjidOnline.Entity.Payment;
 using Microsoft.EntityFrameworkCore;
 
@@ -17,6 +20,24 @@ public class PaymentRepository(DbContext _dbContext) : IPaymentRepository
     public async Task<int> GetMaxIdAsync()
     {
         return await _dbSet.MaxAsync(e => (int?)e.Id) ?? 0;
+    }
+
+    public async Task<PaymentType> GetTypeAsync(int id)
+    {
+        return await _dbSet.Where(e => e.Id == id)
+            .Select(e => e.Type)
+            .FirstOrDefaultAsync();
+    }
+
+    public async Task<IEnumerable<ForDonationTable>> GetForDonationTableAsync(IEnumerable<int> ids)
+    {
+        return await _dbSet.Where(e => ids.Contains(e.Id))
+            .Select(e => new ForDonationTable
+            {
+                Id = e.Id,
+                Type = e.Type,
+            })
+            .ToArrayAsync();
     }
 
     public void SetStatus(int id, PaymentStatus paymentStatus)

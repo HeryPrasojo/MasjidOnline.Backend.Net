@@ -23,7 +23,6 @@ public class DonationInitializer(
                 MunfiqName INTEGER NOT NULL,
                 Amount REAL NOT NULL,
                 PaymentId INTEGER NOT NULL,
-                PaymentType INTEGER NOT NULL,
                 Status INTEGER NOT NULL
             )";
 

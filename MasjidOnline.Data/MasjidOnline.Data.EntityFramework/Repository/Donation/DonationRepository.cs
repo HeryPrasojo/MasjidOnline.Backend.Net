@@ -5,7 +5,6 @@ using MasjidOnline.Data.Interface.Repository.Donation;
 using MasjidOnline.Data.Interface.ViewModel.Donation.Donation;
 using MasjidOnline.Data.Interface.ViewModel.Repository;
 using MasjidOnline.Entity.Donation;
-using MasjidOnline.Entity.Payment;
 using Microsoft.EntityFrameworkCore;
 
 namespace MasjidOnline.Data.EntityFramework.Repository.Donation;
@@ -27,7 +26,6 @@ public class DonationRepository(DbContext _dbContext) : IDonationRepository
     }
 
     public async Task<TableResult<TableRecord>> GetTableAsync(
-        IEnumerable<PaymentType>? paymentTypes = default,
         IEnumerable<DonationStatus>? paymentStatuses = default,
         int skip = 0,
         int take = 1)
@@ -36,9 +34,6 @@ public class DonationRepository(DbContext _dbContext) : IDonationRepository
 
         if (paymentStatuses != default)
             queryable = queryable.Where(e => paymentStatuses.Any(s => s == e.Status));
-
-        if (paymentTypes != default)
-            queryable = queryable.Where(e => paymentTypes.Any(s => s == e.PaymentType));
 
 
         var countTask = queryable.LongCountAsync();
@@ -56,8 +51,8 @@ public class DonationRepository(DbContext _dbContext) : IDonationRepository
                     DateTime = e.DateTime,
                     Id = e.Id,
                     MunfiqName = e.MunfiqName,
+                    PaymentId = e.PaymentId,
                     Status = e.Status,
-                    PaymentType = e.PaymentType,
                 })
                 .ToArrayAsync(),
             RecordCount = await countTask,
@@ -77,7 +72,7 @@ public class DonationRepository(DbContext _dbContext) : IDonationRepository
                 Amount = e.Amount,
                 DateTime = e.DateTime,
                 MunfiqName = e.MunfiqName,
-                PaymentType = e.PaymentType,
+                PaymentId = e.PaymentId,
                 Status = e.Status,
             })
             .FirstOrDefaultAsync();

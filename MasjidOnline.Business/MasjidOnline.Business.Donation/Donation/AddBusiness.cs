@@ -56,8 +56,9 @@ public sealed class AddBusiness(
         {
             DateTime = utcNow,
             Id = _data.IdGenerator.Payment.PaymentId,
-            PaymentType = Mapper.Mapper.Payment.PaymentType[addRequest.PaymentType.Value],
             Status = Entity.Payment.PaymentStatus.New,
+            TransactionType = Entity.Transaction.TransactionType.Donation,
+            Type = Mapper.Mapper.Payment.PaymentType[addRequest.PaymentType.Value],
         };
 
         if (addRequest.PaymentType == PaymentType.ManualBankTransfer)
@@ -75,7 +76,6 @@ public sealed class AddBusiness(
             DateTime = utcNow,
             MunfiqName = addRequest.MunfiqName,
             PaymentId = payment.Id,
-            PaymentType = Mapper.Mapper.Payment.PaymentType[addRequest.PaymentType.Value],
             Type = DonationType.MasjidOnline,
             Status = Entity.Donation.DonationStatus.New,
             UserId = session.UserId,

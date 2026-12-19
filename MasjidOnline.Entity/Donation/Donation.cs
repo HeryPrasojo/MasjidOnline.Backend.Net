@@ -1,5 +1,4 @@
 using System;
-using MasjidOnline.Entity.Payment;
 
 namespace MasjidOnline.Entity.Donation;
 
@@ -20,8 +19,6 @@ public class Donation
     public decimal Amount { get; set; }
 
     public int PaymentId { get; set; }
-
-    public PaymentType PaymentType { get; set; }
 
     public required DonationStatus Status { get; set; }
 }

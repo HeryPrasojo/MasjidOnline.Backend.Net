@@ -47,7 +47,8 @@ public class PaymentInitializer(
             CREATE TABLE Payment
             (
                 Id INTEGER PRIMARY KEY,
-                PaymentType INTEGER NOT NULL,
+                TransactionType INTEGER NOT NULL,
+                Type INTEGER NOT NULL,
                 DateTime TEXT NOT NULL,
                 Status INTEGER NOT NULL,
                 ManualNotes TEXT
