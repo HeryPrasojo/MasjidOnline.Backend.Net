@@ -62,19 +62,19 @@ public partial class ConnectionHub(IBusiness _business) : Hub
     }
 
 
-    public async Task<IEnumerable<int>> TestUserList()
+    public async Task<IEnumerable<string>> TestUserList()
     {
         return _sessions.Where(e => e.Value.Id != Session.Id)
-            .Select(e => e.Value.UserId);
+            .Select(e => e.Value.UserId.ToString());
     }
 
     public async Task TestSendText(TestSendTextRequest request)
     {
-        await Clients.Client(_sessions.FirstOrDefault(e => e.Value.UserId == request.UserId).Key).InvokeCoreAsync<object>("testSendText", [request.Text], CancellationToken.None);
+        await Clients.Client(_sessions.FirstOrDefault(e => e.Value.UserId.ToString() == request.UserId).Key).InvokeCoreAsync<object>("testSendText", [request.Text], CancellationToken.None);
     }
     public class TestSendTextRequest
     {
-        public int UserId { get; set; }
+        public string UserId { get; set; }
         public string Text { get; set; }
     }
 }

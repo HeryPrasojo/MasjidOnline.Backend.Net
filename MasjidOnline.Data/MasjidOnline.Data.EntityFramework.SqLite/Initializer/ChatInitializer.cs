@@ -77,4 +77,47 @@ public class ChatInitializer(
 
         await _chatDataContext.Database.ExecuteSqlAsync(sql);
     }
+
+    protected override async Task CreateTableE2EIdentityKeyAsync()
+    {
+        FormattableString sql = @$"
+            CREATE TABLE E2EIdentityKey
+            (
+                UserId INTEGER PRIMARY KEY,
+                X25519PublicKey TEXT NOT NULL,
+                Ed25519PublicKey TEXT NOT NULL
+            )";
+
+        await _chatDataContext.Database.ExecuteSqlAsync(sql);
+    }
+
+    protected override async Task CreateTableE2ESignedPreKeyAsync()
+    {
+        FormattableString sql = @$"
+            CREATE TABLE E2ESignedPreKey
+            (
+                UserId INTEGER NOT NULL,
+                Id INTEGER NOT NULL,
+                PublicKey TEXT NOT NULL,
+                Signature TEXT NOT NULL,
+                PRIMARY KEY (UserId, Id)
+            )";
+
+        await _chatDataContext.Database.ExecuteSqlAsync(sql);
+    }
+
+    protected override async Task CreateTableE2EOneTimePreKeyAsync()
+    {
+        FormattableString sql = @$"
+            CREATE TABLE E2EOneTimePreKey
+            (
+                UserId INTEGER NOT NULL,
+                Id INTEGER NOT NULL,
+                KeyId TEXT NOT NULL,
+                PublicKey TEXT NOT NULL,
+                PRIMARY KEY (UserId, Id)
+            )";
+
+        await _chatDataContext.Database.ExecuteSqlAsync(sql);
+    }
 }
