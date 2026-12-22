@@ -71,10 +71,10 @@
 /MasjidOnline.Service/MasjidOnline.Service.Captcha.Interface/obj
 /MasjidOnline.Service/MasjidOnline.Service.Captcha.ReCaptcha/bin
 /MasjidOnline.Service/MasjidOnline.Service.Captcha.ReCaptcha/obj
-/MasjidOnline.Service/MasjidOnline.Service.Cryptography/bin
-/MasjidOnline.Service/MasjidOnline.Service.Cryptography/obj
-/MasjidOnline.Service/MasjidOnline.Service.Cryptography.Interface/bin
-/MasjidOnline.Service/MasjidOnline.Service.Cryptography.Interface/obj
+/MasjidOnline.Service/MasjidOnline.Service.Crypt/bin
+/MasjidOnline.Service/MasjidOnline.Service.Crypt/obj
+/MasjidOnline.Service/MasjidOnline.Service.Crypt.Interface/bin
+/MasjidOnline.Service/MasjidOnline.Service.Crypt.Interface/obj
 /MasjidOnline.Service/MasjidOnline.Service.FieldValidator/bin
 /MasjidOnline.Service/MasjidOnline.Service.FieldValidator/obj
 /MasjidOnline.Service/MasjidOnline.Service.FieldValidator.Interface/bin

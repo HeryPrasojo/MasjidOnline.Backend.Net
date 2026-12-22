@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Buffers.Binary;
 using System.Security.Cryptography;
-using MasjidOnline.Service.Cryptography.Interface;
-using MasjidOnline.Service.Cryptography.Interface.Model;
+using MasjidOnline.Service.Crypt.Interface;
+using MasjidOnline.Service.Crypt.Interface.Model;
 using MasjidOnline.Service.Hash.Interface;
 using Microsoft.Extensions.Options;
 
-namespace MasjidOnline.Service.Cryptography;
+namespace MasjidOnline.Service.Crypt;
 
 public class Encryption256kService(IOptionsMonitor<CryptographyOptions> _options, IHash256Service _hash256Service) : IEncryption256kService
 {

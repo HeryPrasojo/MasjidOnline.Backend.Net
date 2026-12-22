@@ -1,4 +1,4 @@
-namespace MasjidOnline.Service.Cryptography.Interface.Model;
+namespace MasjidOnline.Service.Crypt.Interface.Model;
 
 public class CryptographyOptions
 {

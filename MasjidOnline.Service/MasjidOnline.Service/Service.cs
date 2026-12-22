@@ -2,8 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Net.Http;
 using MasjidOnline.Service.Captcha.ReCaptcha;
-using MasjidOnline.Service.Cryptography;
-using MasjidOnline.Service.Cryptography.Interface.Model;
+using MasjidOnline.Service.Crypt;
+using MasjidOnline.Service.Crypt.Interface;
+using MasjidOnline.Service.Crypt.Interface.Model;
 using MasjidOnline.Service.FieldValidator;
 using MasjidOnline.Service.File;
 using MasjidOnline.Service.Hash;
@@ -55,8 +56,8 @@ public class Service : IService
     }
 
     public Captcha.Interface.ICaptchaService Captcha => _captchaService;
-    public Cryptography.Interface.IEncryption256kService Encryption256kService => _encryption256kService;
-    public Cryptography.Interface.IEncryption256k128bService Encryption256k128bService => _encryption256k128bService;
+    public IEncryption256kService Encryption256kService => _encryption256kService;
+    public IEncryption256k128bService Encryption256k128bService => _encryption256k128bService;
     public FieldValidator.Interface.IFieldValidatorService FieldValidator => _fieldValidatorService;
     public File.Interface.IFileService File => _fileService;
     public Hash.Interface.IHash128Service Hash128 => _hash128Service;

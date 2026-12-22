@@ -12,7 +12,7 @@
 
     <ItemGroup>
         <ProjectReference Include="..\MasjidOnline.Service.Captcha.ReCaptcha\MasjidOnline.Service.Captcha.ReCaptcha.csproj" />
-        <ProjectReference Include="..\MasjidOnline.Service.Cryptography\MasjidOnline.Service.Cryptography.csproj" />
+        <ProjectReference Include="..\MasjidOnline.Service.Crypt\MasjidOnline.Service.Crypt.csproj" />
         <ProjectReference Include="..\MasjidOnline.Service.FieldValidator\MasjidOnline.Service.FieldValidator.csproj" />
         <ProjectReference Include="..\MasjidOnline.Service.File.Interface\MasjidOnline.Service.File.Interface.csproj" />
         <ProjectReference Include="..\MasjidOnline.Service.File\MasjidOnline.Service.File.csproj" />

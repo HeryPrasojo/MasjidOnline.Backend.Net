@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace MasjidOnline.Service.Cryptography.Interface;
+namespace MasjidOnline.Service.Crypt.Interface;
 
 public interface IEncryption256kService
 {

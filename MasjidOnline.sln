@@ -39,9 +39,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Service", "Service", "{2E44
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MasjidOnline.Service.Captcha.Interface", "MasjidOnline.Service\MasjidOnline.Service.Captcha.Interface\MasjidOnline.Service.Captcha.Interface.csproj", "{7D5816CE-24A0-4D7C-A063-94BEC186A006}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MasjidOnline.Service.Cryptography", "MasjidOnline.Service\MasjidOnline.Service.Cryptography\MasjidOnline.Service.Cryptography.csproj", "{614B3F20-C8F6-45F4-ACB4-A1C82F4C8F2F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MasjidOnline.Service.Crypt", "MasjidOnline.Service\MasjidOnline.Service.Crypt\MasjidOnline.Service.Crypt.csproj", "{614B3F20-C8F6-45F4-ACB4-A1C82F4C8F2F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MasjidOnline.Service.Cryptography.Interface", "MasjidOnline.Service\MasjidOnline.Service.Cryptography.Interface\MasjidOnline.Service.Cryptography.Interface.csproj", "{28049477-CFA6-43CA-9424-26A27EA4B2B0}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MasjidOnline.Service.Crypt.Interface", "MasjidOnline.Service\MasjidOnline.Service.Crypt.Interface\MasjidOnline.Service.Crypt.Interface.csproj", "{28049477-CFA6-43CA-9424-26A27EA4B2B0}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MasjidOnline.Service.FieldValidator", "MasjidOnline.Service\MasjidOnline.Service.FieldValidator\MasjidOnline.Service.FieldValidator.csproj", "{913E339C-94E8-48A9-B2DE-CD9D9DAE07CE}"
 EndProject

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using MasjidOnline.Service.Captcha.Interface;
-using MasjidOnline.Service.Cryptography.Interface;
+using MasjidOnline.Service.Crypt.Interface;
 using MasjidOnline.Service.FieldValidator.Interface;
 using MasjidOnline.Service.File.Interface;
 using MasjidOnline.Service.Hash.Interface;

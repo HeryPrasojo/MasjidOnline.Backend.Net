@@ -12,7 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\MasjidOnline.Service.Cryptography.Interface\MasjidOnline.Service.Cryptography.Interface.csproj" />
+    <ProjectReference Include="..\MasjidOnline.Service.Crypt.Interface\MasjidOnline.Service.Crypt.Interface.csproj" />
     <ProjectReference Include="..\MasjidOnline.Service.Hash.Interface\MasjidOnline.Service.Hash.Interface.csproj" />
   </ItemGroup>
 

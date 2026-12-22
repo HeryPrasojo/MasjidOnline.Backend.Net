@@ -1,6 +1,6 @@
 using MasjidOnline.Service.Captcha.Interface;
 using MasjidOnline.Service.Captcha.ReCaptcha;
-using MasjidOnline.Service.Cryptography.Interface.Model;
+using MasjidOnline.Service.Crypt.Interface.Model;
 using MasjidOnline.Service.Interface;
 using MasjidOnline.Service.Mail.Interface.Model;
 using Microsoft.Extensions.Configuration;
