@@ -9,8 +9,8 @@ public class CryptDataContext(DbContextOptions _dbContextOptions) : DbContext(_d
     {
         base.OnModelCreating(modelBuilder);
         modelBuilder.Entity<CryptSetting>();
-        modelBuilder.Entity<E2EIdentityKey>();
-        modelBuilder.Entity<E2ESignedPreKey>();
-        modelBuilder.Entity<E2EOneTimePreKey>();
+        modelBuilder.Entity<IdentityKey>();
+        modelBuilder.Entity<SignedPreKey>();
+        modelBuilder.Entity<OneTimePreKey>();
     }
 }

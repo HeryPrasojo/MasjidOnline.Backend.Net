@@ -5,16 +5,16 @@ using Microsoft.EntityFrameworkCore;
 
 namespace MasjidOnline.Data.EntityFramework.Repository.Crypt;
 
-public class E2EIdentityKeyRepository(DbContext _dbContext) : IE2EIdentityKeyRepository
+public class IdentityKeyRepository(DbContext _dbContext) : IIdentityKeyRepository
 {
-    private readonly DbSet<E2EIdentityKey> _dbSet = _dbContext.Set<E2EIdentityKey>();
+    private readonly DbSet<IdentityKey> _dbSet = _dbContext.Set<IdentityKey>();
 
-    public async Task<E2EIdentityKey?> GetAsync(int userId)
+    public async Task<IdentityKey?> GetAsync(int userId)
     {
         return await _dbSet.FirstOrDefaultAsync(e => e.UserId == userId);
     }
 
-    public async Task UpsertAsync(E2EIdentityKey identityKey)
+    public async Task UpsertAsync(IdentityKey identityKey)
     {
         var existing = await _dbSet.FirstOrDefaultAsync(e => e.UserId == identityKey.UserId);
 

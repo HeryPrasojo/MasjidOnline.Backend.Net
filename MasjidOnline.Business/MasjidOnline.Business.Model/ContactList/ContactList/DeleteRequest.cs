@@ -1,4 +1,4 @@
-namespace MasjidOnline.Business.Model.ContactListEmail;
+namespace MasjidOnline.Business.Model.ContactList.ContactList;
 
 public class DeleteRequest
 {

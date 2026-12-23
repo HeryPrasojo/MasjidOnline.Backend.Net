@@ -6,16 +6,16 @@ using Microsoft.EntityFrameworkCore;
 
 namespace MasjidOnline.Data.EntityFramework.Repository.Crypt;
 
-public class E2ESignedPreKeyRepository(DbContext _dbContext) : IE2ESignedPreKeyRepository
+public class SignedPreKeyRepository(DbContext _dbContext) : ISignedPreKeyRepository
 {
-    private readonly DbSet<E2ESignedPreKey> _dbSet = _dbContext.Set<E2ESignedPreKey>();
+    private readonly DbSet<SignedPreKey> _dbSet = _dbContext.Set<SignedPreKey>();
 
-    public async Task<E2ESignedPreKey?> GetLatestAsync(int userId)
+    public async Task<SignedPreKey?> GetLatestAsync(int userId)
     {
         return await _dbSet.Where(e => e.UserId == userId).OrderByDescending(e => e.Id).FirstOrDefaultAsync();
     }
 
-    public async Task UpsertAsync(E2ESignedPreKey signedPreKey)
+    public async Task UpsertAsync(SignedPreKey signedPreKey)
     {
         var existing = await _dbSet.FirstOrDefaultAsync(e => e.UserId == signedPreKey.UserId && e.Id == signedPreKey.Id);
 

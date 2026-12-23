@@ -3,7 +3,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using MasjidOnline.Business.Authorization.Interface;
 using MasjidOnline.Business.ContactList.Interface.ContactListEmail;
-using MasjidOnline.Business.Model.ContactListEmail;
+using MasjidOnline.Business.Model.ContactList.ContactListEmail;
 using MasjidOnline.Business.Model.Responses;
 using MasjidOnline.Data.Interface;
 using MasjidOnline.Library.Exceptions;

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace MasjidOnline.Business.Model.ContactList;
+namespace MasjidOnline.Business.Model.ContactList.ContactList;
 
 public class ViewResponse
 {

@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace MasjidOnline.Entity.Crypt;
 
-public class E2EIdentityKey
+public class IdentityKey
 {
     [Key]
     public required int UserId { get; set; }

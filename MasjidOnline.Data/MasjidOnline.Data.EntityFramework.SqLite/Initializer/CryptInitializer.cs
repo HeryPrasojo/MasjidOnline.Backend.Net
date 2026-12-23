@@ -23,10 +23,10 @@ public class CryptInitializer(
         await _cryptDataContext.Database.ExecuteSqlAsync(sql);
     }
 
-    protected override async Task CreateTableE2EIdentityKeyAsync()
+    protected override async Task CreateTableIdentityKeyAsync()
     {
         FormattableString sql = @$"
-            CREATE TABLE E2EIdentityKey
+            CREATE TABLE IdentityKey
             (
                 UserId INTEGER PRIMARY KEY,
                 X25519PublicKey TEXT NOT NULL,
@@ -36,10 +36,10 @@ public class CryptInitializer(
         await _cryptDataContext.Database.ExecuteSqlAsync(sql);
     }
 
-    protected override async Task CreateTableE2EOneTimePreKeyAsync()
+    protected override async Task CreateTableOneTimePreKeyAsync()
     {
         FormattableString sql = @$"
-            CREATE TABLE E2EOneTimePreKey
+            CREATE TABLE OneTimePreKey
             (
                 Id INTEGER PRIMARY KEY,
                 UserId INTEGER NOT NULL,
@@ -50,10 +50,10 @@ public class CryptInitializer(
         await _cryptDataContext.Database.ExecuteSqlAsync(sql);
     }
 
-    protected override async Task CreateTableE2ESignedPreKeyAsync()
+    protected override async Task CreateTableSignedPreKeyAsync()
     {
         FormattableString sql = @$"
-            CREATE TABLE E2ESignedPreKey
+            CREATE TABLE SignedPreKey
             (
                 Id INTEGER PRIMARY KEY,
                 UserId INTEGER NOT NULL,

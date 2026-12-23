@@ -14,9 +14,9 @@ public abstract class CryptInitializer(ICryptDefinition _cryptDefinition)
         if (!settingTableExists)
         {
             await CreateTableCryptSettingAsync();
-            await CreateTableE2EIdentityKeyAsync();
-            await CreateTableE2EOneTimePreKeyAsync();
-            await CreateTableE2ESignedPreKeyAsync();
+            await CreateTableIdentityKeyAsync();
+            await CreateTableOneTimePreKeyAsync();
+            await CreateTableSignedPreKeyAsync();
 
             var cryptSetting = new CryptSetting
             {
@@ -29,8 +29,8 @@ public abstract class CryptInitializer(ICryptDefinition _cryptDefinition)
         }
     }
 
-    protected abstract Task CreateTableE2EIdentityKeyAsync();
+    protected abstract Task CreateTableIdentityKeyAsync();
     protected abstract Task CreateTableCryptSettingAsync();
-    protected abstract Task CreateTableE2EOneTimePreKeyAsync();
-    protected abstract Task CreateTableE2ESignedPreKeyAsync();
+    protected abstract Task CreateTableOneTimePreKeyAsync();
+    protected abstract Task CreateTableSignedPreKeyAsync();
 }

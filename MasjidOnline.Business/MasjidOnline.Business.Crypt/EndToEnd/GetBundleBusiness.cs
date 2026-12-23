@@ -10,13 +10,13 @@ public sealed class GetBundleBusiness : IGetBundleBusiness
 {
     public async Task<Response<GetBundleResponse?>> GetAsync(IData data, GetBundleRequest request)
     {
-        var identity = await data.Crypt.E2EIdentityKey.GetAsync(request.UserId);
-        var signedPreKey = await data.Crypt.E2ESignedPreKey.GetLatestAsync(request.UserId);
+        var identity = await data.Crypt.IdentityKey.GetAsync(request.UserId);
+        var signedPreKey = await data.Crypt.SignedPreKey.GetLatestAsync(request.UserId);
 
         if (identity == null || signedPreKey == null)
             return new Response<GetBundleResponse?> { ResultCode = ResponseResultCode.DataMismatch };
 
-        var oneTimePreKey = await data.Crypt.E2EOneTimePreKey.TakeAsync(request.UserId);
+        var oneTimePreKey = await data.Crypt.OneTimePreKey.TakeAsync(request.UserId);
 
         return new Response<GetBundleResponse?>
         {

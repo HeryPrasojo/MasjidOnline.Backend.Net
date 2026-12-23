@@ -13,14 +13,14 @@ public sealed class UploadBundleBusiness : IUploadBundleBusiness
 {
     public async Task<Response> UploadAsync(IData data, Session session, UploadBundleRequest request)
     {
-        await data.Crypt.E2EIdentityKey.UpsertAsync(new E2EIdentityKey
+        await data.Crypt.IdentityKey.UpsertAsync(new IdentityKey
         {
             UserId = session.UserId,
             X25519PublicKey = request.X25519PublicKey,
             Ed25519PublicKey = request.Ed25519PublicKey,
         });
 
-        await data.Crypt.E2ESignedPreKey.UpsertAsync(new E2ESignedPreKey
+        await data.Crypt.SignedPreKey.UpsertAsync(new SignedPreKey
         {
             Id = request.SignedPreKey.Id,
             UserId = session.UserId,
@@ -28,10 +28,10 @@ public sealed class UploadBundleBusiness : IUploadBundleBusiness
             Signature = request.SignedPreKey.Signature,
         });
 
-        var preKeys = new List<E2EOneTimePreKey>();
+        var preKeys = new List<OneTimePreKey>();
         foreach (var preKey in request.OneTimePreKeys)
         {
-            preKeys.Add(new E2EOneTimePreKey
+            preKeys.Add(new OneTimePreKey
             {
                 Id = preKey.Id,
                 UserId = session.UserId,
@@ -41,7 +41,7 @@ public sealed class UploadBundleBusiness : IUploadBundleBusiness
         }
 
         if (preKeys.Count > 0)
-            await data.Crypt.E2EOneTimePreKey.AddAsync(preKeys);
+            await data.Crypt.OneTimePreKey.AddAsync(preKeys);
 
         return new Response { ResultCode = ResponseResultCode.Success };
     }

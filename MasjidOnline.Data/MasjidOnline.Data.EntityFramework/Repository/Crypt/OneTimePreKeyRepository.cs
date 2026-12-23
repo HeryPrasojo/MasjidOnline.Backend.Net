@@ -7,17 +7,17 @@ using Microsoft.EntityFrameworkCore;
 
 namespace MasjidOnline.Data.EntityFramework.Repository.Crypt;
 
-public class E2EOneTimePreKeyRepository(DbContext _dbContext) : IE2EOneTimePreKeyRepository
+public class OneTimePreKeyRepository(DbContext _dbContext) : IOneTimePreKeyRepository
 {
-    private readonly DbSet<E2EOneTimePreKey> _dbSet = _dbContext.Set<E2EOneTimePreKey>();
+    private readonly DbSet<OneTimePreKey> _dbSet = _dbContext.Set<OneTimePreKey>();
 
-    public async Task AddAsync(IEnumerable<E2EOneTimePreKey> preKeys)
+    public async Task AddAsync(IEnumerable<OneTimePreKey> preKeys)
     {
         await _dbSet.AddRangeAsync(preKeys);
         await _dbContext.SaveChangesAsync();
     }
 
-    public async Task<E2EOneTimePreKey?> TakeAsync(int userId)
+    public async Task<OneTimePreKey?> TakeAsync(int userId)
     {
         var preKey = await _dbSet.FirstOrDefaultAsync(e => e.UserId == userId);
 

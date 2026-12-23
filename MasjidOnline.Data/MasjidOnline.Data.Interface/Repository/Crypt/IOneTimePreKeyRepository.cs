@@ -4,8 +4,8 @@ using MasjidOnline.Entity.Crypt;
 
 namespace MasjidOnline.Data.Interface.Repository.Crypt;
 
-public interface IE2EOneTimePreKeyRepository
+public interface IOneTimePreKeyRepository
 {
-    Task AddAsync(IEnumerable<E2EOneTimePreKey> preKeys);
-    Task<E2EOneTimePreKey?> TakeAsync(int userId);
+    Task AddAsync(IEnumerable<OneTimePreKey> preKeys);
+    Task<OneTimePreKey?> TakeAsync(int userId);
 }

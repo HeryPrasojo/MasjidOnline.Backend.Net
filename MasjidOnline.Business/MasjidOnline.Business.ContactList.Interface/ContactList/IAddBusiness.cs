@@ -1,5 +1,5 @@
 using System.Threading.Tasks;
-using MasjidOnline.Business.Model.ContactList;
+using MasjidOnline.Business.Model.ContactList.ContactList;
 using MasjidOnline.Business.Model.Responses;
 using MasjidOnline.Data.Interface;
 
