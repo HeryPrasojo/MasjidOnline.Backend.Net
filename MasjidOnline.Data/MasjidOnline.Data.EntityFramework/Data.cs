@@ -15,6 +15,7 @@ public class Data(IServiceProvider _serviceProvider) : MasjidOnline.Data.Data()
     private IAuthorizationDatabase? _authorizationDatabase;
     private IChatDatabase? _chatDatabase;
     private ICaptchaDatabase? _captchaDatabase;
+    private ICryptDatabase? _cryptDatabase;
     private IContactListDatabase? _contactListDatabase;
     private IEventDatabase? _eventDatabase;
     private IEmailDatabase? _emailDatabase;
@@ -38,36 +39,6 @@ public class Data(IServiceProvider _serviceProvider) : MasjidOnline.Data.Data()
             }
 
             return _accountancyDatabase;
-        }
-    }
-
-    public override IChatDatabase Chat
-    {
-        get
-        {
-            if (_chatDatabase == default)
-            {
-                var dataContext = _serviceProvider.GetServiceOrThrow<ChatDataContext>();
-
-                _chatDatabase = new ChatDatabase(dataContext);
-            }
-
-            return _chatDatabase;
-        }
-    }
-
-    public override IEmailDatabase Email
-    {
-        get
-        {
-            if (_emailDatabase == default)
-            {
-                var dataContext = _serviceProvider.GetServiceOrThrow<EmailDataContext>();
-
-                _emailDatabase = new EmailDatabase(dataContext);
-            }
-
-            return _emailDatabase;
         }
     }
 
@@ -116,6 +87,21 @@ public class Data(IServiceProvider _serviceProvider) : MasjidOnline.Data.Data()
         }
     }
 
+    public override IChatDatabase Chat
+    {
+        get
+        {
+            if (_chatDatabase == default)
+            {
+                var dataContext = _serviceProvider.GetServiceOrThrow<ChatDataContext>();
+
+                _chatDatabase = new ChatDatabase(dataContext);
+            }
+
+            return _chatDatabase;
+        }
+    }
+
     public override ICaptchaDatabase Captcha
     {
         get
@@ -128,6 +114,21 @@ public class Data(IServiceProvider _serviceProvider) : MasjidOnline.Data.Data()
             }
 
             return _captchaDatabase;
+        }
+    }
+
+    public override ICryptDatabase Crypt
+    {
+        get
+        {
+            if (_cryptDatabase == default)
+            {
+                var dataContext = _serviceProvider.GetServiceOrThrow<CryptDataContext>();
+
+                _cryptDatabase = new CryptDatabase(dataContext);
+            }
+
+            return _cryptDatabase;
         }
     }
 
@@ -146,21 +147,6 @@ public class Data(IServiceProvider _serviceProvider) : MasjidOnline.Data.Data()
         }
     }
 
-    public override IEventDatabase Event
-    {
-        get
-        {
-            if (_eventDatabase == default)
-            {
-                var dataContext = _serviceProvider.GetServiceOrThrow<EventDataContext>();
-
-                _eventDatabase = new EventDatabase(dataContext);
-            }
-
-            return _eventDatabase;
-        }
-    }
-
     public override IDonationDatabase Donation
     {
         get
@@ -173,6 +159,36 @@ public class Data(IServiceProvider _serviceProvider) : MasjidOnline.Data.Data()
             }
 
             return _DonationDatabase;
+        }
+    }
+
+    public override IEmailDatabase Email
+    {
+        get
+        {
+            if (_emailDatabase == default)
+            {
+                var dataContext = _serviceProvider.GetServiceOrThrow<EmailDataContext>();
+
+                _emailDatabase = new EmailDatabase(dataContext);
+            }
+
+            return _emailDatabase;
+        }
+    }
+
+    public override IEventDatabase Event
+    {
+        get
+        {
+            if (_eventDatabase == default)
+            {
+                var dataContext = _serviceProvider.GetServiceOrThrow<EventDataContext>();
+
+                _eventDatabase = new EventDatabase(dataContext);
+            }
+
+            return _eventDatabase;
         }
     }
 

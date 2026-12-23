@@ -5,6 +5,8 @@ using MasjidOnline.Business.Authorization;
 using MasjidOnline.Business.Authorization.Interface;
 using MasjidOnline.Business.ContactList;
 using MasjidOnline.Business.ContactList.Interface;
+using MasjidOnline.Business.Crypt;
+using MasjidOnline.Business.Crypt.Interface;
 using MasjidOnline.Business.Donation;
 using MasjidOnline.Business.Donation.Interface;
 using MasjidOnline.Business.Event;
@@ -42,6 +44,7 @@ public sealed class Business : IBusiness
 
         Accountancy = new AccountancyBusiness(Authorization, _service);
         ContactList = new ContactListBusiness(Authorization, _service);
+        Crypt = new CryptBusiness();
         Event = new EventBusiness();
         ExceptionResponse = _hostEnvironment.IsDevelopment() ? new DevelopmentExceptionResponseBusiness() : new ExceptionResponseBusiness();
         Donation = new DonationBusiness(_paymentOptionsMonitor, Authorization, _service);
@@ -55,6 +58,8 @@ public sealed class Business : IBusiness
     public IAuthorizationBusiness Authorization { get; }
 
     public IContactListBusiness ContactList { get; }
+
+    public ICryptBusiness Crypt { get; }
 
     public IEventBusiness Event { get; }
 

@@ -52,14 +52,6 @@ internal static class MapEndpointsExtension
         sessionSessionGroup.MapPost("create", SessionEndpoint.Session.CreateAsync);
 
 
-        var e2eGroup = webApplication.MapGroup("/e2e/")
-            .DisableAntiforgery()
-            .AddEndpointFilter(endpointFilter);
-
-        e2eGroup.MapPost("bundle/upload", E2EEndpoint.UploadAsync);
-        e2eGroup.MapPost("bundle/fetch", E2EEndpoint.FetchAsync);
-
-
         var userGroup = webApplication.MapGroup("/user/")
             .DisableAntiforgery()
             .AddEndpointFilter(endpointFilter);

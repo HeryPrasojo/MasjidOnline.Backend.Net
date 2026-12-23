@@ -1,9 +1,9 @@
 using System.Threading.Tasks;
-using MasjidOnline.Data.Interface.Repository.Chat;
-using MasjidOnline.Entity.Chat;
+using MasjidOnline.Data.Interface.Repository.Crypt;
+using MasjidOnline.Entity.Crypt;
 using Microsoft.EntityFrameworkCore;
 
-namespace MasjidOnline.Data.EntityFramework.Repository.Chat;
+namespace MasjidOnline.Data.EntityFramework.Repository.Crypt;
 
 public class E2EIdentityKeyRepository(DbContext _dbContext) : IE2EIdentityKeyRepository
 {

@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\MasjidOnline.Business\MasjidOnline.Business\MasjidOnline.Business.csproj" />
+    <ProjectReference Include="..\MasjidOnline.Business\MasjidOnline.Business.Crypt\MasjidOnline.Business.Crypt.csproj" />
     <ProjectReference Include="..\MasjidOnline.Data\MasjidOnline.Data.EntityFramework.SqLite\MasjidOnline.Data.EntityFramework.SqLite.csproj" />
     <ProjectReference Include="..\MasjidOnline.Data\MasjidOnline.Data\MasjidOnline.Data.csproj" />
     <ProjectReference Include="..\MasjidOnline.Library\MasjidOnline.Library.csproj" />

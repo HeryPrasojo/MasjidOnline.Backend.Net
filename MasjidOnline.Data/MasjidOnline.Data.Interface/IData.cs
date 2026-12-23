@@ -10,9 +10,10 @@ public interface IData
     IApprovalDatabase Approval { get; }
     IAuditDatabase Audit { get; }
     IAuthorizationDatabase Authorization { get; }
-    IChatDatabase Chat { get; }
     ICaptchaDatabase Captcha { get; }
+    IChatDatabase Chat { get; }
     IContactListDatabase ContactList { get; }
+    ICryptDatabase Crypt { get; }
     IEventDatabase Event { get; }
     IEmailDatabase Email { get; }
     IDonationDatabase Donation { get; }

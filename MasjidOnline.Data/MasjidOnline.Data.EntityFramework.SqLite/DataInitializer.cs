@@ -10,9 +10,10 @@ public class DataInitializer(
     ApprovalDataContext _approvalDataContext,
     AuditDataContext _auditDataContext,
     AuthorizationDataContext _authorizationDataContext,
-    ChatDataContext _chatDataContext,
     CaptchaDataContext _captchaDataContext,
+    ChatDataContext _chatDataContext,
     ContactListDataContext _contactListDataContext,
+    CryptDataContext _cryptDataContext,
     EventDataContext _eventDataContext,
     EmailDataContext _emailDataContext,
     DonationDataContext _DonationDataContext,
@@ -35,14 +36,17 @@ public class DataInitializer(
     private readonly AuthorizationInitializer _authorizationInitializer =
         new(_authorizationDataContext, new DataDefinition<AuthorizationDataContext>(_authorizationDataContext));
 
-    private readonly ChatInitializer _chatInitializer =
-        new(_chatDataContext, new DataDefinition<ChatDataContext>(_chatDataContext));
-
     private readonly CaptchaInitializer _captchaInitializer =
         new(_captchaDataContext, new DataDefinition<CaptchaDataContext>(_captchaDataContext));
 
+    private readonly ChatInitializer _chatInitializer =
+        new(_chatDataContext, new DataDefinition<ChatDataContext>(_chatDataContext));
+
     private readonly ContactListInitializer _contactListInitializer =
         new(_contactListDataContext, new DataDefinition<ContactListDataContext>(_contactListDataContext));
+
+    private readonly CryptInitializer _cryptInitializer =
+        new(_cryptDataContext, new DataDefinition<CryptDataContext>(_cryptDataContext));
 
     private readonly EventInitializer _eventInitializer =
         new(_eventDataContext, new DataDefinition<EventDataContext>(_eventDataContext));
@@ -77,6 +81,7 @@ public class DataInitializer(
         await _chatInitializer.InitializeDatabaseAsync(data);
         await _captchaInitializer.InitializeDatabaseAsync(data);
         await _contactListInitializer.InitializeDatabaseAsync(data);
+        await _cryptInitializer.InitializeDatabaseAsync(data);
         await _eventInitializer.InitializeDatabaseAsync(data);
         await _emailInitializer.InitializeDatabaseAsync(data);
         await _DonationInitializer.InitializeDatabaseAsync(data);

@@ -1,4 +1,4 @@
-namespace MasjidOnline.Entity.Chat;
+namespace MasjidOnline.Entity.Crypt;
 
 public class E2EOneTimePreKey
 {
