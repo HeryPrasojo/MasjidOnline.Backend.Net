@@ -3,7 +3,7 @@ using System.Threading.Tasks;
 using MasjidOnline.Business.Model.Responses;
 using MasjidOnline.Business.Model.Session;
 using MasjidOnline.Data.Interface;
-using MasjidOnline.Entity.Chat;
+using MasjidOnline.Entity.Crypt;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MasjidOnline.Api.Web.WebApplicationExtension.Endpoint;
@@ -15,14 +15,14 @@ internal static class E2EEndpoint
         Session session,
         [FromBody] UploadRequest request)
     {
-        await data.Chat.E2EIdentityKey.UpsertAsync(new E2EIdentityKey
+        await data.Crypt.E2EIdentityKey.UpsertAsync(new E2EIdentityKey
         {
             UserId = session.UserId,
             X25519PublicKey = request.X25519PublicKey,
             Ed25519PublicKey = request.Ed25519PublicKey,
         });
 
-        await data.Chat.E2ESignedPreKey.UpsertAsync(new E2ESignedPreKey
+        await data.Crypt.E2ESignedPreKey.UpsertAsync(new E2ESignedPreKey
         {
             Id = request.SignedPreKey.Id,
             UserId = session.UserId,
@@ -44,7 +44,7 @@ internal static class E2EEndpoint
         }
 
         if (preKeys.Count > 0)
-            await data.Chat.E2EOneTimePreKey.AddAsync(preKeys);
+            await data.Crypt.E2EOneTimePreKey.AddAsync(preKeys);
 
         return new Response { ResultCode = ResponseResultCode.Success };
     }
@@ -53,8 +53,8 @@ internal static class E2EEndpoint
         IData data,
         [FromBody] FetchRequest request)
     {
-        var identity = await data.Chat.E2EIdentityKey.GetAsync(request.UserId);
-        var signedPreKey = await data.Chat.E2ESignedPreKey.GetLatestAsync(request.UserId);
+        var identity = await data.Crypt.E2EIdentityKey.GetAsync(request.UserId);
+        var signedPreKey = await data.Crypt.E2ESignedPreKey.GetLatestAsync(request.UserId);
 
         if (identity == null || signedPreKey == null)
         {
@@ -64,7 +64,7 @@ internal static class E2EEndpoint
             };
         }
 
-        var oneTimePreKey = await data.Chat.E2EOneTimePreKey.TakeAsync(request.UserId);
+        var oneTimePreKey = await data.Crypt.E2EOneTimePreKey.TakeAsync(request.UserId);
 
         return new Response<BundleResponse?>
         {

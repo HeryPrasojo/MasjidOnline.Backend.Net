@@ -13,8 +13,9 @@ public abstract class Data() : IData
     public abstract IApprovalDatabase Approval { get; }
     public abstract IAuditDatabase Audit { get; }
     public abstract IAuthorizationDatabase Authorization { get; }
-    public abstract IChatDatabase Chat { get; }
     public abstract ICaptchaDatabase Captcha { get; }
+    public abstract IChatDatabase Chat { get; }
+    public abstract ICryptDatabase Crypt { get; }
     public abstract IContactListDatabase ContactList { get; }
     public abstract IEventDatabase Event { get; }
     public abstract IEmailDatabase Email { get; }

@@ -13,8 +13,5 @@ public class ChatDataContext(DbContextOptions _dbContextOptions) : DbContext(_db
         modelBuilder.Entity<ChatMessage>();
         modelBuilder.Entity<ChatReceipt>();
         modelBuilder.Entity<ChatUser>();
-        modelBuilder.Entity<E2EIdentityKey>().HasKey(e => e.UserId);
-        modelBuilder.Entity<E2ESignedPreKey>().HasKey(e => new { e.UserId, e.Id });
-        modelBuilder.Entity<E2EOneTimePreKey>().HasKey(e => new { e.UserId, e.Id });
     }
 }

@@ -9,7 +9,4 @@ public interface IChatDatabase : IDatabase
     IChatReceiptRepository ChatReceipt { get; }
     IChatSettingRepository ChatSetting { get; }
     IChatUserRepository ChatUser { get; }
-    IE2EIdentityKeyRepository E2EIdentityKey { get; }
-    IE2ESignedPreKeyRepository E2ESignedPreKey { get; }
-    IE2EOneTimePreKeyRepository E2EOneTimePreKey { get; }
 }
