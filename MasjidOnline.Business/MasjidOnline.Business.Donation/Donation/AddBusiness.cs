@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
-using MasjidOnline.Business.Authorization.Interface;
 using MasjidOnline.Business.Donation.Interface.Donation;
 using MasjidOnline.Business.Model.Donation.Donation;
 using MasjidOnline.Business.Model.Payment;
@@ -18,7 +17,6 @@ using Microsoft.Extensions.Options;
 namespace MasjidOnline.Business.Donation.Donation;
 
 public sealed class AddBusiness(
-    IAuthorizationBusiness _authorizationBusiness,
     IService _service,
     IOptionsMonitor<PaymentOptions> _optionsMonitor) : IAddBusiness
 {

@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using MasjidOnline.Business.Authorization.Interface;
 using MasjidOnline.Business.Model.Authorization.UserInternalPermission;
@@ -9,6 +11,7 @@ using MasjidOnline.Business.User.Interface.User;
 using MasjidOnline.Data.Interface;
 using MasjidOnline.Entity.Event;
 using MasjidOnline.Entity.Person;
+using MasjidOnline.Entity.Session;
 using MasjidOnline.Entity.User;
 using MasjidOnline.Entity.Verification;
 using MasjidOnline.Library.Exceptions;
@@ -36,6 +39,23 @@ public sealed class VerifyRegisterBusiness(
         verifyRegisterRequest.Name = _service.FieldValidator.ValidateOptionalTextDb255(verifyRegisterRequest.Name);
         verifyRegisterRequest.Password = _service.FieldValidator.ValidateRequiredPassword(verifyRegisterRequest.Password);
         verifyRegisterRequest.Password2 = _service.FieldValidator.ValidateRequired(verifyRegisterRequest.Password2);
+
+        var verifyRegisterRequestEd25519PublicKey = _service.FieldValidator.ValidateRequiredBase64(verifyRegisterRequest.Ed25519PublicKey, 44);
+        var verifyRegisterRequestX25519PublicKey = _service.FieldValidator.ValidateRequiredBase64(verifyRegisterRequest.X25519PublicKey, 44);
+
+        verifyRegisterRequest.SignedPreKeyId = _service.FieldValidator.ValidateRequiredPlus(verifyRegisterRequest.SignedPreKeyId);
+        var verifyRegisterRequestSignedPreKeyPublicKey = _service.FieldValidator.ValidateRequiredBase64(verifyRegisterRequest.SignedPreKeyPublicKey, 44);
+        var verifyRegisterRequestSignedPreKeySignature = _service.FieldValidator.ValidateRequiredBase64(verifyRegisterRequest.SignedPreKeySignature, 88);
+
+        var verifyRegisterRequestOneTimePreKeys = new Dictionary<int, byte[]>(32);
+        verifyRegisterRequest.OneTimePreKeys = _service.FieldValidator.ValidateRequired(verifyRegisterRequest.OneTimePreKeys, 32);
+        foreach (var oneTimePreKey in verifyRegisterRequest.OneTimePreKeys)
+        {
+            var clientKeyId = _service.FieldValidator.ValidateRequiredPlus(oneTimePreKey.Id);
+            var publicKey = _service.FieldValidator.ValidateRequiredBase64(oneTimePreKey.PublicKey, 44);
+            verifyRegisterRequestOneTimePreKeys.Add(clientKeyId, publicKey);
+        }
+
 
         var codeBytes = _service.FieldValidator.ValidateRequiredBase64Url(verifyRegisterRequest.RegisterCode, 126);
 
@@ -106,6 +126,9 @@ public sealed class VerifyRegisterBusiness(
 
 
         var userPreferenceApplicationCulture = await _data.User.UserData.GetApplicationCultureAsync(verificationCode.UserId);
+
+        userPreferenceApplicationCulture ??= ApplicationCulture.English;
+
 
         ForLoginResponse? userInternalPermissionResponse = default;
 
@@ -199,11 +222,38 @@ public sealed class VerifyRegisterBusiness(
 
 
         session.UserId = user.Id;
+        session.CultureInfo = Mapper.Mapper.Session.UserPreferenceApplicationCulture[userPreferenceApplicationCulture.Value];
 
-        if (userPreferenceApplicationCulture != default)
-            session.CultureInfo = Mapper.Mapper.Session.UserPreferenceApplicationCulture[userPreferenceApplicationCulture.Value];
+        _data.Session.Session.SetForLogin(
+            session.Id,
+            session.UserId,
+            utcNow,
+            userPreferenceApplicationCulture,
+            verifyRegisterRequestEd25519PublicKey,
+            verifyRegisterRequestX25519PublicKey);
 
-        _data.Session.Session.SetForLogin(session.Id, session.UserId, utcNow, userPreferenceApplicationCulture);
+
+        var signedPreKey = new SignedPreKey
+        {
+            ClientKeyId = verifyRegisterRequest.SignedPreKeyId.Value,
+            Id = _data.IdGenerator.Session.SignedPreKeyId,
+            PublicKey = verifyRegisterRequestSignedPreKeyPublicKey,
+            SessionId = session.Id,
+            Signature = verifyRegisterRequestSignedPreKeySignature,
+        };
+
+        await _data.Session.SignedPreKey.AddAsync(signedPreKey);
+
+
+        var oneTimePreKeys = verifyRegisterRequestOneTimePreKeys.Select(e => new OneTimePreKey
+        {
+            ClientKeyId = e.Key,
+            Id = _data.IdGenerator.Session.OneTimePreKeyId,
+            PublicKey = e.Value,
+            SessionId = session.Id,
+        });
+
+        await _data.Session.OneTimePreKey.AddAsync(oneTimePreKeys);
 
 
         var userLogin = new UserLogin
@@ -224,6 +274,7 @@ public sealed class VerifyRegisterBusiness(
             UserId = session.UserId,
         };
 
+        // todo change to _data.Event.UserVerifyRegister
         await _data.Event.UserLogin.AddAsync(userLogin);
 
         await _data.Transaction.CommitAsync();

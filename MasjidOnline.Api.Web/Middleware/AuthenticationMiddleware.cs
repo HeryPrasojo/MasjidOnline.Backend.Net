@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Http;
 
 namespace MasjidOnline.Api.Web.Middleware;
 
+// hack handle flood
 public class AuthenticationMiddleware(RequestDelegate _nextRequestDelegate, IBusiness _business)
 {
     private static readonly JsonSerializerOptions _jsonSerializerOptions = new()
@@ -42,8 +43,6 @@ public class AuthenticationMiddleware(RequestDelegate _nextRequestDelegate, IBus
                 }
 
                 if ((session.Id == default) || session.IsUserAnonymous) return;
-
-                // hack handle flood
             }
             else if (httpContext.Request.Path != "/session/create")
             {
@@ -53,8 +52,6 @@ public class AuthenticationMiddleware(RequestDelegate _nextRequestDelegate, IBus
                     httpContext.Request.Headers[Constant.HttpHeaderName.Session]);
 
                 if (session.Id == default) return;
-
-                // hack handle flood
             }
 
             await _nextRequestDelegate(httpContext);

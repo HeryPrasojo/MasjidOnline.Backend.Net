@@ -1,13 +1,10 @@
-using System;
 using MasjidOnline.Entity.User;
 
 namespace MasjidOnline.Data.Interface.ViewModel.Session;
 
-public class ForStart
+public class ForAuthenticate
 {
     public required int Id { get; set; }
-
-    public required DateTime DateTime { get; set; }
 
     public required int UserId { get; set; }
 

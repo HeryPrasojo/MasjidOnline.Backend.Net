@@ -102,10 +102,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MasjidOnline.Business.Conta
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MasjidOnline.Business.ContactList", "MasjidOnline.Business\MasjidOnline.Business.ContactList\MasjidOnline.Business.ContactList.csproj", "{372EE247-CD09-479A-A929-68CF2D3DAF8F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MasjidOnline.Business.Crypt", "MasjidOnline.Business\MasjidOnline.Business.Crypt\MasjidOnline.Business.Crypt.csproj", "{782BC717-8A75-715A-57F4-5A566544D395}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MasjidOnline.Business.Crypt.Interface", "MasjidOnline.Business\MasjidOnline.Business.Crypt.Interface\MasjidOnline.Business.Crypt.Interface.csproj", "{347B41FB-BBEA-559E-C2FA-24316A2C88D1}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -288,14 +284,6 @@ Global
 		{372EE247-CD09-479A-A929-68CF2D3DAF8F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{372EE247-CD09-479A-A929-68CF2D3DAF8F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{372EE247-CD09-479A-A929-68CF2D3DAF8F}.Release|Any CPU.Build.0 = Release|Any CPU
-		{782BC717-8A75-715A-57F4-5A566544D395}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{782BC717-8A75-715A-57F4-5A566544D395}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{782BC717-8A75-715A-57F4-5A566544D395}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{782BC717-8A75-715A-57F4-5A566544D395}.Release|Any CPU.Build.0 = Release|Any CPU
-		{347B41FB-BBEA-559E-C2FA-24316A2C88D1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{347B41FB-BBEA-559E-C2FA-24316A2C88D1}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{347B41FB-BBEA-559E-C2FA-24316A2C88D1}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{347B41FB-BBEA-559E-C2FA-24316A2C88D1}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -342,8 +330,6 @@ Global
 		{D9D7174B-7769-41E6-BE07-46CFD68C32F1} = {2E44B54A-491D-4C1C-88CA-9D332653F92E}
 		{68AD19D2-24A4-439D-B725-37C1302192C9} = {9532ED15-56B2-415E-8DDF-F24515892619}
 		{372EE247-CD09-479A-A929-68CF2D3DAF8F} = {9532ED15-56B2-415E-8DDF-F24515892619}
-		{782BC717-8A75-715A-57F4-5A566544D395} = {9532ED15-56B2-415E-8DDF-F24515892619}
-		{347B41FB-BBEA-559E-C2FA-24316A2C88D1} = {9532ED15-56B2-415E-8DDF-F24515892619}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {E21BDE61-C24C-41E1-87AC-909B6CE35E70}

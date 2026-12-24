@@ -23,6 +23,20 @@ public class SessionInitializer(
         await _sessionDataContext.Database.ExecuteSqlAsync(sql);
     }
 
+    protected override async Task CreateTableOneTimePreKeyAsync()
+    {
+        FormattableString sql = @$"
+            CREATE TABLE OneTimePreKey
+            (
+                Id INTEGER PRIMARY KEY,
+                SessionId INTEGER NOT NULL,
+                ClientKeyId TEXT NOT NULL,
+                PublicKey BLOB NOT NULL
+            )";
+
+        await _sessionDataContext.Database.ExecuteSqlAsync(sql);
+    }
+
     protected override async Task CreateTableSessionAsync()
     {
         FormattableString sql = @$"
@@ -32,13 +46,30 @@ public class SessionInitializer(
                 Code BLOB NOT NULL,
                 DateTime TEXT NOT NULL,
                 UserId INTEGER NOT NULL,
-                ApplicationCulture INTEGER NOT NULL
+                ApplicationCulture INTEGER NOT NULL,
+                X25519PublicKey BLOB,
+                Ed25519PublicKey BLOB
             )";
 
         await _sessionDataContext.Database.ExecuteSqlAsync(sql);
 
 
         sql = $@"CREATE INDEX SessionDateTime ON Session (DateTime)";
+
+        await _sessionDataContext.Database.ExecuteSqlAsync(sql);
+    }
+
+    protected override async Task CreateTableSignedPreKeyAsync()
+    {
+        FormattableString sql = @$"
+            CREATE TABLE SignedPreKey
+            (
+                Id INTEGER PRIMARY KEY,
+                SessionId INTEGER NOT NULL,
+                ClientKeyId INTEGER NOT NULL,
+                PublicKey BLOB NOT NULL,
+                Signature BLOB NOT NULL
+            )";
 
         await _sessionDataContext.Database.ExecuteSqlAsync(sql);
     }

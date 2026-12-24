@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
 namespace MasjidOnline.Service.FieldValidator.Interface;
@@ -7,6 +8,7 @@ public interface IFieldValidatorService
 {
     string? ValidateOptionalTextDb255(string? value, [CallerArgumentExpression(nameof(value))] string? valueExpression = default);
     TObject ValidateRequired<TObject>(TObject? value, [CallerArgumentExpression(nameof(value))] string? valueExpression = default) where TObject : class;
+    IEnumerable<TObject> ValidateRequired<TObject>(IEnumerable<TObject>? value, int minCount, [CallerArgumentExpression(nameof(value))] string? valueExpression = null) where TObject : class;
     decimal ValidateRequiredPlus(decimal? value, [CallerArgumentExpression(nameof(value))] string? valueExpression = default);
     DateTime ValidateRequiredPast(DateTime? value, [CallerArgumentExpression(nameof(value))] string? valueExpression = null);
     string ValidateRequiredEmailAddress(string? value, [CallerArgumentExpression(nameof(value))] string? valueExpression = null);
@@ -26,7 +28,7 @@ public interface IFieldValidatorService
     void ValidateOptionalFuture(DateTime? value, [CallerArgumentExpression(nameof(value))] string? valueExpression = null);
     void ValidateRequired<TObject>(TObject value, Func<TObject, bool> predicate, [CallerArgumentExpression(nameof(value))] string? valueExpression = null);
     byte[] ValidateRequiredBase64Url(string? value, int valueLength, [CallerArgumentExpression(nameof(value))] string? valueExpression = null);
-    void ValidateOptionalEnums<TEnum>(System.Collections.Generic.IEnumerable<TEnum>? values, [CallerArgumentExpression(nameof(values))] string? valueExpression = null) where TEnum : struct, Enum;
+    void ValidateOptionalEnums<TEnum>(IEnumerable<TEnum>? values, [CallerArgumentExpression(nameof(values))] string? valueExpression = null) where TEnum : struct, Enum;
     bool ValidateRequiredTrue(bool? value, [CallerArgumentExpression(nameof(value))] string? valueExpression = null);
     bool IsEmailAddress(string? value);
 }

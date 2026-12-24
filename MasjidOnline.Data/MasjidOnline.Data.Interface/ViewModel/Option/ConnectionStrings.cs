@@ -16,8 +16,6 @@ public class ConnectionStrings
 
     public required string ContactList { get; set; }
 
-    public required string Crypt { get; set; }
-
     public required string Donation { get; set; }
 
     public required string Email { get; set; }

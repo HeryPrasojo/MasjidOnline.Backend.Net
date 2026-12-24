@@ -6,4 +6,6 @@ public interface ISessionDatabase : IDatabase
 {
     ISessionRepository Session { get; }
     ISessionSettingRepository SessionSetting { get; }
+    IOneTimePreKeyRepository OneTimePreKey { get; }
+    ISignedPreKeyRepository SignedPreKey { get; }
 }

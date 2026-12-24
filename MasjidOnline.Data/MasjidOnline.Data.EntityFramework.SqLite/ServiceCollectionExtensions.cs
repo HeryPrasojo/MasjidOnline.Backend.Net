@@ -50,11 +50,6 @@ public static class ServiceCollectionExtensions
                 .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking),
             poolSize: 2);
 
-        services.AddDbContextPool<CryptDataContext>(
-            b => b.UseSqlite(connectionStrings.Crypt)
-                .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking),
-            poolSize: 2);
-
         services.AddDbContextPool<ContactListDataContext>(
             b => b.UseSqlite(connectionStrings.ContactList)
                 .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking),

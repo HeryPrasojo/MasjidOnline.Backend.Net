@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using MasjidOnline.Business.Authorization.Interface;
@@ -8,6 +9,7 @@ using MasjidOnline.Business.Model.User.User;
 using MasjidOnline.Business.User.Interface.User;
 using MasjidOnline.Data.Interface;
 using MasjidOnline.Entity.Event;
+using MasjidOnline.Entity.Session;
 using MasjidOnline.Entity.User;
 using MasjidOnline.Library.Exceptions;
 using MasjidOnline.Service.Interface;
@@ -18,14 +20,30 @@ public sealed class LoginBusiness(IAuthorizationBusiness _authorizationBusiness,
 {
     public async Task<Response<LoginResponse>> LoginAsync(IData _data, Model.Session.Session session, LoginRequest? loginRequest)
     {
-        //_authorizationBusiness.AuthorizeAnonymous(session);
+        _authorizationBusiness.AuthorizeAnonymous(session);
 
         loginRequest = _service.FieldValidator.ValidateRequired(loginRequest);
 
         loginRequest.CaptchaToken = _service.FieldValidator.ValidateRequired(loginRequest.CaptchaToken);
+        loginRequest.Client = _service.FieldValidator.ValidateRequiredEnum(loginRequest.Client);
         loginRequest.ContactType = _service.FieldValidator.ValidateRequiredEnum(loginRequest.ContactType);
         loginRequest.Password = _service.FieldValidator.ValidateRequiredTextDb255(loginRequest.Password);
-        loginRequest.Client = _service.FieldValidator.ValidateRequiredEnum(loginRequest.Client);
+
+        var loginRequestEd25519PublicKey = _service.FieldValidator.ValidateRequiredBase64(loginRequest.Ed25519PublicKey, 44);
+        var loginRequestX25519PublicKey = _service.FieldValidator.ValidateRequiredBase64(loginRequest.X25519PublicKey, 44);
+
+        loginRequest.SignedPreKeyId = _service.FieldValidator.ValidateRequiredPlus(loginRequest.SignedPreKeyId);
+        var loginRequestSignedPreKeyPublicKey = _service.FieldValidator.ValidateRequiredBase64(loginRequest.SignedPreKeyPublicKey, 44);
+        var loginRequestSignedPreKeySignature = _service.FieldValidator.ValidateRequiredBase64(loginRequest.SignedPreKeySignature, 88);
+
+        var loginRequestOneTimePreKeys = new Dictionary<int, byte[]>(32);
+        loginRequest.OneTimePreKeys = _service.FieldValidator.ValidateRequired(loginRequest.OneTimePreKeys, 32);
+        foreach (var oneTimePreKey in loginRequest.OneTimePreKeys)
+        {
+            var clientKeyId = _service.FieldValidator.ValidateRequiredPlus(oneTimePreKey.Id);
+            var publicKey = _service.FieldValidator.ValidateRequiredBase64(oneTimePreKey.PublicKey, 44);
+            loginRequestOneTimePreKeys.Add(clientKeyId, publicKey);
+        }
 
 
         var contactType = Mapper.Mapper.User.ContactType[loginRequest.ContactType.Value];
@@ -43,12 +61,16 @@ public sealed class LoginBusiness(IAuthorizationBusiness _authorizationBusiness,
 
 
         int userId;
+
         if (contactType == Entity.User.ContactType.Email)
         {
             var emailId = await _data.Email.Email.GetIdAsync(loginRequest.Contact);
+
             if (emailId == default) throw new InputMismatchException(nameof(loginRequest.Contact));
 
+
             userId = await _data.User.UserEmail.GetUserIdAsync(emailId);
+
             if (userId == default) throw new InputMismatchException(nameof(loginRequest.Contact));
         }
         else
@@ -99,16 +121,46 @@ public sealed class LoginBusiness(IAuthorizationBusiness _authorizationBusiness,
 
         var userPreferenceApplicationCulture = await _data.User.UserData.GetApplicationCultureAsync(userId);
 
+        userPreferenceApplicationCulture ??= ApplicationCulture.English;
+
+
         await _data.Transaction.BeginAsync(_data.Session, _data.Event);
 
         var utcNow = DateTime.UtcNow;
 
         session.UserId = userId;
+        session.CultureInfo = Mapper.Mapper.Session.UserPreferenceApplicationCulture[userPreferenceApplicationCulture.Value];
 
-        if (userPreferenceApplicationCulture != default)
-            session.CultureInfo = Mapper.Mapper.Session.UserPreferenceApplicationCulture[userPreferenceApplicationCulture.Value];
+        _data.Session.Session.SetForLogin(
+            session.Id,
+            session.UserId,
+            utcNow,
+            userPreferenceApplicationCulture,
+            loginRequestEd25519PublicKey,
+            loginRequestX25519PublicKey);
 
-        _data.Session.Session.SetForLogin(session.Id, session.UserId, utcNow, userPreferenceApplicationCulture);
+
+        var signedPreKey = new SignedPreKey
+        {
+            ClientKeyId = loginRequest.SignedPreKeyId.Value,
+            Id = _data.IdGenerator.Session.SignedPreKeyId,
+            PublicKey = loginRequestSignedPreKeyPublicKey,
+            SessionId = session.Id,
+            Signature = loginRequestSignedPreKeySignature,
+        };
+
+        await _data.Session.SignedPreKey.AddAsync(signedPreKey);
+
+
+        var oneTimePreKeys = loginRequestOneTimePreKeys.Select(e => new OneTimePreKey
+        {
+            ClientKeyId = e.Key,
+            Id = _data.IdGenerator.Session.OneTimePreKeyId,
+            PublicKey = e.Value,
+            SessionId = session.Id,
+        });
+
+        await _data.Session.OneTimePreKey.AddAsync(oneTimePreKeys);
 
 
         var userLogin = new UserLogin
@@ -138,9 +190,7 @@ public sealed class LoginBusiness(IAuthorizationBusiness _authorizationBusiness,
             ResultCode = ResponseResultCode.Success,
             Data = new()
             {
-                ApplicationCulture = (userPreferenceApplicationCulture == default)
-                    ? null
-                    : Mapper.Mapper.User.UserPreferenceApplicationCulture[userPreferenceApplicationCulture.Value],
+                ApplicationCulture = Mapper.Mapper.User.UserPreferenceApplicationCulture[userPreferenceApplicationCulture.Value],
                 Permission = userInternalPermissionResponse,
                 PersonName = personName,
                 UserId = userId,

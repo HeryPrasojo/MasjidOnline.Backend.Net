@@ -9,8 +9,11 @@ public class SessionDataContext(DbContextOptions _dbContextOptions) : DbContext(
     {
         base.OnModelCreating(modelBuilder);
 
-        modelBuilder.Entity<Session>();
-
         modelBuilder.Entity<SessionSetting>();
+
+        modelBuilder.Entity<OneTimePreKey>();
+        modelBuilder.Entity<Session>();
+        modelBuilder.Entity<SignedPreKey>();
+
     }
 }

@@ -13,7 +13,7 @@ public sealed class DonationDonationBusiness(
     IOptionsMonitor<PaymentOptions> _optionsMonitor
     ) : IDonationDonationBusiness
 {
-    public IAddBusiness Add { get; } = new AddBusiness(_authorizationBusiness, _service, _optionsMonitor);
+    public IAddBusiness Add { get; } = new AddBusiness(_service, _optionsMonitor);
     public IApproveFailBusiness ApproveFail { get; } = new ApproveFailBusiness(_authorizationBusiness, _service);
     public IApproveSuccessBusiness ApproveSuccess { get; } = new ApproveSuccessBusiness(_authorizationBusiness, _service);
     public IGetRecommendationNoteBusiness GetRecommendationNote { get; } = new GetRecommendationNoteBusiness(_service);

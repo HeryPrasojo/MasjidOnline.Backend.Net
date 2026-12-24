@@ -79,7 +79,7 @@ public class UserInitializer(
                 IsAcceptAgreement INTEGER NOT NULL,
                 MainContactType INTEGER NOT NULL,
                 MainContactId INTEGER NOT NULL,
-                MainEmailId INTEGER,
+                MainEmailId INTEGER NOT NULL,
                 ApplicationCulture INTEGER
             )";
 

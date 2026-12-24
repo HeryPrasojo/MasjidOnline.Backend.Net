@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using MasjidOnline.Library.Exceptions;
@@ -79,6 +80,15 @@ public class FieldValidatorService : IFieldValidatorService
     public TObject ValidateRequired<TObject>(TObject? value, [CallerArgumentExpression(nameof(value))] string? valueExpression = default) where TObject : class
     {
         if (value == default) throw new InputInvalidException(valueExpression);
+
+        return value;
+    }
+
+    public IEnumerable<TObject> ValidateRequired<TObject>(IEnumerable<TObject>? value, int minCount, [CallerArgumentExpression(nameof(value))] string? valueExpression = default) where TObject : class
+    {
+        if (value == default) throw new InputInvalidException(valueExpression);
+
+        if (value.Count() < minCount) throw new InputInvalidException(valueExpression);
 
         return value;
     }

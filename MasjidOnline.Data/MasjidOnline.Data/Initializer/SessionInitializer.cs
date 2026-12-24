@@ -15,7 +15,9 @@ public abstract class SessionInitializer(ISessionsDefinition _sessionDefinition)
         {
             await CreateTableSessionSettingAsync();
 
+            await CreateTableOneTimePreKeyAsync();
             await CreateTableSessionAsync();
+            await CreateTableSignedPreKeyAsync();
 
 
             var sessionSetting = new SessionSetting
@@ -32,5 +34,7 @@ public abstract class SessionInitializer(ISessionsDefinition _sessionDefinition)
 
     protected abstract Task CreateTableSessionSettingAsync();
 
+    protected abstract Task CreateTableOneTimePreKeyAsync();
     protected abstract Task CreateTableSessionAsync();
+    protected abstract Task CreateTableSignedPreKeyAsync();
 }

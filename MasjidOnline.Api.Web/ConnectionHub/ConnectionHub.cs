@@ -27,15 +27,7 @@ public partial class ConnectionHub(IBusiness _business) : Hub
 
         var _session = httpContext.RequestServices.GetServiceOrThrow<Session>();
 
-        //var newSession = new Session
-        //{
-        //    Id = _session.Id,
-        //    UserId = _session.UserId,
-        //    CultureInfo = _session.CultureInfo.,
-        //};
-
         var result = _sessions.TryAdd(Context.ConnectionId, _session);
-        //var result = _sessions.TryAdd(Context.ConnectionId, newSession);
 
         await base.OnConnectedAsync();
 

@@ -9,11 +9,18 @@ public class SessionDatabase(DbContext _dbContext) : Database(_dbContext), ISess
 {
     private ISessionSettingRepository? _sessionSettingRepository;
 
+    private IOneTimePreKeyRepository? _oneTimePreKeyRepository;
+
     private ISessionRepository? _sessionRepository;
+
+    private ISignedPreKeyRepository? _signedPreKeyRepository;
 
 
     public ISessionSettingRepository SessionSetting => _sessionSettingRepository ??= new SessionSettingRepository(_dbContext);
 
+    public IOneTimePreKeyRepository OneTimePreKey => _oneTimePreKeyRepository ??= new OneTimePreKeyRepository(_dbContext);
 
     public ISessionRepository Session => _sessionRepository ??= new SessionRepository(_dbContext);
+
+    public ISignedPreKeyRepository SignedPreKey => _signedPreKeyRepository ??= new SignedPreKeyRepository(_dbContext);
 }

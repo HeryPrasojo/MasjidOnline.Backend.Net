@@ -19,5 +19,5 @@ public sealed class UserUserBusiness(
     public ILoginBusiness Login { get; } = new LoginBusiness(_authorizationBusiness, _service);
     public ILogoutBusiness Logout { get; } = new LogoutBusiness();
     public IVerifyRegisterBusiness VerifyRegister { get; } = new VerifyRegisterBusiness(_userOptionsMonitor, _authorizationBusiness, _service);
-    public IVerifySetPasswordBusiness VerifySetPassword { get; } = new VerifySetPasswordBusiness(_userOptionsMonitor, _service);
+    public IVerifySetPasswordBusiness VerifySetPassword { get; } = new VerifySetPasswordBusiness(_authorizationBusiness, _userOptionsMonitor, _service);
 }

@@ -26,12 +26,9 @@ public sealed class SessionAuthenticationBusiness(IService _service) : ISessionA
         if (decryptedRquestSessionIdBytes == default) return;
 
 
-        var sessionEntity = await _data.Session.Session.GetForStartAsync(decryptedRquestSessionIdBytes);
+        var sessionEntity = await _data.Session.Session.GetForAuthenticateAsync(decryptedRquestSessionIdBytes);
 
-        if (sessionEntity == default)
-        {
-            throw new SessionExpireException("Session not found");
-        }
+        if (sessionEntity == default) throw new SessionExpireException();
 
 
         session.Id = sessionEntity.Id;

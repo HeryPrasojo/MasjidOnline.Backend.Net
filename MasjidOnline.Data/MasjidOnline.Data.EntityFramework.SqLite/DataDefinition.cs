@@ -15,7 +15,6 @@ public class DataDefinition<TDataContext>(TDataContext _tDataContext) :
     ICaptchaDefinition,
     IChatDefinition,
     IContactListDefinition,
-    ICryptDefinition,
     IDonationsDefinition,
     IEmailDefinition,
     IEventDefinition,

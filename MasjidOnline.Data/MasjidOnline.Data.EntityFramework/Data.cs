@@ -15,7 +15,6 @@ public class Data(IServiceProvider _serviceProvider) : MasjidOnline.Data.Data()
     private IAuthorizationDatabase? _authorizationDatabase;
     private IChatDatabase? _chatDatabase;
     private ICaptchaDatabase? _captchaDatabase;
-    private ICryptDatabase? _cryptDatabase;
     private IContactListDatabase? _contactListDatabase;
     private IEventDatabase? _eventDatabase;
     private IEmailDatabase? _emailDatabase;
@@ -114,21 +113,6 @@ public class Data(IServiceProvider _serviceProvider) : MasjidOnline.Data.Data()
             }
 
             return _captchaDatabase;
-        }
-    }
-
-    public override ICryptDatabase Crypt
-    {
-        get
-        {
-            if (_cryptDatabase == default)
-            {
-                var dataContext = _serviceProvider.GetServiceOrThrow<CryptDataContext>();
-
-                _cryptDatabase = new CryptDatabase(dataContext);
-            }
-
-            return _cryptDatabase;
         }
     }
 

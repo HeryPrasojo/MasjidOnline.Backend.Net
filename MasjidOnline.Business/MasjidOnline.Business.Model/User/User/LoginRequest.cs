@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using MasjidOnline.Business.Model.Event.Event;
 
 namespace MasjidOnline.Business.Model.User.User;
@@ -23,4 +24,18 @@ public class LoginRequest
     public double? LocationAltitudePrecision { get; set; }
 
     public string? IpAddress { get; set; }
+
+    public string? X25519PublicKey { get; set; }
+    public string? Ed25519PublicKey { get; set; }
+
+    public int? SignedPreKeyId { get; set; }
+    public string? SignedPreKeyPublicKey { get; set; }
+    public string? SignedPreKeySignature { get; set; }
+    public IEnumerable<LoginRequestOneTimePreKey>? OneTimePreKeys { get; set; }
+}
+
+public class LoginRequestOneTimePreKey
+{
+    public int? Id { get; set; }
+    public string? PublicKey { get; set; }
 }

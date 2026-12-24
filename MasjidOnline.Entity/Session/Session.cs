@@ -9,11 +9,15 @@ public class Session
 
     public byte[] Code { get; set; } = default!;
 
+
+    // hack low move to new SessionData
+
     public DateTime DateTime { get; set; }
 
     public int UserId { get; set; }
 
-
-    // hack low move to new SessionData
     public ApplicationCulture ApplicationCulture { get; set; }
+
+    public byte[]? X25519PublicKey { get; set; }
+    public byte[]? Ed25519PublicKey { get; set; }
 }

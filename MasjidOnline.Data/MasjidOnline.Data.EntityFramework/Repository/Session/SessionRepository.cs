@@ -39,13 +39,12 @@ public class SessionRepository(DbContext _dbContext) : ISessionRepository
     }
 
 
-    public async Task<ForStart?> GetForStartAsync(IEnumerable<byte> code)
+    public async Task<ForAuthenticate?> GetForAuthenticateAsync(IEnumerable<byte> code)
     {
         return await _dbSet.Where(e => e.Code.SequenceEqual(code))
-            .Select(e => new ForStart
+            .Select(e => new ForAuthenticate
             {
                 ApplicationCulture = e.ApplicationCulture,
-                DateTime = e.DateTime,
                 Id = e.Id,
                 UserId = e.UserId,
             })
@@ -114,20 +113,30 @@ public class SessionRepository(DbContext _dbContext) : ISessionRepository
         _dbContext.ChangeTracker.Clear();
     }
 
-    public void SetForLogin(int id, int userId, DateTime dateTime, ApplicationCulture? applicationCulture)
+    public void SetForLogin(
+        int id,
+        int userId,
+        DateTime dateTime,
+        ApplicationCulture? applicationCulture,
+        byte[] ed25519PublicKey,
+        byte[] x25519PublicKey)
     {
         var session = new Entity.Session.Session
         {
             ApplicationCulture = applicationCulture ?? default,
             DateTime = dateTime,
+            Ed25519PublicKey = ed25519PublicKey,
             Id = id,
             UserId = userId,
+            X25519PublicKey = x25519PublicKey,
         };
 
         var entityEntry = _dbSet.Attach(session);
 
         entityEntry.Property(e => e.DateTime).IsModified = true;
+        entityEntry.Property(e => e.Ed25519PublicKey).IsModified = true;
         entityEntry.Property(e => e.UserId).IsModified = true;
+        entityEntry.Property(e => e.X25519PublicKey).IsModified = true;
 
         if (applicationCulture != default)
             entityEntry.Property(e => e.ApplicationCulture).IsModified = true;
