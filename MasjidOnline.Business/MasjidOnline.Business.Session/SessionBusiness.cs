@@ -12,4 +12,6 @@ public sealed class SessionBusiness(IService _service) : ISessionBusiness
     public ISessionExpireBusiness Expire { get; } = new SessionExpireBusiness();
 
     public ISessionExtendExpireBusiness ExtendExpire { get; } = new SessionExtendExpireBusiness();
+
+    public ISessionGetPublicKeyBusiness GetPublicKey { get; } = new SessionGetPublicKeyBusiness(_service);
 }

@@ -29,8 +29,8 @@ public sealed class LoginBusiness(IAuthorizationBusiness _authorizationBusiness,
         loginRequest.ContactType = _service.FieldValidator.ValidateRequiredEnum(loginRequest.ContactType);
         loginRequest.Password = _service.FieldValidator.ValidateRequiredTextDb255(loginRequest.Password);
 
-        var loginRequestEd25519PublicKey = _service.FieldValidator.ValidateRequiredBase64(loginRequest.Ed25519PublicKey, 44);
-        var loginRequestX25519PublicKey = _service.FieldValidator.ValidateRequiredBase64(loginRequest.X25519PublicKey, 44);
+        var loginRequestSigningPublicKey = _service.FieldValidator.ValidateRequiredBase64(loginRequest.SigningPublicKey, 44);
+        var loginRequestIdentityPublicKey = _service.FieldValidator.ValidateRequiredBase64(loginRequest.IdentityPublicKey, 44);
 
         loginRequest.SignedPreKeyId = _service.FieldValidator.ValidateRequiredPlus(loginRequest.SignedPreKeyId);
         var loginRequestSignedPreKeyPublicKey = _service.FieldValidator.ValidateRequiredBase64(loginRequest.SignedPreKeyPublicKey, 44);
@@ -136,8 +136,8 @@ public sealed class LoginBusiness(IAuthorizationBusiness _authorizationBusiness,
             session.UserId,
             utcNow,
             userPreferenceApplicationCulture,
-            loginRequestEd25519PublicKey,
-            loginRequestX25519PublicKey);
+            loginRequestSigningPublicKey,
+            loginRequestIdentityPublicKey);
 
 
         var signedPreKey = new SignedPreKey

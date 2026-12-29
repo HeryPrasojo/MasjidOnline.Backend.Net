@@ -26,8 +26,8 @@ public class VerifyRegisterRequest
 
     public string? IpAddress { get; set; }
 
-    public string? X25519PublicKey { get; set; }
-    public string? Ed25519PublicKey { get; set; }
+    public string? IdentityPublicKey { get; set; }
+    public string? SigningPublicKey { get; set; }
 
     public int? SignedPreKeyId { get; set; }
     public string? SignedPreKeyPublicKey { get; set; }

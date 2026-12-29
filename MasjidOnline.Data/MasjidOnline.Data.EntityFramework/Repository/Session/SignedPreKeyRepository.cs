@@ -1,6 +1,9 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using MasjidOnline.Data.Interface.Repository.Session;
+using MasjidOnline.Data.Interface.ViewModel.Session.SignedPreKey;
 using MasjidOnline.Entity.Session;
 using Microsoft.EntityFrameworkCore;
 
@@ -28,5 +31,31 @@ public class SignedPreKeyRepository(DbContext _dbContext) : ISignedPreKeyReposit
     public async Task<int> GetMaxIdAsync()
     {
         return await _dbSet.MaxAsync(e => (int?)e.Id) ?? 0;
+    }
+
+    public async Task<int> GetMaxClientKeyIdAsync(int sessionId)
+    {
+        return await _dbSet.Where(e => e.SessionId == sessionId)
+            .MaxAsync(e => (int?)e.ClientKeyId) ?? 0;
+    }
+
+
+    public async Task<IEnumerable<ForGetPublicKey>> GetForGetPublicKeyAsync(IEnumerable<int> sessionIds)
+    {
+        return (await _dbSet
+            .Where(e => sessionIds.Contains(e.Id))
+            .GroupBy(e => e.SessionId)
+            .Select(g => g
+                .OrderByDescending(e => e.ClientKeyId)
+                .Select(e => new ForGetPublicKey
+                {
+                    ClientKeyId = e.ClientKeyId,
+                    PublicKey = e.PublicKey,
+                    SessionId = e.SessionId,
+                    Signature = e.Signature,
+                })
+                .FirstOrDefault())
+            .Where(e => e != default)
+            .ToArrayAsync())!;
     }
 }

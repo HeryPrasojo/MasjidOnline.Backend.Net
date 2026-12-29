@@ -16,11 +16,13 @@ public sealed class AuthorizationBusiness : IAuthorizationBusiness
     public IDonationAuthorizationBusiness Donation { get; } = new DonationAuthorizationBusiness();
     public IUserAuthorizationBusiness User { get; } = new UserAuthorizationBusiness();
 
+    // todo move to endpoint
     public void AuthorizeAnonymous(Model.Session.Session session)
     {
         if (!session.IsUserAnonymous) throw new PermissionException(nameof(session.IsUserAnonymous));
     }
 
+    // todo move to endpoint
     public void AuthorizeNonAnonymous(Model.Session.Session session)
     {
         if (session.IsUserAnonymous) throw new PermissionException(nameof(session.IsUserAnonymous));

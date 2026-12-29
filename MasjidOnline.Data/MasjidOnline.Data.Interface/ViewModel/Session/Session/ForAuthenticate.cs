@@ -1,6 +1,6 @@
 using MasjidOnline.Entity.User;
 
-namespace MasjidOnline.Data.Interface.ViewModel.Session;
+namespace MasjidOnline.Data.Interface.ViewModel.Session.Session;
 
 public class ForAuthenticate
 {

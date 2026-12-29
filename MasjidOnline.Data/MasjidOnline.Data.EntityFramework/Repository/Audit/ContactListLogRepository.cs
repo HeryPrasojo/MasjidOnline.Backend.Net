@@ -55,7 +55,6 @@ public class ContactListLogRepository(DbContext _dbContext) : IContactListLogRep
             LogUserId = logUserId,
 
             ContactListId = contactList.Id,
-            Name = contactList.Name,
             UserId = contactList.UserId,
         };
 

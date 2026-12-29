@@ -9,7 +9,7 @@ namespace MasjidOnline.Data.Interface.Repository.ContactList;
 public interface IContactListRepository
 {
     Task AddAsync(ContactListEntity contactList);
-    Task DeleteAsync(int id, int userId);
+    void Delete(int id);
     Task<ForSave?> GetForSaveAsync(int id, int userId);
     void Update(ContactListEntity contactList);
     Task<View?> GetViewAsync(int id, int userId);

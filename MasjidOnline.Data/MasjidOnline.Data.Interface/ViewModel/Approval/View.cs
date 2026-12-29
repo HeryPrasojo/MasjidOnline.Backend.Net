@@ -2,6 +2,7 @@
 
 namespace MasjidOnline.Data.Interface.ViewModel.Approval;
 
+// todo move to sub folder
 public class View
 {
     public required DateTime DateTime { get; set; }

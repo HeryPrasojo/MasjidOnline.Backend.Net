@@ -40,8 +40,8 @@ public sealed class VerifyRegisterBusiness(
         verifyRegisterRequest.Password = _service.FieldValidator.ValidateRequiredPassword(verifyRegisterRequest.Password);
         verifyRegisterRequest.Password2 = _service.FieldValidator.ValidateRequired(verifyRegisterRequest.Password2);
 
-        var verifyRegisterRequestEd25519PublicKey = _service.FieldValidator.ValidateRequiredBase64(verifyRegisterRequest.Ed25519PublicKey, 44);
-        var verifyRegisterRequestX25519PublicKey = _service.FieldValidator.ValidateRequiredBase64(verifyRegisterRequest.X25519PublicKey, 44);
+        var verifyRegisterRequestSigningPublicKey = _service.FieldValidator.ValidateRequiredBase64(verifyRegisterRequest.SigningPublicKey, 44);
+        var verifyRegisterRequestIdentityPublicKey = _service.FieldValidator.ValidateRequiredBase64(verifyRegisterRequest.IdentityPublicKey, 44);
 
         verifyRegisterRequest.SignedPreKeyId = _service.FieldValidator.ValidateRequiredPlus(verifyRegisterRequest.SignedPreKeyId);
         var verifyRegisterRequestSignedPreKeyPublicKey = _service.FieldValidator.ValidateRequiredBase64(verifyRegisterRequest.SignedPreKeyPublicKey, 44);
@@ -229,8 +229,8 @@ public sealed class VerifyRegisterBusiness(
             session.UserId,
             utcNow,
             userPreferenceApplicationCulture,
-            verifyRegisterRequestEd25519PublicKey,
-            verifyRegisterRequestX25519PublicKey);
+            verifyRegisterRequestSigningPublicKey,
+            verifyRegisterRequestIdentityPublicKey);
 
 
         var signedPreKey = new SignedPreKey

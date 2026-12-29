@@ -22,12 +22,11 @@ public class ContactListRepository(DbContext _dbContext) : IContactListRepositor
         return await _dbSet.AnyAsync(e => (e.UserId == userId) && (e.Id == id));
     }
 
-    public async Task DeleteAsync(int id, int userId)
+    public void Delete(int id)
     {
         var contactList = new Entity.ContactList.ContactList
         {
             Id = id,
-            UserId = userId,
         };
 
         _dbSet.Attach(contactList);

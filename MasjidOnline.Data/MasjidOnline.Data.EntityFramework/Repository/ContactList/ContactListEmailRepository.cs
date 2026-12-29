@@ -29,15 +29,11 @@ public class ContactListEmailRepository(DbContext _dbContext) : IContactListEmai
         return await _dbSet.AnyAsync(e => contactListIds.Contains(e.ContactListId) && (e.EmailId == emailId));
     }
 
-    public async Task DeleteAsync(int contactListId)
+    public async Task DeleteAsync(IEnumerable<int> ids)
     {
-        var contactListEmailIds = await _dbSet.Where(e => e.ContactListId == contactListId)
-            .Select(e => e.Id)
-            .ToArrayAsync();
-
-        var contactListEmails = contactListEmailIds.Select(contactListEmailId => new ContactListEmail
+        var contactListEmails = ids.Select(id => new ContactListEmail
         {
-            Id = contactListEmailId,
+            Id = id,
         });
 
         _dbSet.RemoveRange(contactListEmails);

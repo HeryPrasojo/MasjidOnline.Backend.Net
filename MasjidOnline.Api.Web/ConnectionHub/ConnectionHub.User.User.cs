@@ -1,6 +1,5 @@
 ﻿using System.Threading.Tasks;
 using MasjidOnline.Data.Interface;
-using Microsoft.AspNetCore.SignalR;
 
 namespace MasjidOnline.Api.Web.ConnectionHub;
 
@@ -10,7 +9,12 @@ public partial class ConnectionHub
     {
         await _business.User.User.Logout.LogoutAsync(Session, _data);
 
-        await Clients.Caller.SendAsync("logout");
+        await SendCallerUserUserLogoutAsync();
+    }
+
+    private async Task SendCallerUserUserLogoutAsync()
+    {
+        await SendCallerAsync("logout");
 
         Context.Abort();
     }

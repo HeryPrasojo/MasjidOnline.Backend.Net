@@ -19,7 +19,16 @@ public sealed class SessionAuthenticationBusiness(IService _service) : ISessionA
         if (codeBase64 == default) return;
 
 
-        var requestSessionIdBytes = _service.FieldValidator.ValidateRequiredBase64(codeBase64, 128, codeBase64Expression);
+        byte[] requestSessionIdBytes;
+        try
+        {
+            requestSessionIdBytes = _service.FieldValidator.ValidateRequiredBase64(codeBase64, 128, codeBase64Expression);
+        }
+        catch (Exception)
+        {
+            return;
+        }
+
 
         var decryptedRquestSessionIdBytes = _service.Encryption256kService.Decrypt(requestSessionIdBytes);
 

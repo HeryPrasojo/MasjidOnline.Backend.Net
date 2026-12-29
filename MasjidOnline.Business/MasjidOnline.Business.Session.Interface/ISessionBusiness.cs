@@ -6,4 +6,5 @@ public interface ISessionBusiness
     ISessionExpireBusiness Expire { get; }
     ISessionAuthenticationBusiness Authentication { get; }
     ISessionExtendExpireBusiness ExtendExpire { get; }
+    ISessionGetPublicKeyBusiness GetPublicKey { get; }
 }

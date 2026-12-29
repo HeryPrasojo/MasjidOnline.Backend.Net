@@ -42,9 +42,9 @@ public sealed class DeleteBusiness(IAuthorizationBusiness _authorizationBusiness
 
         await data.Transaction.BeginAsync(data.ContactList, data.Audit);
 
-        await data.ContactList.ContactList.DeleteAsync(deleteRequest.Id.Value, session.UserId);
+        data.ContactList.ContactList.Delete(deleteRequest.Id.Value);
 
-        await data.ContactList.ContactListEmail.DeleteAsync(deleteRequest.Id.Value);
+        await data.ContactList.ContactListEmail.DeleteAsync(contactListEmailIds);
 
         await data.Audit.ContactListLog.AddDeleteAsync(
             data.IdGenerator.Audit.ContactListLogId,

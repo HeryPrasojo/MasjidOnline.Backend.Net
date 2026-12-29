@@ -18,6 +18,6 @@ public class Session
 
     public ApplicationCulture ApplicationCulture { get; set; }
 
-    public byte[]? X25519PublicKey { get; set; }
-    public byte[]? Ed25519PublicKey { get; set; }
+    public byte[]? IdentityPublicKey { get; set; }
+    public byte[]? SigningPublicKey { get; set; }
 }

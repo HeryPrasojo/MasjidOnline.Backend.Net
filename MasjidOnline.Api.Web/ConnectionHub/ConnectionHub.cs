@@ -9,13 +9,15 @@ using MasjidOnline.Business.Model.Session;
 using MasjidOnline.Data.Interface;
 using MasjidOnline.Library.Exceptions;
 using MasjidOnline.Library.Extensions;
+using MasjidOnline.Service.Interface;
 using Microsoft.AspNetCore.SignalR;
 
 namespace MasjidOnline.Api.Web.ConnectionHub;
 
-public partial class ConnectionHub(IBusiness _business) : Hub
+public partial class ConnectionHub(IBusiness _business) : Hub, IConnectionHub
 {
     // hack handle flood
+    private static readonly ConcurrentDictionary<int, string> _connections = new();
     private static readonly ConcurrentDictionary<string, Session> _sessions = new();
 
     private Session Session => _sessions[Context.ConnectionId];
@@ -54,19 +56,46 @@ public partial class ConnectionHub(IBusiness _business) : Hub
     }
 
 
-    public async Task<IEnumerable<string>> TestUserList()
+    private async Task<bool> SendAsync<TObject>(int sessionId, string method, TObject tObject)
     {
-        return _sessions.Where(e => e.Value.Id != Session.Id)
-            .Select(e => e.Value.UserId.ToString());
+        var tryResult = _connections.TryGetValue(sessionId, out var connectionId);
+
+        if (!tryResult) return false;
+
+
+        await Clients.Client(connectionId!)
+            .SendAsync(method, tObject, CancellationToken.None);
+
+        return true;
+    }
+
+    private async Task SendCallerAsync(string method)
+    {
+        await Clients.Caller.SendAsync(method);
+    }
+
+
+    public async Task<IEnumerable<int>> TestUserList()
+    {
+        return _sessions.Where(e => e.Value.UserId != Session.UserId)
+            .Select(e => e.Value.Id);
     }
 
     public async Task TestSendText(TestSendTextRequest request)
     {
-        await Clients.Client(_sessions.FirstOrDefault(e => e.Value.UserId.ToString() == request.UserId).Key).InvokeCoreAsync<object>("testSendText", [request.Text], CancellationToken.None);
+        foreach (var requestSession in request.Sessions)
+        {
+            await Clients.Client(_sessions.FirstOrDefault(e => e.Value.Id == requestSession.SessionId).Key)
+                .InvokeCoreAsync<object>("testSendText", [requestSession.Text], CancellationToken.None);
+        }
     }
     public class TestSendTextRequest
     {
-        public string UserId { get; set; }
+        public IEnumerable<TestSendTextRequestSession> Sessions { get; set; }
+    }
+    public class TestSendTextRequestSession
+    {
+        public int SessionId { get; set; }
         public string Text { get; set; }
     }
 }

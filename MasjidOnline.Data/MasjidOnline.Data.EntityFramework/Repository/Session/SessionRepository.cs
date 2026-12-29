@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using MasjidOnline.Data.Interface.Repository.Session;
-using MasjidOnline.Data.Interface.ViewModel.Session;
+using MasjidOnline.Data.Interface.ViewModel.Session.Session;
 using MasjidOnline.Entity.User;
 using Microsoft.EntityFrameworkCore;
 
@@ -49,6 +49,18 @@ public class SessionRepository(DbContext _dbContext) : ISessionRepository
                 UserId = e.UserId,
             })
             .FirstOrDefaultAsync();
+    }
+
+    public async Task<IEnumerable<ForGetPublicKey>> GetForGetPublicKeyAsync(IEnumerable<int> sessionIds)
+    {
+        return await _dbSet.Where(e => sessionIds.Contains(e.Id))
+            .Select(e => new ForGetPublicKey
+            {
+                IdentityPublicKey = e.IdentityPublicKey,
+                SessionId = e.Id,
+                SigningPublicKey = e.SigningPublicKey,
+            })
+            .ToArrayAsync();
     }
 
 
@@ -118,25 +130,25 @@ public class SessionRepository(DbContext _dbContext) : ISessionRepository
         int userId,
         DateTime dateTime,
         ApplicationCulture? applicationCulture,
-        byte[] ed25519PublicKey,
-        byte[] x25519PublicKey)
+        byte[] signingPublicKey,
+        byte[] identityPublicKey)
     {
         var session = new Entity.Session.Session
         {
             ApplicationCulture = applicationCulture ?? default,
             DateTime = dateTime,
-            Ed25519PublicKey = ed25519PublicKey,
+            SigningPublicKey = signingPublicKey,
             Id = id,
             UserId = userId,
-            X25519PublicKey = x25519PublicKey,
+            IdentityPublicKey = identityPublicKey,
         };
 
         var entityEntry = _dbSet.Attach(session);
 
         entityEntry.Property(e => e.DateTime).IsModified = true;
-        entityEntry.Property(e => e.Ed25519PublicKey).IsModified = true;
+        entityEntry.Property(e => e.SigningPublicKey).IsModified = true;
         entityEntry.Property(e => e.UserId).IsModified = true;
-        entityEntry.Property(e => e.X25519PublicKey).IsModified = true;
+        entityEntry.Property(e => e.IdentityPublicKey).IsModified = true;
 
         if (applicationCulture != default)
             entityEntry.Property(e => e.ApplicationCulture).IsModified = true;

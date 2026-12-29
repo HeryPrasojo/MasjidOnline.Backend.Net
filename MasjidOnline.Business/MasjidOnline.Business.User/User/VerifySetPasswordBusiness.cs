@@ -38,8 +38,8 @@ public sealed class VerifySetPasswordBusiness(
         verifySetPasswordRequest.Password2 = _service.FieldValidator.ValidateRequired(verifySetPasswordRequest.Password2);
 
 
-        var verifySetPasswordRequestEd25519PublicKey = _service.FieldValidator.ValidateRequiredBase64(verifySetPasswordRequest.Ed25519PublicKey, 44);
-        var verifySetPasswordRequestX25519PublicKey = _service.FieldValidator.ValidateRequiredBase64(verifySetPasswordRequest.X25519PublicKey, 44);
+        var verifySetPasswordRequestSigningPublicKey = _service.FieldValidator.ValidateRequiredBase64(verifySetPasswordRequest.SigningPublicKey, 44);
+        var verifySetPasswordRequestIdentityPublicKey = _service.FieldValidator.ValidateRequiredBase64(verifySetPasswordRequest.IdentityPublicKey, 44);
 
         verifySetPasswordRequest.SignedPreKeyId = _service.FieldValidator.ValidateRequiredPlus(verifySetPasswordRequest.SignedPreKeyId);
         var verifySetPasswordRequestSignedPreKeyPublicKey = _service.FieldValidator.ValidateRequiredBase64(verifySetPasswordRequest.SignedPreKeyPublicKey, 44);
@@ -181,8 +181,8 @@ public sealed class VerifySetPasswordBusiness(
             session.UserId,
             utcNow,
             userPreferenceApplicationCulture,
-            verifySetPasswordRequestEd25519PublicKey,
-            verifySetPasswordRequestX25519PublicKey);
+            verifySetPasswordRequestSigningPublicKey,
+            verifySetPasswordRequestIdentityPublicKey);
 
 
         var signedPreKey = new SignedPreKey

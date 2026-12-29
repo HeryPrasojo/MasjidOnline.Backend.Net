@@ -47,8 +47,8 @@ public class SessionInitializer(
                 DateTime TEXT NOT NULL,
                 UserId INTEGER NOT NULL,
                 ApplicationCulture INTEGER NOT NULL,
-                X25519PublicKey BLOB,
-                Ed25519PublicKey BLOB
+                IdentityPublicKey BLOB,
+                SigningPublicKey BLOB
             )";
 
         await _sessionDataContext.Database.ExecuteSqlAsync(sql);
