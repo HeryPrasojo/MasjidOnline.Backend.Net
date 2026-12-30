@@ -289,6 +289,7 @@ public sealed class VerifyRegisterBusiness(
                     : Mapper.Mapper.User.UserPreferenceApplicationCulture[userPreferenceApplicationCulture.Value],
                 Permission = userInternalPermissionResponse,
                 PersonName = person.Name,
+                SessionId = session.Id,
                 UserId = user.Id,
                 UserType = Mapper.Mapper.User.UserType[user.Type],
             },

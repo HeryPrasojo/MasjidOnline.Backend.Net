@@ -239,6 +239,7 @@ public sealed class VerifySetPasswordBusiness(
                 ApplicationCulture = Mapper.Mapper.User.UserPreferenceApplicationCulture[userPreferenceApplicationCulture.Value],
                 Permission = userInternalPermissionResponse,
                 PersonName = personName,
+                SessionId = session.Id,
                 UserId = verificationCode.UserId,
                 UserType = Mapper.Mapper.User.UserType[user.Type],
             },

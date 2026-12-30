@@ -14,4 +14,6 @@ public class LoginResponse
     public required int UserId { get; set; }
 
     public required UserType? UserType { get; set; }
+
+    public required int SessionId { get; set; }
 }

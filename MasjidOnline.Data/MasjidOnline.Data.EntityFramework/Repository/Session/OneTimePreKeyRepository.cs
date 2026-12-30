@@ -35,8 +35,8 @@ public class OneTimePreKeyRepository(DbContext _dbContext) : IOneTimePreKeyRepos
 
     public async Task<IEnumerable<ForGetPublicKey>> GetForGetPublicKeyAsync(IEnumerable<int> sessionIds)
     {
-        return (await _dbSet
-            .Where(e => sessionIds.Contains(e.Id))
+        return await _dbSet
+            .Where(e => sessionIds.Contains(e.SessionId))
             .GroupBy(e => e.SessionId)
             .Select(g => g
                 .OrderBy(e => e.ClientKeyId)
@@ -47,8 +47,7 @@ public class OneTimePreKeyRepository(DbContext _dbContext) : IOneTimePreKeyRepos
                     PublicKey = e.PublicKey,
                     SessionId = e.SessionId,
                 })
-                .FirstOrDefault())
-            .Where(e => e != default)
-            .ToArrayAsync())!;
+                .First())
+            .ToArrayAsync();
     }
 }

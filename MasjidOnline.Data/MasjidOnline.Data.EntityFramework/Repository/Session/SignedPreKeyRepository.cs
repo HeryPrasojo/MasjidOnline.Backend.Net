@@ -42,8 +42,8 @@ public class SignedPreKeyRepository(DbContext _dbContext) : ISignedPreKeyReposit
 
     public async Task<IEnumerable<ForGetPublicKey>> GetForGetPublicKeyAsync(IEnumerable<int> sessionIds)
     {
-        return (await _dbSet
-            .Where(e => sessionIds.Contains(e.Id))
+        return await _dbSet
+            .Where(e => sessionIds.Contains(e.SessionId))
             .GroupBy(e => e.SessionId)
             .Select(g => g
                 .OrderByDescending(e => e.ClientKeyId)
@@ -54,8 +54,7 @@ public class SignedPreKeyRepository(DbContext _dbContext) : ISignedPreKeyReposit
                     SessionId = e.SessionId,
                     Signature = e.Signature,
                 })
-                .FirstOrDefault())
-            .Where(e => e != default)
-            .ToArrayAsync())!;
+                .First())
+            .ToArrayAsync();
     }
 }
