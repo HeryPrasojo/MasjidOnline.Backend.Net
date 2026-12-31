@@ -121,7 +121,6 @@ public class SessionRepository(DbContext _dbContext) : ISessionRepository
 
     public async Task SetForAuthenticateAsync(int id, DateTime dateTime)
     {
-        Console.WriteLine("-----SetForAuthenticateAsync start");
         var session = new Entity.Session.Session
         {
             DateTime = dateTime,
@@ -135,7 +134,6 @@ public class SessionRepository(DbContext _dbContext) : ISessionRepository
         await _dbContext.SaveChangesAsync();
 
         _dbContext.ChangeTracker.Clear();
-        Console.WriteLine("-----SetForAuthenticateAsync finish");
     }
 
     public void SetForLogin(
