@@ -15,6 +15,9 @@ public class SchedulerRepository(DbContext _dbContext) : ISchedulerRepository
         await _dbSet.AddAsync(scheduler);
 
         await _dbContext.SaveChangesAsync();
+
+        // todo clear change tracker after save changes
+        _dbContext.ChangeTracker.Clear();
     }
 
     public async Task<int> GetMaxIdAsync()

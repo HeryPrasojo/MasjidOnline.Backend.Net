@@ -13,7 +13,20 @@ public sealed class LogoutBusiness : ILogoutBusiness
     {
         session.UserId = Constant.UserId.Anonymous;
 
-        await _data.Session.Session.SetUserIdAndSaveAsync(session.Id, session.UserId, DateTime.UtcNow);
+        var oneTimePreKeyIds = await _data.Session.OneTimePreKey.GetIdsAsync(session.Id);
+
+        var signedPreKeyIds = await _data.Session.SignedPreKey.GetIdsAsync(session.Id);
+
+
+        await _data.Session.BeginTransactionAsync();
+
+        _data.Session.OneTimePreKey.Remove(oneTimePreKeyIds);
+
+        _data.Session.SignedPreKey.Remove(signedPreKeyIds);
+
+        await _data.Session.Session.SetForLogoutAsync(session.Id, session.UserId, DateTime.UtcNow);
+
+        await _data.Session.CommitTransactionAsync();
 
         return new Response
         {

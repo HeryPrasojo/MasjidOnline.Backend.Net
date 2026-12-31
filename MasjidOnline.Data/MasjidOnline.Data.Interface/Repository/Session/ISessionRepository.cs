@@ -17,7 +17,7 @@ public interface ISessionRepository
     Task SetForAuthenticateAsync(int id, DateTime dateTime);
     void SetForLogin(int id, int userId, DateTime dateTime, ApplicationCulture? applicationCulture, byte[] signingPublicKey, byte[] identityPublicKey);
     void SetUserId(int id, int userId, DateTime dateTime);
-    Task SetUserIdAndSaveAsync(int id, int userId, DateTime dateTime);
+    Task SetForLogoutAsync(int id, int userId, DateTime dateTime);
     Task SetDateTimeAsync(int id, DateTime dateTime);
     Task<IEnumerable<ForGetPublicKey>> GetForGetPublicKeyAsync(IEnumerable<int> sessionIds);
 }

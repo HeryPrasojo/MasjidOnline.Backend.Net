@@ -17,14 +17,11 @@ public class OneTimePreKeyRepository(DbContext _dbContext) : IOneTimePreKeyRepos
         await _dbSet.AddRangeAsync(preKeys);
     }
 
-    public void Remove(IEnumerable<int> ids)
+    public async Task<IEnumerable<int>> GetIdsAsync(int sessionId)
     {
-        var oneTimePreKeys = ids.Select(id => new OneTimePreKey
-        {
-            Id = id,
-        });
-
-        _dbSet.RemoveRange(oneTimePreKeys);
+        return await _dbSet.Where(e => e.SessionId == sessionId)
+            .Select(e => e.Id)
+            .ToArrayAsync();
     }
 
     public async Task<int> GetMaxIdAsync()
@@ -49,5 +46,15 @@ public class OneTimePreKeyRepository(DbContext _dbContext) : IOneTimePreKeyRepos
                 })
                 .First())
             .ToArrayAsync();
+    }
+
+    public void Remove(IEnumerable<int> ids)
+    {
+        var oneTimePreKeys = ids.Select(id => new OneTimePreKey
+        {
+            Id = id,
+        });
+
+        _dbSet.RemoveRange(oneTimePreKeys);
     }
 }

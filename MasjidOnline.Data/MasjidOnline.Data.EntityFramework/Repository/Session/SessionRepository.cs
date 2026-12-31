@@ -100,16 +100,28 @@ public class SessionRepository(DbContext _dbContext) : ISessionRepository
         entityEntry.Property(e => e.UserId).IsModified = true;
         entityEntry.Property(e => e.DateTime).IsModified = true;
     }
-    public async Task SetUserIdAndSaveAsync(int id, int userId, DateTime dateTime)
-    {
-        SetUserId(id, userId, dateTime);
 
-        await _dbContext.SaveChangesAsync();
+    public async Task SetForLogoutAsync(int id, int userId, DateTime dateTime)
+    {
+        var session = new Entity.Session.Session
+        {
+            DateTime = dateTime,
+            Id = id,
+            UserId = userId,
+        };
+
+        var entityEntry = _dbSet.Attach(session);
+
+        entityEntry.Property(e => e.DateTime).IsModified = true;
+        entityEntry.Property(e => e.UserId).IsModified = true;
+        entityEntry.Property(e => e.IdentityPublicKey).IsModified = true;
+        entityEntry.Property(e => e.SigningPublicKey).IsModified = true;
     }
 
 
     public async Task SetForAuthenticateAsync(int id, DateTime dateTime)
     {
+        Console.WriteLine("-----SetForAuthenticateAsync start");
         var session = new Entity.Session.Session
         {
             DateTime = dateTime,
@@ -123,6 +135,7 @@ public class SessionRepository(DbContext _dbContext) : ISessionRepository
         await _dbContext.SaveChangesAsync();
 
         _dbContext.ChangeTracker.Clear();
+        Console.WriteLine("-----SetForAuthenticateAsync finish");
     }
 
     public void SetForLogin(

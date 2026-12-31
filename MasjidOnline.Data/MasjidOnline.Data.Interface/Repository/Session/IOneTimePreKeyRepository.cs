@@ -9,6 +9,7 @@ public interface IOneTimePreKeyRepository
 {
     Task AddAsync(IEnumerable<OneTimePreKey> preKeys);
     Task<IEnumerable<ForGetPublicKey>> GetForGetPublicKeyAsync(IEnumerable<int> sessionIds);
+    Task<IEnumerable<int>> GetIdsAsync(int sessionId);
     Task<int> GetMaxIdAsync();
     void Remove(IEnumerable<int> ids);
 }

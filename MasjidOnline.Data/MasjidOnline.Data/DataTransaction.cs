@@ -21,9 +21,6 @@ public class DataTransaction : IDataTransaction
         //_datas.Reverse();
 
         foreach (var data in _datas)
-            await data.SaveAsync();
-
-        foreach (var data in _datas)
             await data.CommitTransactionAsync();
 
         _datas.Clear();

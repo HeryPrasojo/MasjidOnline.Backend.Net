@@ -11,5 +11,7 @@ public interface ISignedPreKeyRepository
     Task<bool> AnyAsync(int sessionId, int clientKeyId);
     Task<SignedPreKey?> FirstOrDefaultAsync(int userId);
     Task<IEnumerable<ForGetPublicKey>> GetForGetPublicKeyAsync(IEnumerable<int> sessionIds);
+    Task<IEnumerable<int>> GetIdsAsync(int sessionId);
     Task<int> GetMaxIdAsync();
+    void Remove(IEnumerable<int> ids);
 }

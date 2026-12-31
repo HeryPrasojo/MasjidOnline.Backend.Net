@@ -18,6 +18,8 @@ public abstract class Database(DbContext _dbContext) : Interface.IDatabase
 
     public async Task CommitTransactionAsync()
     {
+        await _dbContext.SaveChangesAsync();
+
         await _dbContext.Database.CommitTransactionAsync();
 
         _dbContext.ChangeTracker.Clear();

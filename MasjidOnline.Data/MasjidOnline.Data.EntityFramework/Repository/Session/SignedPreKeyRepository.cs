@@ -28,6 +28,13 @@ public class SignedPreKeyRepository(DbContext _dbContext) : ISignedPreKeyReposit
         return await _dbSet.Where(e => e.SessionId == sessionId).OrderByDescending(e => e.Id).FirstOrDefaultAsync();
     }
 
+    public async Task<IEnumerable<int>> GetIdsAsync(int sessionId)
+    {
+        return await _dbSet.Where(e => e.SessionId == sessionId)
+            .Select(e => e.Id)
+            .ToArrayAsync();
+    }
+
     public async Task<int> GetMaxIdAsync()
     {
         return await _dbSet.MaxAsync(e => (int?)e.Id) ?? 0;
@@ -56,5 +63,15 @@ public class SignedPreKeyRepository(DbContext _dbContext) : ISignedPreKeyReposit
                 })
                 .First())
             .ToArrayAsync();
+    }
+
+    public void Remove(IEnumerable<int> ids)
+    {
+        var oneTimePreKeys = ids.Select(id => new SignedPreKey
+        {
+            Id = id,
+        });
+
+        _dbSet.RemoveRange(oneTimePreKeys);
     }
 }
